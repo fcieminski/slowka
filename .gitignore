@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+
+/.build/
+/.swiftpm/
+/*.app/
+/libraries/
+/signing/
+/source-data/
+/test-data/
+/tools/.anki-test/
+/Resources/dictionaries.sqlite*

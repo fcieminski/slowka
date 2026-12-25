@@ -1,0 +1,153 @@
+import SwiftUI
+import UniformTypeIdentifiers
+
+enum COLORS {
+    static let ACCENT_ON_LIGHT = NSColor(red: 0.18, green: 0.27, blue: 0.62, alpha: 1)
+    static let ACCENT_ON_DARK = NSColor(red: 0.56, green: 0.65, blue: 0.98, alpha: 1)
+    static let ACCENT = Color(
+        nsColor: NSColor(name: nil) { appearance in
+            appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? ACCENT_ON_DARK : ACCENT_ON_LIGHT
+        })
+    static let REVIEW = Color.orange
+}
+
+enum FONTS {
+    static let JAPANESE_HEADWORD = "HiraMinProN-W6"
+    static let JAPANESE_SENTENCE = "HiraMinProN-W3"
+    static let READING = "HiraginoSans-W3"
+}
+
+enum SENTENCE_FONT_SIZE {
+    static let JAPANESE: CGFloat = 19
+    static let OTHER: CGFloat = 18
+}
+
+extension MainView {
+    enum LAYOUT {
+        static let INITIAL_SIZE = CGSize(width: 960, height: 640)
+        static let MIN_SIZE = CGSize(width: 760, height: 480)
+        static let MIN_LIST_WIDTH: CGFloat = 260
+        static let IDEAL_LIST_WIDTH: CGFloat = 320
+        static let MAX_LIST_WIDTH: CGFloat = 440
+    }
+}
+
+extension SettingsView {
+    enum LAYOUT {
+        static let SIZE = CGSize(width: 640, height: 460)
+    }
+}
+
+extension SourceSettings {
+    static let LAME_PROJECT_PAGE = "https://lame.sourceforge.io"
+}
+
+extension WelcomeView {
+    enum LAYOUT {
+        static let MAX_WIDTH: CGFloat = 560
+        static let TITLE_FONT_SIZE: CGFloat = 28
+        static let ICON_WIDTH: CGFloat = 30
+    }
+}
+
+extension AddWordView {
+    enum LAYOUT {
+        static let WIDTH: CGFloat = 320
+        static let SENTENCE_LINES = 2...4
+    }
+}
+
+extension FloatingCard {
+    enum LAYOUT {
+        static let CORNER: CGFloat = 14
+    }
+}
+
+extension NoticeView {
+    enum LAYOUT {
+        static let WIDTH: CGFloat = 340
+        static let HEADWORD_FONT_SIZE: CGFloat = 26
+        static let MAX_MEANING_LINES = 4
+    }
+}
+
+extension ChoiceView {
+    enum LAYOUT {
+        static let WIDTH: CGFloat = 420
+        static let MAX_TEXT_HEIGHT: CGFloat = 260
+        static let FONT_SIZE: CGFloat = 18
+        static let WORD_CORNER: CGFloat = 5
+        static let HOVERED_WORD_OPACITY = 0.18
+    }
+}
+
+extension ExportView {
+    enum LAYOUT {
+        static let WIDTH: CGFloat = 420
+        static let MAX_LINES_OF_UNREADABLE_WORDS = 6
+    }
+
+    enum PACKAGE {
+        static let FILE_NAME = "Słówka.apkg"
+        static let FILE_TYPE = UTType(filenameExtension: "apkg", conformingTo: .data)!
+    }
+}
+
+extension CommitField {
+    enum LAYOUT {
+        static let CORNER: CGFloat = 8
+        static let BACKGROUND_OPACITY = 0.35
+        static let FOCUSED_BACKGROUND_OPACITY = 0.7
+        static let FOCUSED_BORDER_OPACITY = 0.6
+    }
+}
+
+extension RubyText {
+    enum LAYOUT {
+        static let RUBY_SIZE_IN_BASE_SIZES: CGFloat = 0.42
+        static let RUBY_GAP_IN_BASE_SIZES: CGFloat = 0.04
+    }
+}
+
+extension LanguageTabs {
+    enum LAYOUT {
+        static let BACKGROUND_OPACITY = 0.4
+        static let SELECTED_BACKGROUND_OPACITY = 0.16
+    }
+}
+
+extension WordRow {
+    enum LAYOUT {
+        static let HEADWORD_FONT_SIZE: CGFloat = 16
+        static let READING_FONT_SIZE: CGFloat = 11
+        static let REVIEW_DOT_SIZE: CGFloat = 7
+    }
+}
+
+extension WordDetailView {
+    enum LAYOUT {
+        static let MAX_WIDTH: CGFloat = 620
+        static let HEADWORD_FONT_SIZE: CGFloat = 44
+    }
+}
+
+extension WordSpellingForm {
+    enum LAYOUT {
+        static let READING_FONT_SIZE: CGFloat = 13
+    }
+}
+
+extension WordMeaningView {
+    enum LAYOUT {
+        static let MAX_OTHER_ENTRIES = 6
+    }
+}
+
+extension EntryButton {
+    enum LAYOUT {
+        static let HEADWORD_FONT_SIZE: CGFloat = 15
+        static let READING_FONT_SIZE: CGFloat = 12
+        static let CORNER: CGFloat = 8
+        static let HOVERED_OPACITY = 0.6
+    }
+}

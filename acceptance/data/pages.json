@@ -1,0 +1,224 @@
+[
+ {
+  "file": "page-novel-shadow.jpg",
+  "words": [
+   {
+    "x": 1392,
+    "y": 1289,
+    "headword": "本",
+    "sentence": "部屋の中は暗く、古い本の匂いがした。"
+   },
+   {
+    "x": 1394,
+    "y": 1221,
+    "headword": "古い",
+    "sentence": "部屋の中は暗く、古い本の匂いがした。"
+   }
+  ]
+ },
+ {
+  "file": "page-novel-dark-corner.jpg",
+  "words": [
+   {
+    "x": 1409,
+    "y": 1424,
+    "headword": "花屋",
+    "sentence": "花屋で赤い花を三本買いました。"
+   },
+   {
+    "x": 1412,
+    "y": 1613,
+    "headword": "花",
+    "sentence": "花屋で赤い花を三本買いました。"
+   },
+   {
+    "x": 1237,
+    "y": 229,
+    "headword": "駅",
+    "sentence": "駅の前に大きい病院があります。"
+   }
+  ]
+ },
+ {
+  "file": "page-vocabulary.png",
+  "words": [
+   {
+    "x": 112,
+    "y": 78,
+    "headword": "眼鏡",
+    "sentence": ""
+   }
+  ]
+ },
+ {
+  "file": "page-news-ja.png",
+  "words": [
+   {
+    "x": 1248,
+    "y": 320,
+    "headword": "決める",
+    "sentence": "強い台風が近づいているため、東海道新幹線は午後から運転を取りやめることを決めました。"
+   },
+   {
+    "x": 144,
+    "y": 376,
+    "headword": "決める",
+    "sentence": "強い台風が近づいているため、東海道新幹線は午後から運転を取りやめることを決めました。"
+   },
+   {
+    "x": 1248,
+    "y": 520,
+    "headword": "大雨",
+    "sentence": "大雨や強風に十分注意してください。"
+   }
+  ]
+ },
+ {
+  "file": "page-article-ja.png",
+  "words": [
+   {
+    "x": 1232,
+    "y": 240,
+    "headword": "休む",
+    "sentence": "熱があるので、今日は学校を休みます。"
+   },
+   {
+    "x": 112,
+    "y": 296,
+    "headword": "休む",
+    "sentence": "熱があるので、今日は学校を休みます。"
+   },
+   {
+    "x": 1232,
+    "y": 380,
+    "headword": "難しい",
+    "sentence": "日本語の発音は難しくないです。"
+   },
+   {
+    "x": 128,
+    "y": 436,
+    "headword": "難しい",
+    "sentence": "日本語の発音は難しくないです。"
+   }
+  ]
+ },
+ {
+  "file": "page-article-en.png",
+  "words": [
+   {
+    "x": 645,
+    "y": 324,
+    "headword": "steady",
+    "sentence": "When a steady breeze flows past a cable, it sheds tiny whirlpools on alternating sides."
+   },
+   {
+    "x": 560,
+    "y": 747,
+    "headword": "renew",
+    "sentence": "Renew before Friday to keep access to all your notes."
+   }
+  ]
+ },
+ {
+  "file": "page-columns-en.png",
+  "words": [
+   {
+    "x": 111,
+    "y": 140,
+    "headword": "for",
+    "sentence": "For nearly four hundred years there were no wild beavers in Britain."
+   }
+  ]
+ },
+ {
+  "file": "page-textbook-1.png",
+  "words": [
+   {
+    "x": 191,
+    "y": 1065,
+    "headword": "果物",
+    "sentence": "果物の中でりんごがいちばん好きです。"
+   },
+   {
+    "x": 464,
+    "y": 1112,
+    "headword": "行く",
+    "sentence": "毎週土曜日に市場へ行きます。"
+   },
+   {
+    "x": 334,
+    "y": 1065,
+    "headword": "りんご",
+    "sentence": "果物の中でりんごがいちばん好きです。"
+   },
+   {
+    "x": 195,
+    "y": 1040,
+    "headword": "果物",
+    "sentence": "果物の中でりんごがいちばん好きです。"
+   }
+  ]
+ },
+ {
+  "file": "page-textbook-dense.png",
+  "words": [
+   {
+    "x": 187,
+    "y": 630,
+    "headword": "友達",
+    "sentence": "友達に傘を借りました。"
+   },
+   {
+    "x": 175,
+    "y": 670,
+    "headword": "熱",
+    "sentence": "熱があるので、今日は学校を休みます。"
+   }
+  ]
+ },
+ {
+  "file": "page-tight-furigana.png",
+  "words": [
+   {
+    "x": 180.2,
+    "y": 147.1,
+    "headword": "犬",
+    "sentence": "犬の散歩は父の仕事です。"
+   },
+   {
+    "x": 180.2,
+    "y": 167.4,
+    "headword": "犬",
+    "sentence": "犬の散歩は父の仕事です。"
+   }
+  ]
+ },
+ {
+  "file": "page-novel-indent.png",
+  "words": [
+   {
+    "x": 716,
+    "y": 103,
+    "headword": "書く",
+    "sentence": "封筒には自分の名前が書いてあった。"
+   },
+   {
+    "x": 761,
+    "y": 1117,
+    "headword": "書く",
+    "sentence": "封筒には自分の名前が書いてあった。"
+   }
+  ]
+ },
+ {
+  "file": "page-textbook-arrow.png",
+  "words": [
+   {
+    "x": 747,
+    "y": 599,
+    "headword": "早い",
+    "sentence": ""
+   }
+  ]
+ }
+]

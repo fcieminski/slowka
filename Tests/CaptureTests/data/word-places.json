@@ -1,0 +1,23 @@
+[
+  {"language": "en", "word": "gave up", "sentence": "She gave up. He gave up too.", "withGaps": "She […]. He […] too."},
+  {"language": "en", "word": "art", "sentence": "A party full of art.", "withGaps": "A party full of […]."},
+  {"language": "en", "word": "cat", "sentence": "Cat and dog", "withGaps": "[…] and dog"},
+  {"language": "pl", "word": "kot", "sentence": "Kotwica", "withGaps": "[…]wica"},
+  {"language": "en", "word": "U.S.", "sentence": "The U.S. economy", "withGaps": "The […] economy"},
+  {"language": "ko", "word": "학교", "sentence": "학교에서 학교까지", "withGaps": "[…]에서 […]까지"},
+  {"language": "ja", "word": "日", "sentence": "日本の日です。", "withGaps": "日本の[…]です。"},
+  {"language": "ja", "word": "見つけました", "sentence": "鍵を見つけました。", "withGaps": "鍵を[…]。"},
+  {"language": "ja", "word": "いい", "sentence": "いいえ、これでいいです。", "withGaps": "いいえ、これで[…]です。"},
+  {"language": "ja", "word": "もう", "sentence": "もうすぐ三時です。もう行きます。", "withGaps": "もうすぐ三時です。[…]行きます。"},
+  {"language": "ja", "word": "大学", "sentence": "大学生の兄は大学にいます。", "withGaps": "大学生の兄は[…]にいます。"},
+  {"language": "en", "word": "went", "sentence": "He goes home.", "withGaps": "He goes home."},
+  {"language": "en", "word": "friend", "sentence": "My friend's sister is a friend.", "withGaps": "My […]'s sister is a […]."},
+  {"language": "en", "word": "art", "sentence": "Art is a part of life, like any art.", "withGaps": "[…] is a part of life, like any […]."},
+  {"language": "ja", "word": "人", "sentence": "この人は有名な人です。", "withGaps": "この[…]は有名な[…]です。"},
+  {"language": "ja", "word": "人", "sentence": "あの人は日本人ですか。", "withGaps": "あの[…]は日本人ですか。"},
+  {"language": "ja", "word": "いい", "sentence": "いい天気ですから、公園がいいです。", "withGaps": "[…]天気ですから、公園が[…]です。"},
+  {"language": "ja", "word": "山", "sentence": "高い山と、もっと高い山です。", "withGaps": "高い[…]と、もっと高い[…]です。"},
+  {"language": "ja", "word": "食べて", "sentence": "食べてみて、もっと食べてください。", "withGaps": "[…]みて、もっと[…]ください。"},
+  {"language": "ja", "word": "学生", "sentence": "辻\udb40\udd00さんは学生で、弟も学生です。", "withGaps": "辻\udb40\udd00さんは[…]で、弟も[…]です。"},
+  {"language": "ja", "word": "学生", "sentence": "か\u309a学生と学生です。", "withGaps": "か\u309a[…]と[…]です。"}
+]

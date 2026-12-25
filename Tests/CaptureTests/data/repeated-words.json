@@ -1,0 +1,8 @@
+[
+  {"word": "saw", "sentence": "I saw a saw.", "found": [["see", "czasownik"], ["saw", "rzeczownik"]]},
+  {"word": "record", "sentence": "They record a new record.", "found": [["record", "czasownik"], ["record", "rzeczownik"]]},
+  {"word": "left", "sentence": "I left my bag on the left.", "found": [["leave", "czasownik"], ["left", "rzeczownik"]]},
+  {"word": "light", "sentence": "Turn on the light, it is a light bag.", "found": [["light", "rzeczownik"], ["light", "przymiotnik"]]},
+  {"word": "water", "sentence": "We water the plants with water.", "found": [["water", "czasownik"], ["water", "rzeczownik"]]},
+  {"word": "はな", "sentence": "はなの きれいな ひとが はなを かいました。", "found": [["鼻", "rzeczownik"], ["花", "rzeczownik"]]}
+]

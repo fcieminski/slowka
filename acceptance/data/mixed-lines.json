@@ -1,0 +1,126 @@
+[
+ {
+  "file": "page-mixed-grammar.png",
+  "words": [
+   {
+    "x": 185,
+    "y": 44,
+    "headword": "泳ぐ",
+    "sentence": "Czasownik 泳ぐ odmieniamy tak samo jak 書く."
+   },
+   {
+    "x": 213,
+    "y": 44,
+    "headword": "泳ぐ",
+    "sentence": "Czasownik 泳ぐ odmieniamy tak samo jak 書く."
+   },
+   {
+    "x": 572,
+    "y": 44,
+    "headword": "書く",
+    "sentence": "Czasownik 泳ぐ odmieniamy tak samo jak 書く."
+   },
+   {
+    "x": 227,
+    "y": 108,
+    "headword": "おはようございます",
+    "sentence": "Rano mówimy おはようございます zamiast こんにちは."
+   },
+   {
+    "x": 451,
+    "y": 108,
+    "headword": "おはようございます",
+    "sentence": "Rano mówimy おはようございます zamiast こんにちは."
+   },
+   {
+    "x": 168,
+    "y": 172,
+    "headword": "に",
+    "sentence": "Partykuła に wskazuje miejsce."
+   },
+   {
+    "x": 225,
+    "y": 236,
+    "headword": "図書館",
+    "sentence": "The word 図書館 means library."
+   }
+  ]
+ },
+ {
+  "file": "page-mixed-vocabulary.png",
+  "words": [
+   {
+    "x": 108,
+    "y": 45,
+    "headword": "切手",
+    "sentence": "切手 (きって) - znaczek pocztowy"
+   },
+   {
+    "x": 82,
+    "y": 97,
+    "headword": "封筒",
+    "sentence": "封筒 (ふうとう) - koperta na listy"
+   },
+   {
+    "x": 82,
+    "y": 149,
+    "headword": "受付",
+    "sentence": "受付 (うけつけ) - recepcja, okienko"
+   },
+   {
+    "x": 108,
+    "y": 201,
+    "headword": "払う",
+    "sentence": "払う (はらう) - płacić za zakupy"
+   },
+   {
+    "x": 108,
+    "y": 253,
+    "headword": "お皿",
+    "sentence": "お皿を洗ってください。"
+   },
+   {
+    "x": 160,
+    "y": 253,
+    "headword": "洗う",
+    "sentence": "お皿を洗ってください。"
+   },
+   {
+    "x": 169,
+    "y": 305,
+    "headword": "に",
+    "sentence": "Instagramに写真を上げた。"
+   },
+   {
+    "x": 273,
+    "y": 305,
+    "headword": "上げる",
+    "sentence": "Instagramに写真を上げた。"
+   },
+   {
+    "x": 163,
+    "y": 357,
+    "headword": "へ",
+    "sentence": "New Yorkへ行きたい。"
+   },
+   {
+    "x": 189,
+    "y": 357,
+    "headword": "行く",
+    "sentence": "New Yorkへ行きたい。"
+   },
+   {
+    "x": 234,
+    "y": 409,
+    "headword": "を",
+    "sentence": "コーヒーに砂糖を入れる。"
+   },
+   {
+    "x": 260,
+    "y": 409,
+    "headword": "入れる",
+    "sentence": "コーヒーに砂糖を入れる。"
+   }
+  ]
+ }
+]

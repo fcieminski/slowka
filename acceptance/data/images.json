@@ -1,0 +1,728 @@
+[
+ {
+  "file": "pl-long.png",
+  "language": "pl",
+  "expected": "Babcia Jadwiga każdej jesieni suszyła śliwki na strychu starego młyna.\nWnuki podjadały je po cichu, choć obiecały, że poczekają do świąt.\nNajmłodszy, Grześ, chował pestki w pudełku po herbacie i liczył je wieczorami.\nPewnego dnia znalazł tam również mosiężny kluczyk i pożółkłą kartkę.\nByło na niej napisane: „Skrzynia stoi pod trzecią belką, licząc od okna”.\nChłopiec pobiegł na górę, ale drzwi zacięły się i nie chciały ustąpić.\nDopiero ciężki łom, pożyczony od kowala, pomógł je wyważyć.\nW środku leżały listy, żołnierska menażka i zdjęcie nieznajomej dziewczyny.\nBabcia długo milczała, a potem usiadła na ławce i zaczęła opowiadać.\nMówiła o wojnie, o głodzie, o łące, przez którą uciekała ze źrebięciem.\nNikt wcześniej nie słyszał, żeby jej głos tak bardzo drżał.\nWieczorem wszyscy zjedli gorącą zupę i obejrzeli zdjęcie jeszcze raz.\nGrześ położył kluczyk pod poduszką, bo chciał śnić o dalszym ciągu.\nRano śnieg przykrył ścieżkę, płot i całe podwórze aż po studnię.",
+  "group": "clean"
+ },
+ {
+  "file": "en-long.png",
+  "language": "en",
+  "expected": "The ferry was late again, and the passengers grumbled beneath their umbrellas.\nMargaret counted her coins twice before buying a lukewarm cup of coffee.\nA stranger beside her was sketching gulls with a stubby purple pencil.\n\"You've drawn that one with three wings,\" she said, trying not to laugh.\nHe shrugged and replied that the wind had been moving too quickly.\nThey talked about lighthouses, burnt toast, and the price of second-hand books.\nBy the time the horn sounded, neither of them wanted to go aboard.\nStill, the queue shuffled forward, and the gangway creaked under every boot.\nHalfway across the bay the engine coughed, sputtered, and fell silent.\nThe captain announced a delay of roughly forty-five minutes.\nSomeone produced a harmonica; someone else shared a bag of roasted chestnuts.\nFog thickened until the shore was only a rumour on the horizon.\nMargaret decided that being stranded was not such a dreadful fate.\nShe asked the stranger to draw a fourth wing, just for good measure.",
+  "group": "clean"
+ },
+ {
+  "file": "ja-long-horizontal.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。\n壊れた柱時計を持って、遠くの町から人が訪ねてくる。\n老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。\nある冬の朝、雪の中を一人の少女が歩いてきた。\n手には、針の止まった銀色の懐中時計を握っていた。\n「父が残した物です。もう一度、音を聞きたいのです」\n老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。\n錆びたねじが一本、奥のほうで斜めに折れていた。\n直すには三日かかると言うと、少女は納屋で待つと答えた。\n夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。\n二日目の晩、老人は若いころに作った部品を引き出しから見つけた。\nそれは少女の時計に、まるで最初からあったように合った。\n三日目の朝、カチカチという音が静かな部屋に響いた。\n少女は目を閉じ、しばらく動かずに耳をすませていた。\n代金はいらないと老人は言い、駅までの道を教えた。\n春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "clean"
+ },
+ {
+  "file": "ja-long-vertical-mincho.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。\n壊れた柱時計を持って、遠くの町から人が訪ねてくる。\n老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。\nある冬の朝、雪の中を一人の少女が歩いてきた。\n手には、針の止まった銀色の懐中時計を握っていた。\n「父が残した物です。もう一度、音を聞きたいのです」\n老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。\n錆びたねじが一本、奥のほうで斜めに折れていた。\n直すには三日かかると言うと、少女は納屋で待つと答えた。\n夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。\n二日目の晩、老人は若いころに作った部品を引き出しから見つけた。\nそれは少女の時計に、まるで最初からあったように合った。\n三日目の朝、カチカチという音が静かな部屋に響いた。\n少女は目を閉じ、しばらく動かずに耳をすませていた。\n代金はいらないと老人は言い、駅までの道を教えた。\n春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "clean"
+ },
+ {
+  "file": "ja-long-vertical-gothic.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。\n壊れた柱時計を持って、遠くの町から人が訪ねてくる。\n老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。\nある冬の朝、雪の中を一人の少女が歩いてきた。\n手には、針の止まった銀色の懐中時計を握っていた。\n「父が残した物です。もう一度、音を聞きたいのです」\n老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。\n錆びたねじが一本、奥のほうで斜めに折れていた。\n直すには三日かかると言うと、少女は納屋で待つと答えた。\n夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。\n二日目の晩、老人は若いころに作った部品を引き出しから見つけた。\nそれは少女の時計に、まるで最初からあったように合った。\n三日目の朝、カチカチという音が静かな部屋に響いた。\n少女は目を閉じ、しばらく動かずに耳をすませていた。\n代金はいらないと老人は言い、駅までの道を教えた。\n春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "clean"
+ },
+ {
+  "file": "ja-long-vertical-tight.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。\n壊れた柱時計を持って、遠くの町から人が訪ねてくる。\n老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。\nある冬の朝、雪の中を一人の少女が歩いてきた。\n手には、針の止まった銀色の懐中時計を握っていた。\n「父が残した物です。もう一度、音を聞きたいのです」\n老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。\n錆びたねじが一本、奥のほうで斜めに折れていた。\n直すには三日かかると言うと、少女は納屋で待つと答えた。\n夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。\n二日目の晩、老人は若いころに作った部品を引き出しから見つけた。\nそれは少女の時計に、まるで最初からあったように合った。\n三日目の朝、カチカチという音が静かな部屋に響いた。\n少女は目を閉じ、しばらく動かずに耳をすませていた。\n代金はいらないと老人は言い、駅までの道を教えた。\n春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "clean"
+ },
+ {
+  "file": "ja-vertical-wrapped.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。壊れた柱時計を持って、遠くの町から人が訪ねてくる。老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。ある冬の朝、雪の中を一人の少女が歩いてきた。手には、針の止まった銀色の懐中時計を握っていた。「父が残した物です。もう一度、音を聞きたいのです」老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。錆びたねじが一本、奥のほうで斜めに折れていた。直すには三日かかると言うと、少女は納屋で待つと答えた。夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。二日目の晩、老人は若いころに作った部品を引き出しから見つけた。それは少女の時計に、まるで最初からあったように合った。三日目の朝、カチカチという音が静かな部屋に響いた。少女は目を閉じ、しばらく動かずに耳をすませていた。代金はいらないと老人は言い、駅までの道を教えた。春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "clean"
+ },
+ {
+  "file": "ja-furigana-horizontal.png",
+  "language": "ja",
+  "expected": "夏休みに友達と海へ泳ぎに行った。\n砂浜で貝殻を拾い、瓶に入れて持ち帰った。\n夕方になると雷が鳴り、急いで宿に戻った。\n晩ご飯は焼き魚と味噌汁で、とてもおいしかった。\n次の朝、虹が港の上に大きくかかっていた。",
+  "group": "furigana"
+ },
+ {
+  "file": "ja-furigana-vertical.png",
+  "language": "ja",
+  "expected": "夏休みに友達と海へ泳ぎに行った。\n砂浜で貝殻を拾い、瓶に入れて持ち帰った。\n夕方になると雷が鳴り、急いで宿に戻った。\n晩ご飯は焼き魚と味噌汁で、とてもおいしかった。\n次の朝、虹が港の上に大きくかかっていた。",
+  "group": "furigana"
+ },
+ {
+  "file": "ja-furigana-horizontal-gothic.png",
+  "language": "ja",
+  "expected": "夏休みに友達と海へ泳ぎに行った。\n砂浜で貝殻を拾い、瓶に入れて持ち帰った。\n夕方になると雷が鳴り、急いで宿に戻った。\n晩ご飯は焼き魚と味噌汁で、とてもおいしかった。\n次の朝、虹が港の上に大きくかかっていた。",
+  "group": "furigana"
+ },
+ {
+  "file": "ja-furigana-none-horizontal.png",
+  "language": "ja",
+  "expected": "夏休みに友達と海へ泳ぎに行った。\n砂浜で貝殻を拾い、瓶に入れて持ち帰った。\n夕方になると雷が鳴り、急いで宿に戻った。\n晩ご飯は焼き魚と味噌汁で、とてもおいしかった。\n次の朝、虹が港の上に大きくかかっていた。",
+  "group": "no-furigana"
+ },
+ {
+  "file": "ja-furigana-none-vertical.png",
+  "language": "ja",
+  "expected": "夏休みに友達と海へ泳ぎに行った。\n砂浜で貝殻を拾い、瓶に入れて持ち帰った。\n夕方になると雷が鳴り、急いで宿に戻った。\n晩ご飯は焼き魚と味噌汁で、とてもおいしかった。\n次の朝、虹が港の上に大きくかかっていた。",
+  "group": "no-furigana"
+ },
+ {
+  "file": "pl-small-11-2x.png",
+  "language": "pl",
+  "expected": "Babcia Jadwiga każdej jesieni suszyła śliwki na strychu starego młyna.\nWnuki podjadały je po cichu, choć obiecały, że poczekają do świąt.\nNajmłodszy, Grześ, chował pestki w pudełku po herbacie i liczył je wieczorami.\nPewnego dnia znalazł tam również mosiężny kluczyk i pożółkłą kartkę.\nByło na niej napisane: „Skrzynia stoi pod trzecią belką, licząc od okna”.\nChłopiec pobiegł na górę, ale drzwi zacięły się i nie chciały ustąpić.\nDopiero ciężki łom, pożyczony od kowala, pomógł je wyważyć.\nW środku leżały listy, żołnierska menażka i zdjęcie nieznajomej dziewczyny.\nBabcia długo milczała, a potem usiadła na ławce i zaczęła opowiadać.\nMówiła o wojnie, o głodzie, o łące, przez którą uciekała ze źrebięciem.\nNikt wcześniej nie słyszał, żeby jej głos tak bardzo drżał.\nWieczorem wszyscy zjedli gorącą zupę i obejrzeli zdjęcie jeszcze raz.\nGrześ położył kluczyk pod poduszką, bo chciał śnić o dalszym ciągu.\nRano śnieg przykrył ścieżkę, płot i całe podwórze aż po studnię.",
+  "group": "clean"
+ },
+ {
+  "file": "pl-small-13-2x.png",
+  "language": "pl",
+  "expected": "Babcia Jadwiga każdej jesieni suszyła śliwki na strychu starego młyna.\nWnuki podjadały je po cichu, choć obiecały, że poczekają do świąt.\nNajmłodszy, Grześ, chował pestki w pudełku po herbacie i liczył je wieczorami.\nPewnego dnia znalazł tam również mosiężny kluczyk i pożółkłą kartkę.\nByło na niej napisane: „Skrzynia stoi pod trzecią belką, licząc od okna”.\nChłopiec pobiegł na górę, ale drzwi zacięły się i nie chciały ustąpić.\nDopiero ciężki łom, pożyczony od kowala, pomógł je wyważyć.\nW środku leżały listy, żołnierska menażka i zdjęcie nieznajomej dziewczyny.\nBabcia długo milczała, a potem usiadła na ławce i zaczęła opowiadać.\nMówiła o wojnie, o głodzie, o łące, przez którą uciekała ze źrebięciem.\nNikt wcześniej nie słyszał, żeby jej głos tak bardzo drżał.\nWieczorem wszyscy zjedli gorącą zupę i obejrzeli zdjęcie jeszcze raz.\nGrześ położył kluczyk pod poduszką, bo chciał śnić o dalszym ciągu.\nRano śnieg przykrył ścieżkę, płot i całe podwórze aż po studnię.",
+  "group": "clean"
+ },
+ {
+  "file": "en-small-11-2x.png",
+  "language": "en",
+  "expected": "The ferry was late again, and the passengers grumbled beneath their umbrellas.\nMargaret counted her coins twice before buying a lukewarm cup of coffee.\nA stranger beside her was sketching gulls with a stubby purple pencil.\n\"You've drawn that one with three wings,\" she said, trying not to laugh.\nHe shrugged and replied that the wind had been moving too quickly.\nThey talked about lighthouses, burnt toast, and the price of second-hand books.\nBy the time the horn sounded, neither of them wanted to go aboard.\nStill, the queue shuffled forward, and the gangway creaked under every boot.\nHalfway across the bay the engine coughed, sputtered, and fell silent.\nThe captain announced a delay of roughly forty-five minutes.\nSomeone produced a harmonica; someone else shared a bag of roasted chestnuts.\nFog thickened until the shore was only a rumour on the horizon.\nMargaret decided that being stranded was not such a dreadful fate.\nShe asked the stranger to draw a fourth wing, just for good measure.",
+  "group": "clean"
+ },
+ {
+  "file": "en-small-13-2x.png",
+  "language": "en",
+  "expected": "The ferry was late again, and the passengers grumbled beneath their umbrellas.\nMargaret counted her coins twice before buying a lukewarm cup of coffee.\nA stranger beside her was sketching gulls with a stubby purple pencil.\n\"You've drawn that one with three wings,\" she said, trying not to laugh.\nHe shrugged and replied that the wind had been moving too quickly.\nThey talked about lighthouses, burnt toast, and the price of second-hand books.\nBy the time the horn sounded, neither of them wanted to go aboard.\nStill, the queue shuffled forward, and the gangway creaked under every boot.\nHalfway across the bay the engine coughed, sputtered, and fell silent.\nThe captain announced a delay of roughly forty-five minutes.\nSomeone produced a harmonica; someone else shared a bag of roasted chestnuts.\nFog thickened until the shore was only a rumour on the horizon.\nMargaret decided that being stranded was not such a dreadful fate.\nShe asked the stranger to draw a fourth wing, just for good measure.",
+  "group": "clean"
+ },
+ {
+  "file": "ja-small-11-2x.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。\n壊れた柱時計を持って、遠くの町から人が訪ねてくる。\n老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。\nある冬の朝、雪の中を一人の少女が歩いてきた。\n手には、針の止まった銀色の懐中時計を握っていた。\n「父が残した物です。もう一度、音を聞きたいのです」\n老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。\n錆びたねじが一本、奥のほうで斜めに折れていた。\n直すには三日かかると言うと、少女は納屋で待つと答えた。\n夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。\n二日目の晩、老人は若いころに作った部品を引き出しから見つけた。\nそれは少女の時計に、まるで最初からあったように合った。\n三日目の朝、カチカチという音が静かな部屋に響いた。\n少女は目を閉じ、しばらく動かずに耳をすませていた。\n代金はいらないと老人は言い、駅までの道を教えた。\n春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "clean"
+ },
+ {
+  "file": "ja-small-13-2x.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。\n壊れた柱時計を持って、遠くの町から人が訪ねてくる。\n老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。\nある冬の朝、雪の中を一人の少女が歩いてきた。\n手には、針の止まった銀色の懐中時計を握っていた。\n「父が残した物です。もう一度、音を聞きたいのです」\n老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。\n錆びたねじが一本、奥のほうで斜めに折れていた。\n直すには三日かかると言うと、少女は納屋で待つと答えた。\n夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。\n二日目の晩、老人は若いころに作った部品を引き出しから見つけた。\nそれは少女の時計に、まるで最初からあったように合った。\n三日目の朝、カチカチという音が静かな部屋に響いた。\n少女は目を閉じ、しばらく動かずに耳をすませていた。\n代金はいらないと老人は言い、駅までの道を教えた。\n春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "clean"
+ },
+ {
+  "file": "rubi-mincho-28-horizontal.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。\n壊れた柱時計を持って、遠くの町から人が訪ねてくる。\n老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。\nある冬の朝、雪の中を一人の少女が歩いてきた。\n手には、針の止まった銀色の懐中時計を握っていた。\n「父が残した物です。もう一度、音を聞きたいのです」\n老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。\n錆びたねじが一本、奥のほうで斜めに折れていた。\n直すには三日かかると言うと、少女は納屋で待つと答えた。\n夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。\n二日目の晩、老人は若いころに作った部品を引き出しから見つけた。\nそれは少女の時計に、まるで最初からあったように合った。\n三日目の朝、カチカチという音が静かな部屋に響いた。\n少女は目を閉じ、しばらく動かずに耳をすませていた。\n代金はいらないと老人は言い、駅までの道を教えた。\n春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "furigana"
+ },
+ {
+  "file": "norubi-mincho-28-horizontal.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。\n壊れた柱時計を持って、遠くの町から人が訪ねてくる。\n老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。\nある冬の朝、雪の中を一人の少女が歩いてきた。\n手には、針の止まった銀色の懐中時計を握っていた。\n「父が残した物です。もう一度、音を聞きたいのです」\n老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。\n錆びたねじが一本、奥のほうで斜めに折れていた。\n直すには三日かかると言うと、少女は納屋で待つと答えた。\n夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。\n二日目の晩、老人は若いころに作った部品を引き出しから見つけた。\nそれは少女の時計に、まるで最初からあったように合った。\n三日目の朝、カチカチという音が静かな部屋に響いた。\n少女は目を閉じ、しばらく動かずに耳をすませていた。\n代金はいらないと老人は言い、駅までの道を教えた。\n春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "no-furigana"
+ },
+ {
+  "file": "rubi-mincho-28-vertical.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。\n壊れた柱時計を持って、遠くの町から人が訪ねてくる。\n老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。\nある冬の朝、雪の中を一人の少女が歩いてきた。\n手には、針の止まった銀色の懐中時計を握っていた。\n「父が残した物です。もう一度、音を聞きたいのです」\n老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。\n錆びたねじが一本、奥のほうで斜めに折れていた。\n直すには三日かかると言うと、少女は納屋で待つと答えた。\n夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。\n二日目の晩、老人は若いころに作った部品を引き出しから見つけた。\nそれは少女の時計に、まるで最初からあったように合った。\n三日目の朝、カチカチという音が静かな部屋に響いた。\n少女は目を閉じ、しばらく動かずに耳をすませていた。\n代金はいらないと老人は言い、駅までの道を教えた。\n春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "furigana"
+ },
+ {
+  "file": "norubi-mincho-28-vertical.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。\n壊れた柱時計を持って、遠くの町から人が訪ねてくる。\n老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。\nある冬の朝、雪の中を一人の少女が歩いてきた。\n手には、針の止まった銀色の懐中時計を握っていた。\n「父が残した物です。もう一度、音を聞きたいのです」\n老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。\n錆びたねじが一本、奥のほうで斜めに折れていた。\n直すには三日かかると言うと、少女は納屋で待つと答えた。\n夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。\n二日目の晩、老人は若いころに作った部品を引き出しから見つけた。\nそれは少女の時計に、まるで最初からあったように合った。\n三日目の朝、カチカチという音が静かな部屋に響いた。\n少女は目を閉じ、しばらく動かずに耳をすませていた。\n代金はいらないと老人は言い、駅までの道を教えた。\n春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "no-furigana"
+ },
+ {
+  "file": "rubi-gothic-28-horizontal.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。\n壊れた柱時計を持って、遠くの町から人が訪ねてくる。\n老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。\nある冬の朝、雪の中を一人の少女が歩いてきた。\n手には、針の止まった銀色の懐中時計を握っていた。\n「父が残した物です。もう一度、音を聞きたいのです」\n老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。\n錆びたねじが一本、奥のほうで斜めに折れていた。\n直すには三日かかると言うと、少女は納屋で待つと答えた。\n夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。\n二日目の晩、老人は若いころに作った部品を引き出しから見つけた。\nそれは少女の時計に、まるで最初からあったように合った。\n三日目の朝、カチカチという音が静かな部屋に響いた。\n少女は目を閉じ、しばらく動かずに耳をすませていた。\n代金はいらないと老人は言い、駅までの道を教えた。\n春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "furigana"
+ },
+ {
+  "file": "norubi-gothic-28-horizontal.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。\n壊れた柱時計を持って、遠くの町から人が訪ねてくる。\n老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。\nある冬の朝、雪の中を一人の少女が歩いてきた。\n手には、針の止まった銀色の懐中時計を握っていた。\n「父が残した物です。もう一度、音を聞きたいのです」\n老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。\n錆びたねじが一本、奥のほうで斜めに折れていた。\n直すには三日かかると言うと、少女は納屋で待つと答えた。\n夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。\n二日目の晩、老人は若いころに作った部品を引き出しから見つけた。\nそれは少女の時計に、まるで最初からあったように合った。\n三日目の朝、カチカチという音が静かな部屋に響いた。\n少女は目を閉じ、しばらく動かずに耳をすませていた。\n代金はいらないと老人は言い、駅までの道を教えた。\n春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "no-furigana"
+ },
+ {
+  "file": "rubi-gothic-28-vertical.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。\n壊れた柱時計を持って、遠くの町から人が訪ねてくる。\n老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。\nある冬の朝、雪の中を一人の少女が歩いてきた。\n手には、針の止まった銀色の懐中時計を握っていた。\n「父が残した物です。もう一度、音を聞きたいのです」\n老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。\n錆びたねじが一本、奥のほうで斜めに折れていた。\n直すには三日かかると言うと、少女は納屋で待つと答えた。\n夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。\n二日目の晩、老人は若いころに作った部品を引き出しから見つけた。\nそれは少女の時計に、まるで最初からあったように合った。\n三日目の朝、カチカチという音が静かな部屋に響いた。\n少女は目を閉じ、しばらく動かずに耳をすませていた。\n代金はいらないと老人は言い、駅までの道を教えた。\n春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "furigana"
+ },
+ {
+  "file": "norubi-gothic-28-vertical.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。\n壊れた柱時計を持って、遠くの町から人が訪ねてくる。\n老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。\nある冬の朝、雪の中を一人の少女が歩いてきた。\n手には、針の止まった銀色の懐中時計を握っていた。\n「父が残した物です。もう一度、音を聞きたいのです」\n老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。\n錆びたねじが一本、奥のほうで斜めに折れていた。\n直すには三日かかると言うと、少女は納屋で待つと答えた。\n夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。\n二日目の晩、老人は若いころに作った部品を引き出しから見つけた。\nそれは少女の時計に、まるで最初からあったように合った。\n三日目の朝、カチカチという音が静かな部屋に響いた。\n少女は目を閉じ、しばらく動かずに耳をすませていた。\n代金はいらないと老人は言い、駅までの道を教えた。\n春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "no-furigana"
+ },
+ {
+  "file": "rubi-mincho-20-horizontal.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。\n壊れた柱時計を持って、遠くの町から人が訪ねてくる。\n老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。\nある冬の朝、雪の中を一人の少女が歩いてきた。\n手には、針の止まった銀色の懐中時計を握っていた。\n「父が残した物です。もう一度、音を聞きたいのです」\n老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。\n錆びたねじが一本、奥のほうで斜めに折れていた。\n直すには三日かかると言うと、少女は納屋で待つと答えた。\n夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。\n二日目の晩、老人は若いころに作った部品を引き出しから見つけた。\nそれは少女の時計に、まるで最初からあったように合った。\n三日目の朝、カチカチという音が静かな部屋に響いた。\n少女は目を閉じ、しばらく動かずに耳をすませていた。\n代金はいらないと老人は言い、駅までの道を教えた。\n春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "furigana"
+ },
+ {
+  "file": "rubi-mincho-20-vertical.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。\n壊れた柱時計を持って、遠くの町から人が訪ねてくる。\n老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。\nある冬の朝、雪の中を一人の少女が歩いてきた。\n手には、針の止まった銀色の懐中時計を握っていた。\n「父が残した物です。もう一度、音を聞きたいのです」\n老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。\n錆びたねじが一本、奥のほうで斜めに折れていた。\n直すには三日かかると言うと、少女は納屋で待つと答えた。\n夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。\n二日目の晩、老人は若いころに作った部品を引き出しから見つけた。\nそれは少女の時計に、まるで最初からあったように合った。\n三日目の朝、カチカチという音が静かな部屋に響いた。\n少女は目を閉じ、しばらく動かずに耳をすませていた。\n代金はいらないと老人は言い、駅までの道を教えた。\n春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "furigana"
+ },
+ {
+  "file": "rubi-mincho-28-loose-horizontal.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。\n壊れた柱時計を持って、遠くの町から人が訪ねてくる。\n老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。\nある冬の朝、雪の中を一人の少女が歩いてきた。\n手には、針の止まった銀色の懐中時計を握っていた。\n「父が残した物です。もう一度、音を聞きたいのです」\n老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。\n錆びたねじが一本、奥のほうで斜めに折れていた。\n直すには三日かかると言うと、少女は納屋で待つと答えた。\n夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。\n二日目の晩、老人は若いころに作った部品を引き出しから見つけた。\nそれは少女の時計に、まるで最初からあったように合った。\n三日目の朝、カチカチという音が静かな部屋に響いた。\n少女は目を閉じ、しばらく動かずに耳をすませていた。\n代金はいらないと老人は言い、駅までの道を教えた。\n春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "furigana"
+ },
+ {
+  "file": "rubi-mincho-28-loose-vertical.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。\n壊れた柱時計を持って、遠くの町から人が訪ねてくる。\n老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。\nある冬の朝、雪の中を一人の少女が歩いてきた。\n手には、針の止まった銀色の懐中時計を握っていた。\n「父が残した物です。もう一度、音を聞きたいのです」\n老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。\n錆びたねじが一本、奥のほうで斜めに折れていた。\n直すには三日かかると言うと、少女は納屋で待つと答えた。\n夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。\n二日目の晩、老人は若いころに作った部品を引き出しから見つけた。\nそれは少女の時計に、まるで最初からあったように合った。\n三日目の朝、カチカチという音が静かな部屋に響いた。\n少女は目を閉じ、しばらく動かずに耳をすませていた。\n代金はいらないと老人は言い、駅までの道を教えた。\n春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "furigana"
+ },
+ {
+  "file": "rubi-sparse-horizontal.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。\n壊れた柱時計を持って、遠くの町から人が訪ねてくる。\n老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。\nある冬の朝、雪の中を一人の少女が歩いてきた。\n手には、針の止まった銀色の懐中時計を握っていた。\n「父が残した物です。もう一度、音を聞きたいのです」\n老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。\n錆びたねじが一本、奥のほうで斜めに折れていた。\n直すには三日かかると言うと、少女は納屋で待つと答えた。\n夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。\n二日目の晩、老人は若いころに作った部品を引き出しから見つけた。\nそれは少女の時計に、まるで最初からあったように合った。\n三日目の朝、カチカチという音が静かな部屋に響いた。\n少女は目を閉じ、しばらく動かずに耳をすませていた。\n代金はいらないと老人は言い、駅までの道を教えた。\n春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "furigana"
+ },
+ {
+  "file": "rubi-sparse-vertical.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。\n壊れた柱時計を持って、遠くの町から人が訪ねてくる。\n老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。\nある冬の朝、雪の中を一人の少女が歩いてきた。\n手には、針の止まった銀色の懐中時計を握っていた。\n「父が残した物です。もう一度、音を聞きたいのです」\n老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。\n錆びたねじが一本、奥のほうで斜めに折れていた。\n直すには三日かかると言うと、少女は納屋で待つと答えた。\n夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。\n二日目の晩、老人は若いころに作った部品を引き出しから見つけた。\nそれは少女の時計に、まるで最初からあったように合った。\n三日目の朝、カチカチという音が静かな部屋に響いた。\n少女は目を閉じ、しばらく動かずに耳をすませていた。\n代金はいらないと老人は言い、駅までの道を教えた。\n春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "furigana"
+ },
+ {
+  "file": "w100-ja-000-large.png",
+  "language": "ja",
+  "expected": "水",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-000-small.png",
+  "language": "ja",
+  "expected": "水",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-001-large.png",
+  "language": "ja",
+  "expected": "家",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-001-small.png",
+  "language": "ja",
+  "expected": "家",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-006-large.png",
+  "language": "ja",
+  "expected": "朝",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-006-small.png",
+  "language": "ja",
+  "expected": "朝",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-007-large.png",
+  "language": "ja",
+  "expected": "夜",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-007-small.png",
+  "language": "ja",
+  "expected": "夜",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-008-large.png",
+  "language": "ja",
+  "expected": "窓",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-008-small.png",
+  "language": "ja",
+  "expected": "窓",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-009-large.png",
+  "language": "ja",
+  "expected": "道",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-009-small.png",
+  "language": "ja",
+  "expected": "道",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-010-large.png",
+  "language": "ja",
+  "expected": "町",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-010-small.png",
+  "language": "ja",
+  "expected": "町",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-011-large.png",
+  "language": "ja",
+  "expected": "国",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-011-small.png",
+  "language": "ja",
+  "expected": "国",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-013-large.png",
+  "language": "ja",
+  "expected": "話",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-013-small.png",
+  "language": "ja",
+  "expected": "話",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-018-large.png",
+  "language": "ja",
+  "expected": "紙",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-018-small.png",
+  "language": "ja",
+  "expected": "紙",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-020-large.png",
+  "language": "ja",
+  "expected": "庭",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-020-small.png",
+  "language": "ja",
+  "expected": "庭",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-021-large.png",
+  "language": "ja",
+  "expected": "花",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-021-small.png",
+  "language": "ja",
+  "expected": "花",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-026-large.png",
+  "language": "ja",
+  "expected": "夏",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-026-small.png",
+  "language": "ja",
+  "expected": "夏",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-027-large.png",
+  "language": "ja",
+  "expected": "冬",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-027-small.png",
+  "language": "ja",
+  "expected": "冬",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-028-large.png",
+  "language": "ja",
+  "expected": "春",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-028-small.png",
+  "language": "ja",
+  "expected": "春",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-029-large.png",
+  "language": "ja",
+  "expected": "秋",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-029-small.png",
+  "language": "ja",
+  "expected": "秋",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-031-large.png",
+  "language": "ja",
+  "expected": "島",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-031-small.png",
+  "language": "ja",
+  "expected": "島",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-032-large.png",
+  "language": "ja",
+  "expected": "山",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-032-small.png",
+  "language": "ja",
+  "expected": "山",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-033-large.png",
+  "language": "ja",
+  "expected": "川",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-033-small.png",
+  "language": "ja",
+  "expected": "川",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-034-large.png",
+  "language": "ja",
+  "expected": "森",
+  "group": "kanji"
+ },
+ {
+  "file": "w100-ja-034-small.png",
+  "language": "ja",
+  "expected": "森",
+  "group": "kanji"
+ },
+ {
+  "file": "columns-pl-Time-16-30.png",
+  "language": "pl",
+  "expected": "Babcia Jadwiga każdej jesieni suszyła śliwki na strychu starego młyna. Wnuki podjadały je po cichu, choć obiecały, że poczekają do świąt. Najmłodszy, Grześ, chował pestki w pudełku po herbacie i liczył je wieczorami. Pewnego dnia znalazł tam również mosiężny kluczyk i pożółkłą kartkę. Było na niej napisane: „Skrzynia stoi pod trzecią belką, licząc od okna”. Chłopiec pobiegł na górę, ale drzwi zacięły się i nie chciały ustąpić. Dopiero ciężki łom, pożyczony od kowala, pomógł je wyważyć. W środku leżały listy, żołnierska menażka i zdjęcie nieznajomej dziewczyny. Babcia długo milczała, a potem usiadła na ławce i zaczęła opowiadać. Mówiła o wojnie, o głodzie, o łące, przez którą uciekała ze źrebięciem. Nikt wcześniej nie słyszał, żeby jej głos tak bardzo drżał. Wieczorem wszyscy zjedli gorącą zupę i obejrzeli zdjęcie jeszcze raz. Grześ położył kluczyk pod poduszką, bo chciał śnić o dalszym ciągu. Rano śnieg przykrył ścieżkę, płot i całe podwórze aż po studnię.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-pl-Time-16-60.png",
+  "language": "pl",
+  "expected": "Babcia Jadwiga każdej jesieni suszyła śliwki na strychu starego młyna. Wnuki podjadały je po cichu, choć obiecały, że poczekają do świąt. Najmłodszy, Grześ, chował pestki w pudełku po herbacie i liczył je wieczorami. Pewnego dnia znalazł tam również mosiężny kluczyk i pożółkłą kartkę. Było na niej napisane: „Skrzynia stoi pod trzecią belką, licząc od okna”. Chłopiec pobiegł na górę, ale drzwi zacięły się i nie chciały ustąpić. Dopiero ciężki łom, pożyczony od kowala, pomógł je wyważyć. W środku leżały listy, żołnierska menażka i zdjęcie nieznajomej dziewczyny. Babcia długo milczała, a potem usiadła na ławce i zaczęła opowiadać. Mówiła o wojnie, o głodzie, o łące, przez którą uciekała ze źrebięciem. Nikt wcześniej nie słyszał, żeby jej głos tak bardzo drżał. Wieczorem wszyscy zjedli gorącą zupę i obejrzeli zdjęcie jeszcze raz. Grześ położył kluczyk pod poduszką, bo chciał śnić o dalszym ciągu. Rano śnieg przykrył ścieżkę, płot i całe podwórze aż po studnię.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-pl-Time-16-100.png",
+  "language": "pl",
+  "expected": "Babcia Jadwiga każdej jesieni suszyła śliwki na strychu starego młyna. Wnuki podjadały je po cichu, choć obiecały, że poczekają do świąt. Najmłodszy, Grześ, chował pestki w pudełku po herbacie i liczył je wieczorami. Pewnego dnia znalazł tam również mosiężny kluczyk i pożółkłą kartkę. Było na niej napisane: „Skrzynia stoi pod trzecią belką, licząc od okna”. Chłopiec pobiegł na górę, ale drzwi zacięły się i nie chciały ustąpić. Dopiero ciężki łom, pożyczony od kowala, pomógł je wyważyć. W środku leżały listy, żołnierska menażka i zdjęcie nieznajomej dziewczyny. Babcia długo milczała, a potem usiadła na ławce i zaczęła opowiadać. Mówiła o wojnie, o głodzie, o łące, przez którą uciekała ze źrebięciem. Nikt wcześniej nie słyszał, żeby jej głos tak bardzo drżał. Wieczorem wszyscy zjedli gorącą zupę i obejrzeli zdjęcie jeszcze raz. Grześ położył kluczyk pod poduszką, bo chciał śnić o dalszym ciągu. Rano śnieg przykrył ścieżkę, płot i całe podwórze aż po studnię.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-pl-Time-16-160.png",
+  "language": "pl",
+  "expected": "Babcia Jadwiga każdej jesieni suszyła śliwki na strychu starego młyna. Wnuki podjadały je po cichu, choć obiecały, że poczekają do świąt. Najmłodszy, Grześ, chował pestki w pudełku po herbacie i liczył je wieczorami. Pewnego dnia znalazł tam również mosiężny kluczyk i pożółkłą kartkę. Było na niej napisane: „Skrzynia stoi pod trzecią belką, licząc od okna”. Chłopiec pobiegł na górę, ale drzwi zacięły się i nie chciały ustąpić. Dopiero ciężki łom, pożyczony od kowala, pomógł je wyważyć. W środku leżały listy, żołnierska menażka i zdjęcie nieznajomej dziewczyny. Babcia długo milczała, a potem usiadła na ławce i zaczęła opowiadać. Mówiła o wojnie, o głodzie, o łące, przez którą uciekała ze źrebięciem. Nikt wcześniej nie słyszał, żeby jej głos tak bardzo drżał. Wieczorem wszyscy zjedli gorącą zupę i obejrzeli zdjęcie jeszcze raz. Grześ położył kluczyk pod poduszką, bo chciał śnić o dalszym ciągu. Rano śnieg przykrył ścieżkę, płot i całe podwórze aż po studnię.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-pl-Time-24-30.png",
+  "language": "pl",
+  "expected": "Babcia Jadwiga każdej jesieni suszyła śliwki na strychu starego młyna. Wnuki podjadały je po cichu, choć obiecały, że poczekają do świąt. Najmłodszy, Grześ, chował pestki w pudełku po herbacie i liczył je wieczorami. Pewnego dnia znalazł tam również mosiężny kluczyk i pożółkłą kartkę. Było na niej napisane: „Skrzynia stoi pod trzecią belką, licząc od okna”. Chłopiec pobiegł na górę, ale drzwi zacięły się i nie chciały ustąpić. Dopiero ciężki łom, pożyczony od kowala, pomógł je wyważyć. W środku leżały listy, żołnierska menażka i zdjęcie nieznajomej dziewczyny. Babcia długo milczała, a potem usiadła na ławce i zaczęła opowiadać. Mówiła o wojnie, o głodzie, o łące, przez którą uciekała ze źrebięciem. Nikt wcześniej nie słyszał, żeby jej głos tak bardzo drżał. Wieczorem wszyscy zjedli gorącą zupę i obejrzeli zdjęcie jeszcze raz. Grześ położył kluczyk pod poduszką, bo chciał śnić o dalszym ciągu. Rano śnieg przykrył ścieżkę, płot i całe podwórze aż po studnię.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-pl-Time-24-60.png",
+  "language": "pl",
+  "expected": "Babcia Jadwiga każdej jesieni suszyła śliwki na strychu starego młyna. Wnuki podjadały je po cichu, choć obiecały, że poczekają do świąt. Najmłodszy, Grześ, chował pestki w pudełku po herbacie i liczył je wieczorami. Pewnego dnia znalazł tam również mosiężny kluczyk i pożółkłą kartkę. Było na niej napisane: „Skrzynia stoi pod trzecią belką, licząc od okna”. Chłopiec pobiegł na górę, ale drzwi zacięły się i nie chciały ustąpić. Dopiero ciężki łom, pożyczony od kowala, pomógł je wyważyć. W środku leżały listy, żołnierska menażka i zdjęcie nieznajomej dziewczyny. Babcia długo milczała, a potem usiadła na ławce i zaczęła opowiadać. Mówiła o wojnie, o głodzie, o łące, przez którą uciekała ze źrebięciem. Nikt wcześniej nie słyszał, żeby jej głos tak bardzo drżał. Wieczorem wszyscy zjedli gorącą zupę i obejrzeli zdjęcie jeszcze raz. Grześ położył kluczyk pod poduszką, bo chciał śnić o dalszym ciągu. Rano śnieg przykrył ścieżkę, płot i całe podwórze aż po studnię.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-pl-Time-24-100.png",
+  "language": "pl",
+  "expected": "Babcia Jadwiga każdej jesieni suszyła śliwki na strychu starego młyna. Wnuki podjadały je po cichu, choć obiecały, że poczekają do świąt. Najmłodszy, Grześ, chował pestki w pudełku po herbacie i liczył je wieczorami. Pewnego dnia znalazł tam również mosiężny kluczyk i pożółkłą kartkę. Było na niej napisane: „Skrzynia stoi pod trzecią belką, licząc od okna”. Chłopiec pobiegł na górę, ale drzwi zacięły się i nie chciały ustąpić. Dopiero ciężki łom, pożyczony od kowala, pomógł je wyważyć. W środku leżały listy, żołnierska menażka i zdjęcie nieznajomej dziewczyny. Babcia długo milczała, a potem usiadła na ławce i zaczęła opowiadać. Mówiła o wojnie, o głodzie, o łące, przez którą uciekała ze źrebięciem. Nikt wcześniej nie słyszał, żeby jej głos tak bardzo drżał. Wieczorem wszyscy zjedli gorącą zupę i obejrzeli zdjęcie jeszcze raz. Grześ położył kluczyk pod poduszką, bo chciał śnić o dalszym ciągu. Rano śnieg przykrył ścieżkę, płot i całe podwórze aż po studnię.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-pl-Time-24-160.png",
+  "language": "pl",
+  "expected": "Babcia Jadwiga każdej jesieni suszyła śliwki na strychu starego młyna. Wnuki podjadały je po cichu, choć obiecały, że poczekają do świąt. Najmłodszy, Grześ, chował pestki w pudełku po herbacie i liczył je wieczorami. Pewnego dnia znalazł tam również mosiężny kluczyk i pożółkłą kartkę. Było na niej napisane: „Skrzynia stoi pod trzecią belką, licząc od okna”. Chłopiec pobiegł na górę, ale drzwi zacięły się i nie chciały ustąpić. Dopiero ciężki łom, pożyczony od kowala, pomógł je wyważyć. W środku leżały listy, żołnierska menażka i zdjęcie nieznajomej dziewczyny. Babcia długo milczała, a potem usiadła na ławce i zaczęła opowiadać. Mówiła o wojnie, o głodzie, o łące, przez którą uciekała ze źrebięciem. Nikt wcześniej nie słyszał, żeby jej głos tak bardzo drżał. Wieczorem wszyscy zjedli gorącą zupę i obejrzeli zdjęcie jeszcze raz. Grześ położył kluczyk pod poduszką, bo chciał śnić o dalszym ciągu. Rano śnieg przykrył ścieżkę, płot i całe podwórze aż po studnię.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-pl-Helv-16-30.png",
+  "language": "pl",
+  "expected": "Babcia Jadwiga każdej jesieni suszyła śliwki na strychu starego młyna. Wnuki podjadały je po cichu, choć obiecały, że poczekają do świąt. Najmłodszy, Grześ, chował pestki w pudełku po herbacie i liczył je wieczorami. Pewnego dnia znalazł tam również mosiężny kluczyk i pożółkłą kartkę. Było na niej napisane: „Skrzynia stoi pod trzecią belką, licząc od okna”. Chłopiec pobiegł na górę, ale drzwi zacięły się i nie chciały ustąpić. Dopiero ciężki łom, pożyczony od kowala, pomógł je wyważyć. W środku leżały listy, żołnierska menażka i zdjęcie nieznajomej dziewczyny. Babcia długo milczała, a potem usiadła na ławce i zaczęła opowiadać. Mówiła o wojnie, o głodzie, o łące, przez którą uciekała ze źrebięciem. Nikt wcześniej nie słyszał, żeby jej głos tak bardzo drżał. Wieczorem wszyscy zjedli gorącą zupę i obejrzeli zdjęcie jeszcze raz. Grześ położył kluczyk pod poduszką, bo chciał śnić o dalszym ciągu. Rano śnieg przykrył ścieżkę, płot i całe podwórze aż po studnię.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-pl-Helv-16-60.png",
+  "language": "pl",
+  "expected": "Babcia Jadwiga każdej jesieni suszyła śliwki na strychu starego młyna. Wnuki podjadały je po cichu, choć obiecały, że poczekają do świąt. Najmłodszy, Grześ, chował pestki w pudełku po herbacie i liczył je wieczorami. Pewnego dnia znalazł tam również mosiężny kluczyk i pożółkłą kartkę. Było na niej napisane: „Skrzynia stoi pod trzecią belką, licząc od okna”. Chłopiec pobiegł na górę, ale drzwi zacięły się i nie chciały ustąpić. Dopiero ciężki łom, pożyczony od kowala, pomógł je wyważyć. W środku leżały listy, żołnierska menażka i zdjęcie nieznajomej dziewczyny. Babcia długo milczała, a potem usiadła na ławce i zaczęła opowiadać. Mówiła o wojnie, o głodzie, o łące, przez którą uciekała ze źrebięciem. Nikt wcześniej nie słyszał, żeby jej głos tak bardzo drżał. Wieczorem wszyscy zjedli gorącą zupę i obejrzeli zdjęcie jeszcze raz. Grześ położył kluczyk pod poduszką, bo chciał śnić o dalszym ciągu. Rano śnieg przykrył ścieżkę, płot i całe podwórze aż po studnię.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-pl-Helv-16-100.png",
+  "language": "pl",
+  "expected": "Babcia Jadwiga każdej jesieni suszyła śliwki na strychu starego młyna. Wnuki podjadały je po cichu, choć obiecały, że poczekają do świąt. Najmłodszy, Grześ, chował pestki w pudełku po herbacie i liczył je wieczorami. Pewnego dnia znalazł tam również mosiężny kluczyk i pożółkłą kartkę. Było na niej napisane: „Skrzynia stoi pod trzecią belką, licząc od okna”. Chłopiec pobiegł na górę, ale drzwi zacięły się i nie chciały ustąpić. Dopiero ciężki łom, pożyczony od kowala, pomógł je wyważyć. W środku leżały listy, żołnierska menażka i zdjęcie nieznajomej dziewczyny. Babcia długo milczała, a potem usiadła na ławce i zaczęła opowiadać. Mówiła o wojnie, o głodzie, o łące, przez którą uciekała ze źrebięciem. Nikt wcześniej nie słyszał, żeby jej głos tak bardzo drżał. Wieczorem wszyscy zjedli gorącą zupę i obejrzeli zdjęcie jeszcze raz. Grześ położył kluczyk pod poduszką, bo chciał śnić o dalszym ciągu. Rano śnieg przykrył ścieżkę, płot i całe podwórze aż po studnię.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-pl-Helv-16-160.png",
+  "language": "pl",
+  "expected": "Babcia Jadwiga każdej jesieni suszyła śliwki na strychu starego młyna. Wnuki podjadały je po cichu, choć obiecały, że poczekają do świąt. Najmłodszy, Grześ, chował pestki w pudełku po herbacie i liczył je wieczorami. Pewnego dnia znalazł tam również mosiężny kluczyk i pożółkłą kartkę. Było na niej napisane: „Skrzynia stoi pod trzecią belką, licząc od okna”. Chłopiec pobiegł na górę, ale drzwi zacięły się i nie chciały ustąpić. Dopiero ciężki łom, pożyczony od kowala, pomógł je wyważyć. W środku leżały listy, żołnierska menażka i zdjęcie nieznajomej dziewczyny. Babcia długo milczała, a potem usiadła na ławce i zaczęła opowiadać. Mówiła o wojnie, o głodzie, o łące, przez którą uciekała ze źrebięciem. Nikt wcześniej nie słyszał, żeby jej głos tak bardzo drżał. Wieczorem wszyscy zjedli gorącą zupę i obejrzeli zdjęcie jeszcze raz. Grześ położył kluczyk pod poduszką, bo chciał śnić o dalszym ciągu. Rano śnieg przykrył ścieżkę, płot i całe podwórze aż po studnię.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-pl-Helv-24-30.png",
+  "language": "pl",
+  "expected": "Babcia Jadwiga każdej jesieni suszyła śliwki na strychu starego młyna. Wnuki podjadały je po cichu, choć obiecały, że poczekają do świąt. Najmłodszy, Grześ, chował pestki w pudełku po herbacie i liczył je wieczorami. Pewnego dnia znalazł tam również mosiężny kluczyk i pożółkłą kartkę. Było na niej napisane: „Skrzynia stoi pod trzecią belką, licząc od okna”. Chłopiec pobiegł na górę, ale drzwi zacięły się i nie chciały ustąpić. Dopiero ciężki łom, pożyczony od kowala, pomógł je wyważyć. W środku leżały listy, żołnierska menażka i zdjęcie nieznajomej dziewczyny. Babcia długo milczała, a potem usiadła na ławce i zaczęła opowiadać. Mówiła o wojnie, o głodzie, o łące, przez którą uciekała ze źrebięciem. Nikt wcześniej nie słyszał, żeby jej głos tak bardzo drżał. Wieczorem wszyscy zjedli gorącą zupę i obejrzeli zdjęcie jeszcze raz. Grześ położył kluczyk pod poduszką, bo chciał śnić o dalszym ciągu. Rano śnieg przykrył ścieżkę, płot i całe podwórze aż po studnię.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-pl-Helv-24-60.png",
+  "language": "pl",
+  "expected": "Babcia Jadwiga każdej jesieni suszyła śliwki na strychu starego młyna. Wnuki podjadały je po cichu, choć obiecały, że poczekają do świąt. Najmłodszy, Grześ, chował pestki w pudełku po herbacie i liczył je wieczorami. Pewnego dnia znalazł tam również mosiężny kluczyk i pożółkłą kartkę. Było na niej napisane: „Skrzynia stoi pod trzecią belką, licząc od okna”. Chłopiec pobiegł na górę, ale drzwi zacięły się i nie chciały ustąpić. Dopiero ciężki łom, pożyczony od kowala, pomógł je wyważyć. W środku leżały listy, żołnierska menażka i zdjęcie nieznajomej dziewczyny. Babcia długo milczała, a potem usiadła na ławce i zaczęła opowiadać. Mówiła o wojnie, o głodzie, o łące, przez którą uciekała ze źrebięciem. Nikt wcześniej nie słyszał, żeby jej głos tak bardzo drżał. Wieczorem wszyscy zjedli gorącą zupę i obejrzeli zdjęcie jeszcze raz. Grześ położył kluczyk pod poduszką, bo chciał śnić o dalszym ciągu. Rano śnieg przykrył ścieżkę, płot i całe podwórze aż po studnię.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-pl-Helv-24-100.png",
+  "language": "pl",
+  "expected": "Babcia Jadwiga każdej jesieni suszyła śliwki na strychu starego młyna. Wnuki podjadały je po cichu, choć obiecały, że poczekają do świąt. Najmłodszy, Grześ, chował pestki w pudełku po herbacie i liczył je wieczorami. Pewnego dnia znalazł tam również mosiężny kluczyk i pożółkłą kartkę. Było na niej napisane: „Skrzynia stoi pod trzecią belką, licząc od okna”. Chłopiec pobiegł na górę, ale drzwi zacięły się i nie chciały ustąpić. Dopiero ciężki łom, pożyczony od kowala, pomógł je wyważyć. W środku leżały listy, żołnierska menażka i zdjęcie nieznajomej dziewczyny. Babcia długo milczała, a potem usiadła na ławce i zaczęła opowiadać. Mówiła o wojnie, o głodzie, o łące, przez którą uciekała ze źrebięciem. Nikt wcześniej nie słyszał, żeby jej głos tak bardzo drżał. Wieczorem wszyscy zjedli gorącą zupę i obejrzeli zdjęcie jeszcze raz. Grześ położył kluczyk pod poduszką, bo chciał śnić o dalszym ciągu. Rano śnieg przykrył ścieżkę, płot i całe podwórze aż po studnię.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-pl-Helv-24-160.png",
+  "language": "pl",
+  "expected": "Babcia Jadwiga każdej jesieni suszyła śliwki na strychu starego młyna. Wnuki podjadały je po cichu, choć obiecały, że poczekają do świąt. Najmłodszy, Grześ, chował pestki w pudełku po herbacie i liczył je wieczorami. Pewnego dnia znalazł tam również mosiężny kluczyk i pożółkłą kartkę. Było na niej napisane: „Skrzynia stoi pod trzecią belką, licząc od okna”. Chłopiec pobiegł na górę, ale drzwi zacięły się i nie chciały ustąpić. Dopiero ciężki łom, pożyczony od kowala, pomógł je wyważyć. W środku leżały listy, żołnierska menażka i zdjęcie nieznajomej dziewczyny. Babcia długo milczała, a potem usiadła na ławce i zaczęła opowiadać. Mówiła o wojnie, o głodzie, o łące, przez którą uciekała ze źrebięciem. Nikt wcześniej nie słyszał, żeby jej głos tak bardzo drżał. Wieczorem wszyscy zjedli gorącą zupę i obejrzeli zdjęcie jeszcze raz. Grześ położył kluczyk pod poduszką, bo chciał śnić o dalszym ciągu. Rano śnieg przykrył ścieżkę, płot i całe podwórze aż po studnię.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-en-Time-16-30.png",
+  "language": "en",
+  "expected": "The ferry was late again, and the passengers grumbled beneath their umbrellas. Margaret counted her coins twice before buying a lukewarm cup of coffee. A stranger beside her was sketching gulls with a stubby purple pencil. \"You've drawn that one with three wings,\" she said, trying not to laugh. He shrugged and replied that the wind had been moving too quickly. They talked about lighthouses, burnt toast, and the price of second-hand books. By the time the horn sounded, neither of them wanted to go aboard. Still, the queue shuffled forward, and the gangway creaked under every boot. Halfway across the bay the engine coughed, sputtered, and fell silent. The captain announced a delay of roughly forty-five minutes. Someone produced a harmonica; someone else shared a bag of roasted chestnuts. Fog thickened until the shore was only a rumour on the horizon. Margaret decided that being stranded was not such a dreadful fate. She asked the stranger to draw a fourth wing, just for good measure.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-en-Time-16-60.png",
+  "language": "en",
+  "expected": "The ferry was late again, and the passengers grumbled beneath their umbrellas. Margaret counted her coins twice before buying a lukewarm cup of coffee. A stranger beside her was sketching gulls with a stubby purple pencil. \"You've drawn that one with three wings,\" she said, trying not to laugh. He shrugged and replied that the wind had been moving too quickly. They talked about lighthouses, burnt toast, and the price of second-hand books. By the time the horn sounded, neither of them wanted to go aboard. Still, the queue shuffled forward, and the gangway creaked under every boot. Halfway across the bay the engine coughed, sputtered, and fell silent. The captain announced a delay of roughly forty-five minutes. Someone produced a harmonica; someone else shared a bag of roasted chestnuts. Fog thickened until the shore was only a rumour on the horizon. Margaret decided that being stranded was not such a dreadful fate. She asked the stranger to draw a fourth wing, just for good measure.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-en-Time-16-100.png",
+  "language": "en",
+  "expected": "The ferry was late again, and the passengers grumbled beneath their umbrellas. Margaret counted her coins twice before buying a lukewarm cup of coffee. A stranger beside her was sketching gulls with a stubby purple pencil. \"You've drawn that one with three wings,\" she said, trying not to laugh. He shrugged and replied that the wind had been moving too quickly. They talked about lighthouses, burnt toast, and the price of second-hand books. By the time the horn sounded, neither of them wanted to go aboard. Still, the queue shuffled forward, and the gangway creaked under every boot. Halfway across the bay the engine coughed, sputtered, and fell silent. The captain announced a delay of roughly forty-five minutes. Someone produced a harmonica; someone else shared a bag of roasted chestnuts. Fog thickened until the shore was only a rumour on the horizon. Margaret decided that being stranded was not such a dreadful fate. She asked the stranger to draw a fourth wing, just for good measure.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-en-Time-16-160.png",
+  "language": "en",
+  "expected": "The ferry was late again, and the passengers grumbled beneath their umbrellas. Margaret counted her coins twice before buying a lukewarm cup of coffee. A stranger beside her was sketching gulls with a stubby purple pencil. \"You've drawn that one with three wings,\" she said, trying not to laugh. He shrugged and replied that the wind had been moving too quickly. They talked about lighthouses, burnt toast, and the price of second-hand books. By the time the horn sounded, neither of them wanted to go aboard. Still, the queue shuffled forward, and the gangway creaked under every boot. Halfway across the bay the engine coughed, sputtered, and fell silent. The captain announced a delay of roughly forty-five minutes. Someone produced a harmonica; someone else shared a bag of roasted chestnuts. Fog thickened until the shore was only a rumour on the horizon. Margaret decided that being stranded was not such a dreadful fate. She asked the stranger to draw a fourth wing, just for good measure.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-en-Time-24-30.png",
+  "language": "en",
+  "expected": "The ferry was late again, and the passengers grumbled beneath their umbrellas. Margaret counted her coins twice before buying a lukewarm cup of coffee. A stranger beside her was sketching gulls with a stubby purple pencil. \"You've drawn that one with three wings,\" she said, trying not to laugh. He shrugged and replied that the wind had been moving too quickly. They talked about lighthouses, burnt toast, and the price of second-hand books. By the time the horn sounded, neither of them wanted to go aboard. Still, the queue shuffled forward, and the gangway creaked under every boot. Halfway across the bay the engine coughed, sputtered, and fell silent. The captain announced a delay of roughly forty-five minutes. Someone produced a harmonica; someone else shared a bag of roasted chestnuts. Fog thickened until the shore was only a rumour on the horizon. Margaret decided that being stranded was not such a dreadful fate. She asked the stranger to draw a fourth wing, just for good measure.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-en-Time-24-60.png",
+  "language": "en",
+  "expected": "The ferry was late again, and the passengers grumbled beneath their umbrellas. Margaret counted her coins twice before buying a lukewarm cup of coffee. A stranger beside her was sketching gulls with a stubby purple pencil. \"You've drawn that one with three wings,\" she said, trying not to laugh. He shrugged and replied that the wind had been moving too quickly. They talked about lighthouses, burnt toast, and the price of second-hand books. By the time the horn sounded, neither of them wanted to go aboard. Still, the queue shuffled forward, and the gangway creaked under every boot. Halfway across the bay the engine coughed, sputtered, and fell silent. The captain announced a delay of roughly forty-five minutes. Someone produced a harmonica; someone else shared a bag of roasted chestnuts. Fog thickened until the shore was only a rumour on the horizon. Margaret decided that being stranded was not such a dreadful fate. She asked the stranger to draw a fourth wing, just for good measure.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-en-Time-24-100.png",
+  "language": "en",
+  "expected": "The ferry was late again, and the passengers grumbled beneath their umbrellas. Margaret counted her coins twice before buying a lukewarm cup of coffee. A stranger beside her was sketching gulls with a stubby purple pencil. \"You've drawn that one with three wings,\" she said, trying not to laugh. He shrugged and replied that the wind had been moving too quickly. They talked about lighthouses, burnt toast, and the price of second-hand books. By the time the horn sounded, neither of them wanted to go aboard. Still, the queue shuffled forward, and the gangway creaked under every boot. Halfway across the bay the engine coughed, sputtered, and fell silent. The captain announced a delay of roughly forty-five minutes. Someone produced a harmonica; someone else shared a bag of roasted chestnuts. Fog thickened until the shore was only a rumour on the horizon. Margaret decided that being stranded was not such a dreadful fate. She asked the stranger to draw a fourth wing, just for good measure.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-en-Time-24-160.png",
+  "language": "en",
+  "expected": "The ferry was late again, and the passengers grumbled beneath their umbrellas. Margaret counted her coins twice before buying a lukewarm cup of coffee. A stranger beside her was sketching gulls with a stubby purple pencil. \"You've drawn that one with three wings,\" she said, trying not to laugh. He shrugged and replied that the wind had been moving too quickly. They talked about lighthouses, burnt toast, and the price of second-hand books. By the time the horn sounded, neither of them wanted to go aboard. Still, the queue shuffled forward, and the gangway creaked under every boot. Halfway across the bay the engine coughed, sputtered, and fell silent. The captain announced a delay of roughly forty-five minutes. Someone produced a harmonica; someone else shared a bag of roasted chestnuts. Fog thickened until the shore was only a rumour on the horizon. Margaret decided that being stranded was not such a dreadful fate. She asked the stranger to draw a fourth wing, just for good measure.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-en-Helv-16-30.png",
+  "language": "en",
+  "expected": "The ferry was late again, and the passengers grumbled beneath their umbrellas. Margaret counted her coins twice before buying a lukewarm cup of coffee. A stranger beside her was sketching gulls with a stubby purple pencil. \"You've drawn that one with three wings,\" she said, trying not to laugh. He shrugged and replied that the wind had been moving too quickly. They talked about lighthouses, burnt toast, and the price of second-hand books. By the time the horn sounded, neither of them wanted to go aboard. Still, the queue shuffled forward, and the gangway creaked under every boot. Halfway across the bay the engine coughed, sputtered, and fell silent. The captain announced a delay of roughly forty-five minutes. Someone produced a harmonica; someone else shared a bag of roasted chestnuts. Fog thickened until the shore was only a rumour on the horizon. Margaret decided that being stranded was not such a dreadful fate. She asked the stranger to draw a fourth wing, just for good measure.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-en-Helv-16-60.png",
+  "language": "en",
+  "expected": "The ferry was late again, and the passengers grumbled beneath their umbrellas. Margaret counted her coins twice before buying a lukewarm cup of coffee. A stranger beside her was sketching gulls with a stubby purple pencil. \"You've drawn that one with three wings,\" she said, trying not to laugh. He shrugged and replied that the wind had been moving too quickly. They talked about lighthouses, burnt toast, and the price of second-hand books. By the time the horn sounded, neither of them wanted to go aboard. Still, the queue shuffled forward, and the gangway creaked under every boot. Halfway across the bay the engine coughed, sputtered, and fell silent. The captain announced a delay of roughly forty-five minutes. Someone produced a harmonica; someone else shared a bag of roasted chestnuts. Fog thickened until the shore was only a rumour on the horizon. Margaret decided that being stranded was not such a dreadful fate. She asked the stranger to draw a fourth wing, just for good measure.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-en-Helv-16-100.png",
+  "language": "en",
+  "expected": "The ferry was late again, and the passengers grumbled beneath their umbrellas. Margaret counted her coins twice before buying a lukewarm cup of coffee. A stranger beside her was sketching gulls with a stubby purple pencil. \"You've drawn that one with three wings,\" she said, trying not to laugh. He shrugged and replied that the wind had been moving too quickly. They talked about lighthouses, burnt toast, and the price of second-hand books. By the time the horn sounded, neither of them wanted to go aboard. Still, the queue shuffled forward, and the gangway creaked under every boot. Halfway across the bay the engine coughed, sputtered, and fell silent. The captain announced a delay of roughly forty-five minutes. Someone produced a harmonica; someone else shared a bag of roasted chestnuts. Fog thickened until the shore was only a rumour on the horizon. Margaret decided that being stranded was not such a dreadful fate. She asked the stranger to draw a fourth wing, just for good measure.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-en-Helv-16-160.png",
+  "language": "en",
+  "expected": "The ferry was late again, and the passengers grumbled beneath their umbrellas. Margaret counted her coins twice before buying a lukewarm cup of coffee. A stranger beside her was sketching gulls with a stubby purple pencil. \"You've drawn that one with three wings,\" she said, trying not to laugh. He shrugged and replied that the wind had been moving too quickly. They talked about lighthouses, burnt toast, and the price of second-hand books. By the time the horn sounded, neither of them wanted to go aboard. Still, the queue shuffled forward, and the gangway creaked under every boot. Halfway across the bay the engine coughed, sputtered, and fell silent. The captain announced a delay of roughly forty-five minutes. Someone produced a harmonica; someone else shared a bag of roasted chestnuts. Fog thickened until the shore was only a rumour on the horizon. Margaret decided that being stranded was not such a dreadful fate. She asked the stranger to draw a fourth wing, just for good measure.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-en-Helv-24-30.png",
+  "language": "en",
+  "expected": "The ferry was late again, and the passengers grumbled beneath their umbrellas. Margaret counted her coins twice before buying a lukewarm cup of coffee. A stranger beside her was sketching gulls with a stubby purple pencil. \"You've drawn that one with three wings,\" she said, trying not to laugh. He shrugged and replied that the wind had been moving too quickly. They talked about lighthouses, burnt toast, and the price of second-hand books. By the time the horn sounded, neither of them wanted to go aboard. Still, the queue shuffled forward, and the gangway creaked under every boot. Halfway across the bay the engine coughed, sputtered, and fell silent. The captain announced a delay of roughly forty-five minutes. Someone produced a harmonica; someone else shared a bag of roasted chestnuts. Fog thickened until the shore was only a rumour on the horizon. Margaret decided that being stranded was not such a dreadful fate. She asked the stranger to draw a fourth wing, just for good measure.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-en-Helv-24-60.png",
+  "language": "en",
+  "expected": "The ferry was late again, and the passengers grumbled beneath their umbrellas. Margaret counted her coins twice before buying a lukewarm cup of coffee. A stranger beside her was sketching gulls with a stubby purple pencil. \"You've drawn that one with three wings,\" she said, trying not to laugh. He shrugged and replied that the wind had been moving too quickly. They talked about lighthouses, burnt toast, and the price of second-hand books. By the time the horn sounded, neither of them wanted to go aboard. Still, the queue shuffled forward, and the gangway creaked under every boot. Halfway across the bay the engine coughed, sputtered, and fell silent. The captain announced a delay of roughly forty-five minutes. Someone produced a harmonica; someone else shared a bag of roasted chestnuts. Fog thickened until the shore was only a rumour on the horizon. Margaret decided that being stranded was not such a dreadful fate. She asked the stranger to draw a fourth wing, just for good measure.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-en-Helv-24-100.png",
+  "language": "en",
+  "expected": "The ferry was late again, and the passengers grumbled beneath their umbrellas. Margaret counted her coins twice before buying a lukewarm cup of coffee. A stranger beside her was sketching gulls with a stubby purple pencil. \"You've drawn that one with three wings,\" she said, trying not to laugh. He shrugged and replied that the wind had been moving too quickly. They talked about lighthouses, burnt toast, and the price of second-hand books. By the time the horn sounded, neither of them wanted to go aboard. Still, the queue shuffled forward, and the gangway creaked under every boot. Halfway across the bay the engine coughed, sputtered, and fell silent. The captain announced a delay of roughly forty-five minutes. Someone produced a harmonica; someone else shared a bag of roasted chestnuts. Fog thickened until the shore was only a rumour on the horizon. Margaret decided that being stranded was not such a dreadful fate. She asked the stranger to draw a fourth wing, just for good measure.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-en-Helv-24-160.png",
+  "language": "en",
+  "expected": "The ferry was late again, and the passengers grumbled beneath their umbrellas. Margaret counted her coins twice before buying a lukewarm cup of coffee. A stranger beside her was sketching gulls with a stubby purple pencil. \"You've drawn that one with three wings,\" she said, trying not to laugh. He shrugged and replied that the wind had been moving too quickly. They talked about lighthouses, burnt toast, and the price of second-hand books. By the time the horn sounded, neither of them wanted to go aboard. Still, the queue shuffled forward, and the gangway creaked under every boot. Halfway across the bay the engine coughed, sputtered, and fell silent. The captain announced a delay of roughly forty-five minutes. Someone produced a harmonica; someone else shared a bag of roasted chestnuts. Fog thickened until the shore was only a rumour on the horizon. Margaret decided that being stranded was not such a dreadful fate. She asked the stranger to draw a fourth wing, just for good measure.",
+  "group": "columns"
+ },
+ {
+  "file": "columns-ja-horizontal-16-30.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。壊れた柱時計を持って、遠くの町から人が訪ねてくる。老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。ある冬の朝、雪の中を一人の少女が歩いてきた。手には、針の止まった銀色の懐中時計を握っていた。「父が残した物です。もう一度、音を聞きたいのです」老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。錆びたねじが一本、奥のほうで斜めに折れていた。直すには三日かかると言うと、少女は納屋で待つと答えた。夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。二日目の晩、老人は若いころに作った部品を引き出しから見つけた。それは少女の時計に、まるで最初からあったように合った。三日目の朝、カチカチという音が静かな部屋に響いた。少女は目を閉じ、しばらく動かずに耳をすませていた。代金はいらないと老人は言い、駅までの道を教えた。春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "columns"
+ },
+ {
+  "file": "columns-ja-vertical-16-30.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。壊れた柱時計を持って、遠くの町から人が訪ねてくる。老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。ある冬の朝、雪の中を一人の少女が歩いてきた。手には、針の止まった銀色の懐中時計を握っていた。「父が残した物です。もう一度、音を聞きたいのです」老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。錆びたねじが一本、奥のほうで斜めに折れていた。直すには三日かかると言うと、少女は納屋で待つと答えた。夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。二日目の晩、老人は若いころに作った部品を引き出しから見つけた。それは少女の時計に、まるで最初からあったように合った。三日目の朝、カチカチという音が静かな部屋に響いた。少女は目を閉じ、しばらく動かずに耳をすませていた。代金はいらないと老人は言い、駅までの道を教えた。春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "columns"
+ },
+ {
+  "file": "columns-ja-horizontal-26-30.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。壊れた柱時計を持って、遠くの町から人が訪ねてくる。老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。ある冬の朝、雪の中を一人の少女が歩いてきた。手には、針の止まった銀色の懐中時計を握っていた。「父が残した物です。もう一度、音を聞きたいのです」老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。錆びたねじが一本、奥のほうで斜めに折れていた。直すには三日かかると言うと、少女は納屋で待つと答えた。夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。二日目の晩、老人は若いころに作った部品を引き出しから見つけた。それは少女の時計に、まるで最初からあったように合った。三日目の朝、カチカチという音が静かな部屋に響いた。少女は目を閉じ、しばらく動かずに耳をすませていた。代金はいらないと老人は言い、駅までの道を教えた。春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "columns"
+ },
+ {
+  "file": "columns-ja-vertical-26-30.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。壊れた柱時計を持って、遠くの町から人が訪ねてくる。老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。ある冬の朝、雪の中を一人の少女が歩いてきた。手には、針の止まった銀色の懐中時計を握っていた。「父が残した物です。もう一度、音を聞きたいのです」老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。錆びたねじが一本、奥のほうで斜めに折れていた。直すには三日かかると言うと、少女は納屋で待つと答えた。夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。二日目の晩、老人は若いころに作った部品を引き出しから見つけた。それは少女の時計に、まるで最初からあったように合った。三日目の朝、カチカチという音が静かな部屋に響いた。少女は目を閉じ、しばらく動かずに耳をすませていた。代金はいらないと老人は言い、駅までの道を教えた。春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "columns"
+ },
+ {
+  "file": "columns-ja-horizontal-16-60.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。壊れた柱時計を持って、遠くの町から人が訪ねてくる。老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。ある冬の朝、雪の中を一人の少女が歩いてきた。手には、針の止まった銀色の懐中時計を握っていた。「父が残した物です。もう一度、音を聞きたいのです」老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。錆びたねじが一本、奥のほうで斜めに折れていた。直すには三日かかると言うと、少女は納屋で待つと答えた。夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。二日目の晩、老人は若いころに作った部品を引き出しから見つけた。それは少女の時計に、まるで最初からあったように合った。三日目の朝、カチカチという音が静かな部屋に響いた。少女は目を閉じ、しばらく動かずに耳をすませていた。代金はいらないと老人は言い、駅までの道を教えた。春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "columns"
+ },
+ {
+  "file": "columns-ja-vertical-16-60.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。壊れた柱時計を持って、遠くの町から人が訪ねてくる。老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。ある冬の朝、雪の中を一人の少女が歩いてきた。手には、針の止まった銀色の懐中時計を握っていた。「父が残した物です。もう一度、音を聞きたいのです」老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。錆びたねじが一本、奥のほうで斜めに折れていた。直すには三日かかると言うと、少女は納屋で待つと答えた。夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。二日目の晩、老人は若いころに作った部品を引き出しから見つけた。それは少女の時計に、まるで最初からあったように合った。三日目の朝、カチカチという音が静かな部屋に響いた。少女は目を閉じ、しばらく動かずに耳をすませていた。代金はいらないと老人は言い、駅までの道を教えた。春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "columns"
+ },
+ {
+  "file": "columns-ja-horizontal-26-60.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。壊れた柱時計を持って、遠くの町から人が訪ねてくる。老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。ある冬の朝、雪の中を一人の少女が歩いてきた。手には、針の止まった銀色の懐中時計を握っていた。「父が残した物です。もう一度、音を聞きたいのです」老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。錆びたねじが一本、奥のほうで斜めに折れていた。直すには三日かかると言うと、少女は納屋で待つと答えた。夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。二日目の晩、老人は若いころに作った部品を引き出しから見つけた。それは少女の時計に、まるで最初からあったように合った。三日目の朝、カチカチという音が静かな部屋に響いた。少女は目を閉じ、しばらく動かずに耳をすませていた。代金はいらないと老人は言い、駅までの道を教えた。春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "columns"
+ },
+ {
+  "file": "columns-ja-vertical-26-60.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。壊れた柱時計を持って、遠くの町から人が訪ねてくる。老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。ある冬の朝、雪の中を一人の少女が歩いてきた。手には、針の止まった銀色の懐中時計を握っていた。「父が残した物です。もう一度、音を聞きたいのです」老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。錆びたねじが一本、奥のほうで斜めに折れていた。直すには三日かかると言うと、少女は納屋で待つと答えた。夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。二日目の晩、老人は若いころに作った部品を引き出しから見つけた。それは少女の時計に、まるで最初からあったように合った。三日目の朝、カチカチという音が静かな部屋に響いた。少女は目を閉じ、しばらく動かずに耳をすませていた。代金はいらないと老人は言い、駅までの道を教えた。春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "columns"
+ },
+ {
+  "file": "columns-ja-horizontal-16-100.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。壊れた柱時計を持って、遠くの町から人が訪ねてくる。老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。ある冬の朝、雪の中を一人の少女が歩いてきた。手には、針の止まった銀色の懐中時計を握っていた。「父が残した物です。もう一度、音を聞きたいのです」老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。錆びたねじが一本、奥のほうで斜めに折れていた。直すには三日かかると言うと、少女は納屋で待つと答えた。夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。二日目の晩、老人は若いころに作った部品を引き出しから見つけた。それは少女の時計に、まるで最初からあったように合った。三日目の朝、カチカチという音が静かな部屋に響いた。少女は目を閉じ、しばらく動かずに耳をすませていた。代金はいらないと老人は言い、駅までの道を教えた。春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "columns"
+ },
+ {
+  "file": "columns-ja-vertical-16-100.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。壊れた柱時計を持って、遠くの町から人が訪ねてくる。老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。ある冬の朝、雪の中を一人の少女が歩いてきた。手には、針の止まった銀色の懐中時計を握っていた。「父が残した物です。もう一度、音を聞きたいのです」老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。錆びたねじが一本、奥のほうで斜めに折れていた。直すには三日かかると言うと、少女は納屋で待つと答えた。夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。二日目の晩、老人は若いころに作った部品を引き出しから見つけた。それは少女の時計に、まるで最初からあったように合った。三日目の朝、カチカチという音が静かな部屋に響いた。少女は目を閉じ、しばらく動かずに耳をすませていた。代金はいらないと老人は言い、駅までの道を教えた。春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "columns"
+ },
+ {
+  "file": "columns-ja-horizontal-26-100.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。壊れた柱時計を持って、遠くの町から人が訪ねてくる。老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。ある冬の朝、雪の中を一人の少女が歩いてきた。手には、針の止まった銀色の懐中時計を握っていた。「父が残した物です。もう一度、音を聞きたいのです」老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。錆びたねじが一本、奥のほうで斜めに折れていた。直すには三日かかると言うと、少女は納屋で待つと答えた。夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。二日目の晩、老人は若いころに作った部品を引き出しから見つけた。それは少女の時計に、まるで最初からあったように合った。三日目の朝、カチカチという音が静かな部屋に響いた。少女は目を閉じ、しばらく動かずに耳をすませていた。代金はいらないと老人は言い、駅までの道を教えた。春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "columns"
+ },
+ {
+  "file": "columns-ja-vertical-26-100.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。壊れた柱時計を持って、遠くの町から人が訪ねてくる。老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。ある冬の朝、雪の中を一人の少女が歩いてきた。手には、針の止まった銀色の懐中時計を握っていた。「父が残した物です。もう一度、音を聞きたいのです」老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。錆びたねじが一本、奥のほうで斜めに折れていた。直すには三日かかると言うと、少女は納屋で待つと答えた。夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。二日目の晩、老人は若いころに作った部品を引き出しから見つけた。それは少女の時計に、まるで最初からあったように合った。三日目の朝、カチカチという音が静かな部屋に響いた。少女は目を閉じ、しばらく動かずに耳をすませていた。代金はいらないと老人は言い、駅までの道を教えた。春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "columns"
+ },
+ {
+  "file": "columns-ja-horizontal-16-160.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。壊れた柱時計を持って、遠くの町から人が訪ねてくる。老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。ある冬の朝、雪の中を一人の少女が歩いてきた。手には、針の止まった銀色の懐中時計を握っていた。「父が残した物です。もう一度、音を聞きたいのです」老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。錆びたねじが一本、奥のほうで斜めに折れていた。直すには三日かかると言うと、少女は納屋で待つと答えた。夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。二日目の晩、老人は若いころに作った部品を引き出しから見つけた。それは少女の時計に、まるで最初からあったように合った。三日目の朝、カチカチという音が静かな部屋に響いた。少女は目を閉じ、しばらく動かずに耳をすませていた。代金はいらないと老人は言い、駅までの道を教えた。春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "columns"
+ },
+ {
+  "file": "columns-ja-vertical-16-160.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。壊れた柱時計を持って、遠くの町から人が訪ねてくる。老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。ある冬の朝、雪の中を一人の少女が歩いてきた。手には、針の止まった銀色の懐中時計を握っていた。「父が残した物です。もう一度、音を聞きたいのです」老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。錆びたねじが一本、奥のほうで斜めに折れていた。直すには三日かかると言うと、少女は納屋で待つと答えた。夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。二日目の晩、老人は若いころに作った部品を引き出しから見つけた。それは少女の時計に、まるで最初からあったように合った。三日目の朝、カチカチという音が静かな部屋に響いた。少女は目を閉じ、しばらく動かずに耳をすませていた。代金はいらないと老人は言い、駅までの道を教えた。春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "columns"
+ },
+ {
+  "file": "columns-ja-horizontal-26-160.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。壊れた柱時計を持って、遠くの町から人が訪ねてくる。老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。ある冬の朝、雪の中を一人の少女が歩いてきた。手には、針の止まった銀色の懐中時計を握っていた。「父が残した物です。もう一度、音を聞きたいのです」老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。錆びたねじが一本、奥のほうで斜めに折れていた。直すには三日かかると言うと、少女は納屋で待つと答えた。夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。二日目の晩、老人は若いころに作った部品を引き出しから見つけた。それは少女の時計に、まるで最初からあったように合った。三日目の朝、カチカチという音が静かな部屋に響いた。少女は目を閉じ、しばらく動かずに耳をすませていた。代金はいらないと老人は言い、駅までの道を教えた。春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "columns"
+ },
+ {
+  "file": "columns-ja-vertical-26-160.png",
+  "language": "ja",
+  "expected": "山奥の村に、時計を直すのが得意な老人が住んでいた。壊れた柱時計を持って、遠くの町から人が訪ねてくる。老人は茶を出し、客の話をゆっくり聞いてから道具を広げる。ある冬の朝、雪の中を一人の少女が歩いてきた。手には、針の止まった銀色の懐中時計を握っていた。「父が残した物です。もう一度、音を聞きたいのです」老人は黙ってふたを開け、小さな歯車を虫眼鏡で調べた。錆びたねじが一本、奥のほうで斜めに折れていた。直すには三日かかると言うと、少女は納屋で待つと答えた。夜になると、窓の外で風が低くうなり、薪がぱちぱち鳴った。二日目の晩、老人は若いころに作った部品を引き出しから見つけた。それは少女の時計に、まるで最初からあったように合った。三日目の朝、カチカチという音が静かな部屋に響いた。少女は目を閉じ、しばらく動かずに耳をすませていた。代金はいらないと老人は言い、駅までの道を教えた。春になって、村の郵便受けに一通の手紙が届いた。",
+  "group": "columns"
+ },
+ {
+  "file": "rubi-tiers-vertical.png",
+  "language": "ja",
+  "expected": "古い倉庫を改造した美術館で、小さな展覧会が開かれている。入口には受付がなく、机の上に鉛筆と名簿が置いてあるだけだ。\n展示されているのは、地元の漁師たちが冬の間に彫った木の鳥である。羽の一枚一枚まで細かく刻まれ、今にも飛び立ちそうに見える。",
+  "group": "furigana"
+ }
+]

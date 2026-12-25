@@ -1,0 +1,75 @@
+import html
+import re
+from pathlib import Path
+
+from constants import FIELDS, RECORDING_NAME
+from package import normalized
+from studied_collection import fields_of
+
+
+def check_contents(checks, collection, package):
+    notes = collection.notes()
+    cards = collection.cards()
+    checks.equal("number of notes", len(notes), len(package.words))
+    checks.equal("number of cards", len(cards), len(package.cards))
+    checks.none("unneeded files in the package", package.unneeded_files)
+    checks.none("missing recordings", collection.missing_recordings())
+    checks.none(
+        "recordings with capital letters or characters other than a–z and 0–9",
+        [name for name in package.recordings.values() if not re.fullmatch(RECORDING_NAME, name)],
+    )
+    checks.none("empty cards", [entry.note_id for entry in collection.anki.get_empty_cards().notes])
+    check_cards(checks, collection, package, notes, cards)
+    checks.equal("integrity of the Anki database", collection.is_intact(), True)
+
+
+def check_cards(checks, collection, package, notes, cards):
+    media_folder = Path(collection.anki.media.dir())
+    errors = {}
+    for (guid, number), card in cards.items():
+        word = package.plain_words[guid]
+        conditions = card_conditions(card.render_output(), number, word, fields_of(notes[guid]), media_folder)
+        for error, is_met in conditions.items():
+            found = errors.setdefault(error, [])
+            if not is_met:
+                found.append(f"{word} (card {number})")
+    for error, found in errors.items():
+        checks.none(error, found)
+
+
+def card_conditions(output, number, word, fields, media_folder):
+    front = output.question_text
+    back = output.answer_text
+    recordings = [tag.filename for tag in output.answer_av_tags]
+    expected_recordings = re.findall(r"\[sound:(.+?)\]", fields[FIELDS.AUDIO])
+    is_reverse = number > 0
+    return {
+        "word not shown literally": word in page_text(without_readings(back) if is_reverse else front),
+        "furigana on the front": "<rt>" not in front,
+        "wrong furigana on the back": has_right_furigana(back, fields[FIELDS.FURIGANA], word),
+        "audio on the front": not output.question_av_tags,
+        "wrong audio on the back": recordings == expected_recordings
+        and all((media_folder / recording).is_file() for recording in recordings),
+        "no meaning on the back": page_text(fields[FIELDS.MEANING]) in page_text(back),
+        "gap gives the word away": not is_reverse or f"<b>{html.escape(word, quote=False)}</b>" not in front,
+    }
+
+
+def has_right_furigana(back, furigana, word):
+    pieces = re.findall(r"<ruby><rb>(.*?)</rb><rt>(.*?)</rt></ruby>", back)
+    readings_above_kana = [
+        writing for writing, _ in pieces if re.search(r"^[ぁ-ゖ]|[ぁ-ゖ]$", writing) and writing != word
+    ]
+    return (
+        len(pieces) == furigana.count("[")
+        and not readings_above_kana
+        and word in page_text(without_readings(back))
+    )
+
+
+def without_readings(page):
+    return re.sub(r"<rt>.*?</rt>", "", page)
+
+
+def page_text(page):
+    return normalized(html.unescape(re.sub(r"<[^>]*>", "", page.replace("<br>", "\n"))))

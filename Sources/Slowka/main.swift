@@ -1,0 +1,3 @@
+import SlowkaApp
+
+SlowkaApplication.run()

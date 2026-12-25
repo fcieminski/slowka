@@ -1,0 +1,10 @@
+INSERT_SOURCE = "INSERT INTO source VALUES (?, ?, ?, ?, ?, ?)"
+INSERT_PART_OF_SPEECH = "INSERT INTO part_of_speech (label, jmdict, id) VALUES (?, ?, ?)"
+INSERT_ENTRY = "INSERT INTO entry VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+INSERT_FORM = "INSERT INTO form VALUES (?, ?, ?, ?, ?, ?, ?)"
+
+DISABLE_JOURNAL = "PRAGMA journal_mode = OFF"
+READ_VERSION = "PRAGMA user_version"
+SET_VERSION = "PRAGMA user_version = {version}"
+ANALYZE = "ANALYZE"
+VACUUM = "VACUUM"
