@@ -94,7 +94,7 @@ Bazę słowników składa `tools/dictionary`, a ikonę rysuje `tools/icon.swift`
 
 `./check.sh furigana` uruchamia tylko jeden test z `acceptance/run.py`, a `python3 acceptance/run.py --list` wypisuje ich nazwy.
 
-Testy Anki potrzebują osobnego Pythona, bez niego są pomijane:
+Testy Anki potrzebują osobnego środowiska z Pythonem 3.10 lub nowszym (w Xcode jest 3.9, nowszy instaluje `brew install python`). Bez niego są pomijane:
 
     python3 -m venv tools/.anki-test
     tools/.anki-test/bin/python -m pip install anki==26.11

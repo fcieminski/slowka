@@ -63,7 +63,7 @@ def require_anki():
     try:
         run(ANKI_PYTHON, "-c", "import anki")
     except (FileNotFoundError, CommandFailed):
-        raise MissingProgram(f"the anki package is missing, install it with: {ANKI_INSTALLATION}") from None
+        raise MissingProgram(f"the anki package is missing, install it with Python 3.10 or newer: {ANKI_INSTALLATION}") from None
 
 
 def add_anki_words(folder):
