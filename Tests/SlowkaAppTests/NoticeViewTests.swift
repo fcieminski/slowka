@@ -18,6 +18,15 @@ struct NoticeViewTests {
         #expect(height(of: .added(added), model) == height(of: .added(model.words[0]), model))
     }
 
+    @Test func noticeIsClosedWithItsButton() async throws {
+        var closed = 0
+        let model = try AppModel.forTests(in: folder)
+        let window = try await TypingWindow(
+            NoticeView(notice: .failure("x"), model: model, open: { _ in }, close: { closed += 1 }))
+        try await window.pressEscape()
+        #expect(closed == 1)
+    }
+
     private func height(of notice: Notice, _ model: AppModel) -> CGFloat {
         NSHostingView(rootView: NoticeView(notice: notice, model: model, open: { _ in }, close: {})).fittingSize.height
     }

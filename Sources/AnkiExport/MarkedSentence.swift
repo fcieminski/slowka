@@ -1,17 +1,27 @@
+import WordModel
+
 struct MarkedSentence {
-    let sentence: String
-    let places: [Range<String.Index>]
+    let pieces: [SentencePiece]
+    let word: [RubySegment]
+    let hasFurigana: Bool
 
-    var highlighted: String { replacingPlaces(with: \.html) }
-    var withGap: String { places.isEmpty ? "" : replacingPlaces { _ in Self.GAP } }
+    var highlighted: String { html(word: segments) }
+    var withGap: String { pieces.contains(where: \.isWord) ? html { _ in Self.GAP } : "" }
 
-    private func replacingPlaces(with replacement: (Substring) -> String) -> String {
-        var text = ""
-        var position = sentence.startIndex
-        for place in places {
-            text += sentence[position..<place.lowerBound].html + "<b>\(replacement(sentence[place]))</b>"
-            position = place.upperBound
+    private func html(word: ([RubySegment]) -> String) -> String {
+        pieces.map { $0.isWord ? "<b>\(word($0.segments))</b>" : segments($0.segments) }.joined()
+    }
+
+    private func segments(_ segments: [RubySegment]) -> String {
+        segments.map { segment in
+            guard hasFurigana, !segment.ruby.isEmpty else { return segment.base.html }
+            let mark = tellsReadingOfWord(segment) ? " class=\"\(Self.ANSWER)\"" : ""
+            return "<ruby\(mark)>\(segment.base.html)<rt>\(segment.ruby.html)</rt></ruby>"
         }
-        return text + sentence[position...].html
+        .joined()
+    }
+
+    private func tellsReadingOfWord(_ segment: RubySegment) -> Bool {
+        word.contains { !$0.ruby.isEmpty && segment.base.contains($0.base) && segment.ruby.contains($0.ruby) }
     }
 }

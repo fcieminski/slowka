@@ -29,7 +29,7 @@ extension AppSettings {
 
 extension AppDelegate {
     enum TIMES {
-        static let NOTICE = Duration.seconds(6)
+        static let NOTICE = Duration.seconds(3)
         static let FAILURE = Duration.seconds(4)
         static let WAIT_FOR_SERVICE_OR_FILE = Duration.milliseconds(400)
     }

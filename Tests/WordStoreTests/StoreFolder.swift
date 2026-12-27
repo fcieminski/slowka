@@ -26,6 +26,10 @@ struct StoreFolder {
         }
     }
 
+    static func makeVersionWithoutLearned(_ file: URL) throws {
+        try Database(path: file.path).execute("ALTER TABLE word DROP COLUMN is_learned; PRAGMA user_version = 0")
+    }
+
     func backupNames() throws -> [String] { try FileManager.default.contentsOfDirectory(atPath: backups.path).sorted() }
 }
 

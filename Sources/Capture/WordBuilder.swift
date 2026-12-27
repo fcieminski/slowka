@@ -76,7 +76,7 @@ public struct WordBuilder: Sendable {
         var changed = withBestEntry(
             Word(
                 id: word.id, language: language, headword: isCorrected ? word.headword : word.surface, surface: word.surface,
-                sentence: word.sentence, origin: word.origin, createdAt: word.createdAt))
+                sentence: word.sentence, origin: word.origin, isLearned: word.isLearned, createdAt: word.createdAt))
         if word.meaningSource == .user {
             changed.meaning = word.meaning
             changed.meaningSource = .user

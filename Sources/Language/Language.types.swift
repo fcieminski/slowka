@@ -22,6 +22,11 @@ public struct FoundSentence: Sendable {
 }
 
 extension JapaneseReading {
+    struct Token {
+        let range: Range<String.Index>
+        let reading: String
+    }
+
     struct Run {
         var text: String
         let isKana: Bool

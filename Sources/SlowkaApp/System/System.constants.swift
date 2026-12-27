@@ -17,6 +17,10 @@ enum HOT_KEYS {
     ]
 }
 
+enum SYSTEM_SETTINGS {
+    static let VOICES = URL(string: "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?TextToSpeech")!
+}
+
 extension HotKey {
     static let SIGNATURE: OSType = 0x534C_4F57
 }

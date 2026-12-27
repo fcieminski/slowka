@@ -44,7 +44,7 @@ struct BackupTests {
         #expect(store.backups().isEmpty)
         try store.add(word)
         try store.backUp()
-        try store.delete(word)
+        try store.delete([word])
         try store.backUp()
         #expect(store.backups().map(\.wordCount) == [1])
     }
@@ -114,7 +114,7 @@ struct BackupTests {
         let word = Word(language: "en", headword: "go")
         try store.add(word)
         try store.add(Word(language: "en", headword: "house"))
-        try store.delete(word)
+        try store.delete([word])
         try store.backUp()
         let other = try WordStore(folder: folder.url.appending(path: "other"))
         try other.restore(try #require(store.backups().first))
@@ -137,7 +137,7 @@ struct BackupTests {
         let original = edited
         edited.meaning = "złe"
         edited = try store.update(edited)
-        try store.delete(deleted)
+        try store.delete([deleted])
         try store.add(added)
         let before = Set(try store.words())
         try store.restore(kept)
@@ -151,6 +151,26 @@ struct BackupTests {
         try store.restore(previous)
         #expect(Set(try store.words().map(\.headword)) == Set(before.map(\.headword)))
         #expect(try store.words().first { $0.id == edited.id }?.meaning == "złe")
+    }
+
+    @Test func restoreBringsBackLearnedWords() throws {
+        let store = try folder.storeWithWord()
+        try store.setLearned(true, for: store.words())
+        try store.backUp()
+        try store.setLearned(false, for: store.words())
+        try store.restore(try #require(store.backups().first))
+        #expect(try store.words().map(\.isLearned) == [true])
+    }
+
+    @Test func backupOfOlderVersionCanBeRestored() throws {
+        let store = try folder.storeWithWord()
+        let words = try store.words()
+        try store.backUp()
+        let backup = try #require(store.backups().first)
+        try StoreFolder.makeVersionWithoutLearned(backup.file)
+        try store.delete(words)
+        try store.restore(backup)
+        #expect(try store.words().map(\.id) == words.map(\.id))
     }
 
     @Test func restoreAllowsExchangedSpellings() throws {

@@ -5,7 +5,7 @@ enum CardTemplates {
     ]
 
     private static let WORD_FRONT = """
-        <div class="note" lang="{{Język}}">
+        <div class="note question" lang="{{Język}}">
         <div class="word">{{Słowo}}</div>
         {{#Zdanie}}<div class="sentence">{{Zdanie}}</div>{{/Zdanie}}
         </div>
@@ -97,6 +97,9 @@ enum CardTemplates {
           word-break: auto-phrase;
           text-wrap: balance;
         }
+        .sentence:lang(ja) { line-height: 2.1; }
+        .sentence rt { font-size: 0.5em; color: var(--small); }
+        .question .sentence b rt, .question .sentence .\(MarkedSentence.ANSWER) rt { display: none; }
         .sentence b { color: var(--accent); font-weight: 600; }
         hr { width: 64px; margin: 22px auto; border: 0; border-top: 1px solid var(--line); }
         .meaning { font-size: 26px; line-height: 1.35; text-wrap: balance; }

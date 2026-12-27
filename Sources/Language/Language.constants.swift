@@ -100,6 +100,7 @@ extension SentencePart {
 }
 
 extension JapaneseReading {
+    static let VERB_WITH_CHANGING_READING = "来る"
     static let KANA_READ_LIKE_KANJI: Set<Character> = ["ヶ", "ヵ"]
     static let KANA_NEVER_FIRST_IN_READING: Set<Character> = ["ゃ", "ゅ", "ょ", "っ", "ん", "ー", "ぁ", "ぃ", "ぅ", "ぇ", "ぉ"]
 }

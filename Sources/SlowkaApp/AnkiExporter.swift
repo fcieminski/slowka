@@ -34,6 +34,7 @@ public struct AnkiExporter {
             }
             notes.append(note(for: word, audio: audio))
             progress(notes.count)
+            await Task.yield()
         }
         try AnkiPackage.write(notes, options: options, to: file)
         return Outcome(count: notes.count, withoutVoice: withoutVoice, unreadable: unreadable)
@@ -48,7 +49,7 @@ public struct AnkiExporter {
             word: word,
             languageName: Languages.title(word.language),
             ruby: JapaneseReading.ruby(headword: word.headword, reading: word.reading),
-            places: builder.places(of: word),
+            sentence: builder.sentencePieces(of: word),
             audio: audio)
     }
 }

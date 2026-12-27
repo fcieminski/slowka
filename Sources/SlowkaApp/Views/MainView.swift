@@ -1,14 +1,15 @@
 import SwiftUI
+import WordModel
 
 struct MainView: View {
     @Bindable var model: AppModel
     let actions: WindowActions
     @State private var isAddingWord = false
-    @State private var isExporting = false
+    @State private var export: ExportRequest?
 
     var body: some View {
         NavigationSplitView {
-            WordListView(model: model)
+            WordListView(model: model, export: startExport)
                 .navigationSplitViewColumnWidth(
                     min: LAYOUT.MIN_LIST_WIDTH, ideal: LAYOUT.IDEAL_LIST_WIDTH, max: LAYOUT.MAX_LIST_WIDTH)
         } detail: {
@@ -17,7 +18,7 @@ struct MainView: View {
         .searchable(text: $model.searchText, placement: .sidebar, prompt: "Szukaj po słowie, czytaniu i znaczeniu")
         .navigationTitle("Słówka")
         .toolbar { ToolbarItemGroup { buttons } }
-        .sheet(isPresented: $isExporting) { ExportView(model: model) }
+        .sheet(item: $export) { ExportView(model: model, words: $0.words) }
         .opensDroppedFiles(actions.openFiles)
         .tint(COLORS.ACCENT)
         .frame(minWidth: LAYOUT.MIN_SIZE.width, minHeight: LAYOUT.MIN_SIZE.height)
@@ -27,6 +28,8 @@ struct MainView: View {
         if let word = model.selectedWord {
             WordDetailView(model: model, word: word)
                 .id(word.id)
+        } else if !model.selectedWords.isEmpty {
+            SelectionView(model: model, words: model.selectedWords, export: startExport)
         } else if model.words.isEmpty {
             WelcomeView(model: model, actions: actions)
         } else {
@@ -42,11 +45,13 @@ struct MainView: View {
             }
         Button("Czytaj obraz", systemImage: "text.viewfinder", action: actions.openImage)
             .help("Otwórz obraz albo PDF i klikaj słowa")
-        Button("Eksportuj do Anki", systemImage: "square.and.arrow.up") { isExporting = true }
+        Button("Eksportuj do Anki", systemImage: "square.and.arrow.up") { startExport(model.wordsToExport) }
             .help("Utwórz karty Anki")
             .disabled(model.words.isEmpty)
-        Button("Usuń słowo", systemImage: "trash", action: model.deleteSelected)
-            .help("Usuń słowo. ⌘Z przywraca.")
-            .disabled(model.selectedWord == nil)
+        Button("Usuń", systemImage: "trash", action: model.deleteSelected)
+            .help("Usuń zaznaczone słowa. ⌘Z przywraca.")
+            .disabled(model.selectedWords.isEmpty)
     }
+
+    private func startExport(_ words: [Word]) { export = ExportRequest(words: words) }
 }

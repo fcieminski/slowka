@@ -3,6 +3,11 @@ set -euo pipefail
 cd "$(dirname "$0")"
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
 
+if lsof -t Słówka.app/Contents/MacOS/Slowka >/dev/null 2>&1; then
+    echo "Słówka is running from this folder. Quit it before building." >&2
+    exit 1
+fi
+
 [ -d libraries/lame ] || tools/get_lame.sh
 python3 -I tools/dictionary
 

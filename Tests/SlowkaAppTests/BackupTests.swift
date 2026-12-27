@@ -24,7 +24,7 @@ struct BackupTests {
         let model = try AppModel.forTests(
             in: folder, words: [Word(language: "en", headword: "house"), Word(language: "ja", headword: "家")])
         #expect(model.backups().map(\.wordCount) == [2])
-        model.step { $0.delete($0.selectedWord!) }
+        model.step { $0.deleteSelected() }
         #expect(model.backups().map(\.wordCount) == [1])
         model.undoManager.undo()
         #expect(model.backups().map(\.wordCount) == [2])

@@ -139,7 +139,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func openWord(_ word: Word) {
         panel.close()
-        model.reveal(word)
+        model.reveal([word])
         showMainWindow()
     }
 }

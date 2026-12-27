@@ -17,6 +17,18 @@ extension WordBuilder {
     ]
 }
 
+extension SentenceFurigana {
+    static let COUNTERS_READ_DEPENDING_ON_NUMBER: Set<String> = [
+        "分", "本", "匹", "杯", "階", "軒", "足", "歳", "才", "日", "羽", "分間", "本目", "匹目", "杯目", "日間", "階建て",
+    ]
+
+    enum PATTERNS {
+        nonisolated(unsafe) static let NUMBER_BEFORE = /[\d何]\s*$/
+        nonisolated(unsafe) static let WRITTEN_DIGIT = /[0-9０-９]/
+        nonisolated(unsafe) static let CAUSATIVE_OF_COME = /来(?=さ[せす])/
+    }
+}
+
 extension TextCleaner {
     static let EDGE_CHARACTERS = CharacterSet.whitespacesAndNewlines.union(.punctuationCharacters).union(.symbols)
     static let INVISIBLE_SCALARS: Set<Unicode.Scalar> = ["\u{200B}", "\u{2060}", "\u{FEFF}"]

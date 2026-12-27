@@ -2,9 +2,14 @@ import AppKit
 import SwiftUI
 
 final class FloatingPanel {
-    private var panel: NSPanel?
+    private(set) var panel: NSPanel?
+    private let pointer: () -> CGPoint
     private var hiding: Task<Void, Never>?
     private var clickMonitors: [Any?] = []
+
+    init(pointer: @escaping () -> CGPoint = { NSEvent.mouseLocation }) {
+        self.pointer = pointer
+    }
 
     func show(_ content: some View, lifetime: Duration?) {
         close()
@@ -36,14 +41,14 @@ final class FloatingPanel {
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
         panel.contentView = content
         panel.setContentSize(content.fittingSize)
-        panel.setFrameOrigin(Self.origin(for: panel.frame.size))
+        panel.setFrameOrigin(origin(for: panel.frame.size))
         return panel
     }
 
     private func hide(after lifetime: Duration) {
         hiding = Task {
             try? await Task.sleep(for: lifetime)
-            while !Task.isCancelled, panel?.frame.contains(NSEvent.mouseLocation) == true {
+            while !Task.isCancelled, panel?.frame.contains(pointer()) == true {
                 try? await Task.sleep(for: TIMES.EXTRA_WHILE_POINTED_AT)
             }
             if !Task.isCancelled { close() }
@@ -62,8 +67,8 @@ final class FloatingPanel {
         ]
     }
 
-    private static func origin(for size: CGSize) -> CGPoint {
-        let cursor = NSEvent.mouseLocation
+    private func origin(for size: CGSize) -> CGPoint {
+        let cursor = pointer()
         let screen = NSScreen.screens.first { $0.frame.contains(cursor) } ?? NSScreen.main
         guard let area = screen?.visibleFrame.insetBy(dx: LAYOUT.SCREEN_MARGIN, dy: LAYOUT.SCREEN_MARGIN) else { return cursor }
         let below = cursor.y - LAYOUT.CURSOR_DISTANCE - size.height

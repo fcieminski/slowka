@@ -1,9 +1,10 @@
-import WordModel
-import Speech
+import AVFoundation
 import SwiftUI
+import WordModel
 
 struct LanguageSettings: View {
     @Bindable var model: AppModel
+    @State private var voiceListChanges = 0
 
     var body: some View {
         Form {
@@ -18,50 +19,37 @@ struct LanguageSettings: View {
             } header: {
                 Text("Języki, z których zapisujesz słowa")
             } footer: {
-                Text(
-                    "Gdy słowo pasuje do kilku języków, wygrywa język z tej listy. Lepsze głosy pobierzesz w Ustawieniach systemu: Dostępność, Treści czytane na głos."
-                )
-                .foregroundStyle(.secondary)
+                Text("Gdy słowo pasuje do kilku języków, wygrywa język z tej listy.")
+                    .foregroundStyle(.secondary)
+            }
+            Section {
+                LabeledContent {
+                    Button("Otwórz…") { NSWorkspace.shared.open(SYSTEM_SETTINGS.VOICES) }
+                } label: {
+                    Text("Bardziej naturalne głosy")
+                    Text(
+                        "Są bezpłatne i pobiera je system. Kliknij ⓘ przy głosie systemowym, wybierz język i pobierz głos z dopiskiem Premium albo Enhanced (rozszerzony). Ustawienie „Automatycznie” samo wybierze najlepszy."
+                    )
+                }
             }
         }
         .formStyle(.grouped)
+        .onReceive(NotificationCenter.default.publisher(for: AVSpeechSynthesizer.availableVoicesDidChangeNotification)) { _ in
+            voiceListChanges += 1
+        }
     }
 
     private func row(_ code: String) -> some View {
         HStack {
             Text(Languages.title(code))
             Spacer()
-            voicePicker(code)
+            VoicePicker(model: model, language: code)
+                .id(voiceListChanges)
             Button("Usuń", systemImage: "minus.circle") { model.settings.userLanguages.removeAll { $0 == code } }
                 .labelStyle(.iconOnly)
                 .buttonStyle(.plain)
                 .foregroundStyle(.secondary)
                 .disabled(model.settings.userLanguages.count == 1)
-        }
-    }
-
-    @ViewBuilder private func voicePicker(_ code: String) -> some View {
-        let voices = Speaker.voices(for: code)
-        if let best = voices.first {
-            Picker("Głos", selection: chosenVoice(code, best: best)) {
-                ForEach(voices) { voice in
-                    Text(voice.isEnhanced ? "\(voice.name) (lepsza jakość)" : voice.name)
-                        .tag(voice.id)
-                }
-            }
-            .labelsHidden()
-            .fixedSize()
-        } else {
-            Text("brak głosu")
-                .foregroundStyle(.secondary)
-        }
-    }
-
-    private func chosenVoice(_ code: String, best: Voice) -> Binding<Voice.ID> {
-        Binding {
-            model.settings.voices[code] ?? best.id
-        } set: { id in
-            model.changeCards { $0.voices[code] = id }
         }
     }
 }

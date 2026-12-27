@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct FlowLayout: Layout {
+    var spacing: CGFloat = 0
     let lineSpacing: CGFloat
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
@@ -25,9 +26,9 @@ struct FlowLayout: Layout {
                 lineHeight = 0
             }
             points.append(cursor)
-            cursor.x += size.width
+            widest = max(widest, cursor.x + size.width)
+            cursor.x += size.width + spacing
             lineHeight = max(lineHeight, size.height)
-            widest = max(widest, cursor.x)
         }
         return (points, CGSize(width: widest, height: cursor.y + lineHeight))
     }

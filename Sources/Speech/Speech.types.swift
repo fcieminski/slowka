@@ -1,4 +1,4 @@
-import Foundation
+import AVFoundation
 import WordModel
 
 public enum SpeechError: LocalizedError {
@@ -18,7 +18,7 @@ public enum SpeechError: LocalizedError {
 public struct Voice: Identifiable, Hashable, Sendable {
     public let id: String
     public let name: String
-    public let isEnhanced: Bool
+    public let quality: AVSpeechSynthesisVoiceQuality
 }
 
 struct Sound: Sendable {

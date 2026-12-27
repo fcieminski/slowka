@@ -24,14 +24,14 @@ public struct AnkiNote: Sendable {
     public let word: Word
     public let languageName: String
     public let ruby: [RubySegment]
-    public let places: [Range<String.Index>]
+    public let sentence: [SentencePiece]
     public let audio: URL?
 
-    public init(word: Word, languageName: String, ruby: [RubySegment], places: [Range<String.Index>], audio: URL?) {
+    public init(word: Word, languageName: String, ruby: [RubySegment], sentence: [SentencePiece], audio: URL?) {
         self.word = word
         self.languageName = languageName
         self.ruby = ruby
-        self.places = places
+        self.sentence = sentence
         self.audio = audio
     }
 }

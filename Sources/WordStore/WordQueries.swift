@@ -16,18 +16,28 @@ enum WORD_QUERIES {
         );
         PRAGMA journal_mode = WAL;
         """
-    private static let COLUMNS = """
+    static let VERSION = "PRAGMA user_version"
+    static let VERSION_WITH_LEARNED = 1
+    static let ADD_LEARNED = """
+        ALTER TABLE word ADD COLUMN is_learned INTEGER NOT NULL DEFAULT 0;
+        PRAGMA user_version = \(VERSION_WITH_LEARNED);
+        """
+    private static let FIRST_COLUMNS = """
         id, language, headword, reading, surface, part_of_speech, meaning, meaning_source, sentence, origin, needs_review,
         spoken_form, created_at, modified_at
         """
+    private static let COLUMNS = FIRST_COLUMNS + ", is_learned"
     static let ALL = "SELECT \(COLUMNS) FROM word ORDER BY created_at DESC"
+    static let ALL_BEFORE_LEARNED = "SELECT \(FIRST_COLUMNS), 0 FROM word ORDER BY created_at DESC"
     static let SAME = "SELECT \(COLUMNS) FROM word WHERE language = ? AND headword = ? AND reading = ?"
-    static let INSERT = "INSERT INTO word (\(COLUMNS)) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+    static let INSERT = "INSERT INTO word (\(COLUMNS)) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
     static let UPDATE = """
         UPDATE word SET id = ?1, language = ?2, headword = ?3, reading = ?4, surface = ?5, part_of_speech = ?6, meaning = ?7,
-            meaning_source = ?8, sentence = ?9, origin = ?10, needs_review = ?11, spoken_form = ?12, created_at = ?13, modified_at = ?14
+            meaning_source = ?8, sentence = ?9, origin = ?10, needs_review = ?11, spoken_form = ?12, created_at = ?13,
+            modified_at = ?14, is_learned = ?15
         WHERE id = ?1
         """
+    static let SET_LEARNED = "UPDATE word SET is_learned = ? WHERE id = ?"
     static let DELETE = "DELETE FROM word WHERE id = ?"
     static let COPY = "VACUUM INTO ?"
     static let REMEMBER_DELETED =

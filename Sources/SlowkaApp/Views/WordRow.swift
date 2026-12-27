@@ -5,6 +5,7 @@ import WordModel
 struct WordRow: View {
     let word: Word
     let showsLanguage: Bool
+    let showsLearned: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
@@ -24,6 +25,13 @@ struct WordRow: View {
                     Text(Languages.name(word.language))
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                }
+                if showsLearned, word.isLearned {
+                    Image(systemName: "checkmark")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .help("Umiem")
+                        .accessibilityLabel("Umiem")
                 }
                 if word.needsReview {
                     Circle()

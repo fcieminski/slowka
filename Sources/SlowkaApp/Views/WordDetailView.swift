@@ -41,6 +41,8 @@ struct WordDetailView: View {
                     .controlSize(.small)
             }
             Spacer()
+            LearnedButton(model: model, words: [word])
+                .keyboardShortcut(SHORTCUTS.LEARNED)
         }
     }
 

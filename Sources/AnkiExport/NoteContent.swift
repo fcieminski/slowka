@@ -6,7 +6,8 @@ struct NoteContent {
     init(note: AnkiNote, options: AnkiOptions) {
         let word = note.word
         let meaning = Self.meaning(word.meaning)
-        let marked = options.sentence ? MarkedSentence(sentence: word.sentence, places: note.places) : nil
+        let marked =
+            options.sentence ? MarkedSentence(pieces: note.sentence, word: note.ruby, hasFurigana: options.furigana) : nil
         let recording = options.audio ? note.audio?.lastPathComponent : nil
         fields = [
             .word: word.headword.html,

@@ -2,7 +2,7 @@ import Lexicon
 import WordModel
 
 extension WordBuilder {
-    public func places(of word: Word) -> [Range<String.Index>] {
+    func places(of word: Word) -> [Range<String.Index>] {
         let sentence = word.sentence
         let places = sentence.places(of: word.surface)
         guard places.count != 1 else { return places }

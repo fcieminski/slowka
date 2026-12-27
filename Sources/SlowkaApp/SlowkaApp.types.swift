@@ -3,6 +3,7 @@ import WordModel
 enum WordTab: Hashable {
     case language(String)
     case review
+    case learned
 }
 
 enum Notice {

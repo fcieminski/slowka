@@ -20,7 +20,7 @@ public final class Speaker {
 
     public nonisolated static func voices(for language: String) -> [Voice] {
         AVSpeechSynthesisVoice.ranked(for: language).map {
-            Voice(id: $0.identifier, name: $0.name, isEnhanced: $0.quality != .default)
+            Voice(id: $0.identifier, name: $0.name, quality: $0.quality)
         }
     }
 

@@ -1,6 +1,30 @@
 extension ContextHint {
     static let ALL = KANJI_WITH_SEVERAL_READINGS + VERB_FORMS_WITH_THEIR_OWN_ENTRY + KANA_VERBS_AND_ADJECTIVES + KANA_NOUNS
 
+    static let FOR_FURIGANA =
+        COUNTERS.map { ContextHint(headword: $0.key, reading: $0.value, before: "[0-9０-９何]\\s*$") } + [
+            ContextHint(headword: "何", reading: "なん", after: "^\\s*(の|で|だ|と|なら|なの|な[んー]|\(PARTS.UNITS))"),
+            ContextHint(headword: "何分", reading: "なんぷん"),
+            ContextHint(headword: "何時まで", reading: "なんじまで"),
+            ContextHint(headword: "何時ごろ", reading: "なんじごろ"),
+            ContextHint(headword: "何時頃", reading: "なんじごろ"),
+            ContextHint(headword: "1日", reading: "ついたち", before: "月\\s*$"),
+            ContextHint(headword: "１日", reading: "ついたち", before: "月\\s*$"),
+            ContextHint(headword: "1日", reading: "いちにち"),
+            ContextHint(headword: "１日", reading: "いちにち"),
+            ContextHint(headword: "後", reading: "あと", before: "[のただ]\\s*$"),
+            ContextHint(headword: "初め", reading: "はじめ"),
+            ContextHint(headword: "背", reading: "せ"),
+            ContextHint(headword: "彼の方", reading: "かれのほう"),
+            ContextHint(headword: "木の下", reading: "きのした"),
+            ContextHint(headword: "パレスチナ人", reading: "ぱれすちなじん"),
+            ContextHint(headword: "トーゴ人", reading: "とーごじん"),
+        ]
+
+    private static let COUNTERS = [
+        "人": "にん", "人目": "にんめ", "名": "めい", "頭": "とう", "着": "ちゃく", "巻": "かん", "話": "わ", "畳": "じょう",
+    ]
+
     private static let KANJI_WITH_SEVERAL_READINGS = [
         ContextHint(headword: "降る", reading: "ふる", before: "(\(PARTS.PRECIPITATION))[がはも][^を、。]*$"),
         ContextHint(headword: "十分", reading: "じゅっぷん", before: "([\(PARTS.DIGITS)]時|あと|歩いて)\\s*$"),
@@ -142,6 +166,8 @@ extension ContextHint {
 
     private enum PARTS {
         static let DIGITS = "0-9０-９一二三四五六七八九十"
+        static let UNITS =
+            "週間|年間|日間|[ヶか]月|世紀|号室|番目|回目|円|足|頭|巻|名|畳|軒|羽|着(?![てたる])|話(?![すし])|キロ|メートル|センチ|ミリ|グラム|リットル|ドル|ユーロ|パーセント|ページ"
         static let NUMBERS = "[\(DIGITS)何]|いち|に|さん|よん|ご|なん"
         static let PRECIPITATION = "雨|雪|霰|雹|霙|あめ|ゆき|あられ|みぞれ"
         static let VEHICLES = "車|バス|タクシー|地下鉄"

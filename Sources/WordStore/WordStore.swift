@@ -40,7 +40,13 @@ public final class WordStore: Sendable {
         return changed
     }
 
-    public func delete(_ word: Word) throws { try database.transaction { try remove(word) } }
+    public func setLearned(_ isLearned: Bool, for words: [Word]) throws {
+        try database.transaction { for word in words { try database.setLearned(isLearned, for: word) } }
+    }
+
+    public func delete(_ words: [Word]) throws {
+        try database.transaction { for word in words { try remove(word) } }
+    }
 
     private func addNew(_ word: Word) throws -> Word {
         var added = word

@@ -32,7 +32,7 @@ extension NoteNumbers {
 
 extension NoteType {
     static let ID: Int64 = 1_798_055_700_001
-    static let MODIFIED_AT: Int64 = 1_798_068_484
+    static let MODIFIED_AT: Int64 = 1_798_320_300
     static let NAME = "Słówka"
     static let FIRST_FIELD_ID: Int64 = 1_798_055_700_100
     static let FIRST_TEMPLATE_ID: Int64 = 1_798_055_700_200
@@ -46,4 +46,5 @@ extension NoteContent {
 
 extension MarkedSentence {
     static let GAP = "[…]"
+    static let ANSWER = "answer"
 }

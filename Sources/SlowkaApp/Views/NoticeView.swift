@@ -14,19 +14,32 @@ struct NoticeView: View {
             case .added(let word):
                 card(word, title: "Dodano do zakładki: \(Languages.name(word.language))", canUndo: true)
             case .known(let word, let gainedSentence):
-                card(word, title: gainedSentence ? "Masz już to słowo, dopisano zdanie" : "Masz już to słowo", canUndo: false)
+                let title = current(word).isLearned ? "Masz już to słowo w „Umiem”" : "Masz już to słowo"
+                card(word, title: gainedSentence ? "\(title), dopisano zdanie" : title, canUndo: false)
             case .failure(let message):
-                Label(message, systemImage: "exclamationmark.triangle.fill")
-                    .foregroundStyle(.primary, COLORS.REVIEW)
+                header {
+                    Label(message, systemImage: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.primary, COLORS.REVIEW)
+                }
             }
         }
         .modifier(FloatingCard(width: LAYOUT.WIDTH))
     }
 
+    private func current(_ announced: Word) -> Word { model.word(announced.id) ?? announced }
+
+    private func header(@ViewBuilder _ content: () -> some View) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            content()
+            Spacer()
+            CloseButton(close: close)
+        }
+    }
+
     private func card(_ announced: Word, title: String, canUndo: Bool) -> some View {
-        let word = model.word(announced.id) ?? announced
+        let word = current(announced)
         return VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 6) {
+            header {
                 Image(systemName: word.needsReview ? "questionmark.circle.fill" : "checkmark.circle.fill")
                     .foregroundStyle(word.needsReview ? COLORS.REVIEW : .green)
                 Text(word.needsReview ? "\(title). Sprawdź język" : title)
@@ -43,9 +56,11 @@ struct NoticeView: View {
                 Spacer()
                 if canUndo {
                     Button("Cofnij") {
-                        model.delete(word)
+                        model.delete([word])
                         close()
                     }
+                } else if word.isLearned {
+                    Button("Przywróć do nauki") { model.setLearned(false, for: [word]) }
                 }
             }
             .controlSize(.small)

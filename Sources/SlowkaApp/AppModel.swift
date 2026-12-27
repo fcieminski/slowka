@@ -14,8 +14,8 @@ final class AppModel {
     }
     private(set) var builder: WordBuilder
     var tab: WordTab?
-    var selectedID: Word.ID?
-    var searchText = ""
+    var selectedIDs: Set<Word.ID> = []
+    var searchText = "" { didSet { if searchText != oldValue, selectedIDs.count > 1 { selectedIDs = [] } } }
     var settings: AppSettings { didSet { settingsChanged(from: oldValue) } }
 
     let lexicon: Lexicon
@@ -86,7 +86,7 @@ final class AppModel {
     }
 
     var languages: [String] {
-        let present = Set(words.map(\.language))
+        let present = Set(words.filter { !$0.isLearned }.map(\.language))
         let first = settings.userLanguages.filter(present.contains)
         return first + Self.sortedByName(present.subtracting(first))
     }
@@ -100,12 +100,12 @@ final class AppModel {
     }
 
     var tabs: [WordTab] {
-        languages.map(WordTab.language) + (words.contains(where: \.needsReview) ? [.review] : [])
+        languages.map(WordTab.language) + [.review, .learned].filter { count(in: $0) > 0 }
     }
 
     func open(_ tab: WordTab) {
         self.tab = tab
-        selectedID = words.first { belongs($0, to: tab) }?.id
+        selectedIDs = Set(words(in: tab).prefix(1).map(\.id))
     }
 
     private func openFirstTab() {
@@ -118,27 +118,36 @@ final class AppModel {
 
     private func keepTabValid() {
         if let tab, tabs.contains(tab) { return }
-        openFirstTab()
+        if searchText.isEmpty { openFirstTab() } else { tab = tabs.first }
     }
 
-    func count(in tab: WordTab) -> Int { words.count { belongs($0, to: tab) } }
+    func words(in tab: WordTab) -> [Word] { words.filter { self.tab(tab, contains: $0) } }
+
+    func count(in tab: WordTab) -> Int { words(in: tab).count }
 
     var visibleWords: [Word] {
         let query = Self.normalized(searchText)
         return words.filter { word in
-            if query.isEmpty { return tab.map { belongs(word, to: $0) } ?? true }
+            if query.isEmpty { return tab.map { self.tab($0, contains: word) } ?? true }
             return [word.headword, word.reading, word.surface, word.meaning].contains { Self.normalized($0).contains(query) }
         }
     }
 
-    var selectedWord: Word? { selectedID.flatMap(word) }
+    var selectedWords: [Word] { words(selectedIDs) }
+
+    var selectedWord: Word? { selectedWords.count == 1 ? selectedWords[0] : nil }
+
+    var wordsToExport: [Word] { selectedWords.count > 1 ? selectedWords : words.filter { !$0.isLearned } }
+
+    func words(_ ids: Set<Word.ID>) -> [Word] { words.filter { ids.contains($0.id) } }
 
     func word(_ id: Word.ID) -> Word? { words.first { $0.id == id } }
 
-    private func belongs(_ word: Word, to tab: WordTab) -> Bool {
+    private func tab(_ tab: WordTab, contains word: Word) -> Bool {
         switch tab {
-        case .language(let code): word.language == code
-        case .review: word.needsReview
+        case .language(let code): word.language == code && !word.isLearned
+        case .review: word.needsReview && !word.isLearned
+        case .learned: word.isLearned
         }
     }
 
@@ -168,22 +177,24 @@ final class AppModel {
             words = try store.words()
             switch result {
             case .added(let added):
-                registerUndo("Dodanie słowa") { $0.delete(added) }
+                registerUndo("Dodanie słowa") { $0.delete([added]) }
                 showNotice(.added(added))
                 translateIfNeeded(added)
             case .existing(let known, let gainedSentence):
                 if gainedSentence, let old { registerUndo("Dopisanie zdania") { $0.update(old) } }
                 showNotice(.known(known, gainedSentence: gainedSentence))
             }
-            reveal(result.word)
+            reveal([result.word])
             return result.word
         }
     }
 
-    func reveal(_ word: Word) {
+    func reveal(_ shown: [Word]) {
+        guard let first = shown.first else { return }
+        let tab = first.isLearned ? WordTab.learned : .language(first.language)
         searchText = ""
-        tab = .language(word.language)
-        selectedID = word.id
+        self.tab = tab
+        selectedIDs = Set(shown.filter { self.tab(tab, contains: $0) }.map(\.id))
     }
 
     func update(_ word: Word) {
@@ -195,42 +206,64 @@ final class AppModel {
             let saved = try store.update(word, changesCard: reviewed != word)
             words[position] = saved
             registerUndo("Zmiana słowa") { $0.update(old) }
-            if old.language != saved.language { reveal(saved) }
+            if old.language != saved.language { reveal([saved]) }
             keepTabValid()
         }
     }
 
     func change(_ word: Word, _ edit: (inout Word) -> Void) {
-        var changed = word
+        guard var changed = self.word(word.id) else { return }
         edit(&changed)
-        if changed != word { update(changed) }
+        update(changed)
     }
 
-    func delete(_ shown: Word) {
-        guard let word = word(shown.id) else { return }
+    func delete(_ shown: [Word]) {
+        let deleted = words(Set(shown.map(\.id)))
+        guard !deleted.isEmpty else { return }
+        takeOffList(deleted) {
+            try store.delete(deleted)
+            registerUndo(deleted.count == 1 ? "Usunięcie słowa" : "Usunięcie słów") { $0.restore(deleted) }
+        }
+    }
+
+    func deleteSelected() { delete(selectedWords) }
+
+    private func restore(_ deleted: [Word]) {
         attempt {
-            let position = visibleWords.firstIndex(of: word)
-            try store.delete(word)
-            words.removeAll { $0.id == word.id }
-            registerUndo("Usunięcie słowa") { $0.restore(word) }
-            keepTabValid()
-            if selectedID == word.id, let position {
-                selectedID = visibleWords.isEmpty ? nil : visibleWords[min(position, visibleWords.count - 1)].id
+            for word in deleted { try store.add(word) }
+            words = try store.words()
+            registerUndo { $0.delete(deleted) }
+            reveal(deleted)
+        }
+    }
+
+    func setLearned(_ isLearned: Bool, for shown: [Word]) {
+        let changed = words(Set(shown.map(\.id))).filter { $0.isLearned != isLearned }
+        guard !changed.isEmpty else { return }
+        takeOffList(changed) {
+            try store.setLearned(isLearned, for: changed)
+            registerUndo(isLearned ? "Przeniesienie do „Umiem”" : "Przywrócenie do nauki") {
+                $0.setLearned(!isLearned, for: changed)
             }
         }
     }
 
-    func deleteSelected() {
-        if let selectedWord { delete(selectedWord) }
+    private func takeOffList(_ changed: [Word], _ change: () throws -> Void) {
+        attempt {
+            let ids = Set(changed.map(\.id))
+            let position = visibleWords.firstIndex { ids.contains($0.id) } ?? 0
+            try change()
+            words = try store.words()
+            keepTabValid()
+            if !selectedIDs.isDisjoint(with: ids) { keepSelectionVisible(near: position) }
+        }
     }
 
-    private func restore(_ word: Word) {
-        attempt {
-            try store.add(word)
-            words = try store.words()
-            registerUndo { $0.delete(word) }
-            reveal(word)
-        }
+    private func keepSelectionVisible(near position: Int) {
+        let visible = visibleWords.map(\.id)
+        let stillVisible = selectedIDs.intersection(visible)
+        let neighbor = visible.isEmpty ? [] : [visible[min(position, visible.count - 1)]]
+        selectedIDs = stillVisible.isEmpty ? Set(neighbor) : stillVisible
     }
 
     private func registerUndo(_ name: String? = nil, _ undo: @escaping (AppModel) -> Void) {
@@ -270,8 +303,15 @@ final class AppModel {
         }
     }
 
-    func speak(_ word: Word) {
-        attempt { try speaker.speak(word.spokenText, language: word.language, voice: settings.voices[word.language]) }
+    func speak(_ word: Word) { speak(word.spokenText, in: word.language) }
+
+    func speakSample(in language: String) {
+        let word = words.first { $0.language == language }
+        speak(word?.spokenText ?? Languages.nativeName(language), in: language)
+    }
+
+    private func speak(_ text: String, in language: String) {
+        attempt { try speaker.speak(text, language: language, voice: settings.voices[language]) }
     }
 
     private func translateIfNeeded(_ word: Word) {

@@ -15,12 +15,21 @@ struct WindowPictures {
 
     private func model(words: [Word]) throws -> AppModel {
         let model = try AppModel.forTests(in: folder, words: words.reversed())
-        if let first = words.first { model.reveal(first) }
+        if let first = words.first { model.reveal([first]) }
         return model
     }
 
     @Test func emptyMainWindow() async throws {
         try await draw(MainView(model: model(words: []), actions: actions), size: PICTURES.MAIN_WINDOW_SIZE, "empty")
+    }
+
+    @Test(arguments: [false, true])
+    func sentence(isDark: Bool) async throws {
+        let model = try model(words: SAMPLE_WORDS.ALL)
+        let view = VStack(alignment: .leading, spacing: 30) {
+            ForEach(model.words) { WordSentenceView(model: model, word: $0) }
+        }
+        try await draw(view.padding(30), size: PICTURES.SENTENCES_SIZE, "sentences", isDark: isDark)
     }
 
     @Test(arguments: [false, true])
@@ -49,7 +58,8 @@ struct WindowPictures {
     }
 
     @Test func export() async throws {
-        try await draw(ExportView(model: model(words: SAMPLE_WORDS.ALL)), "export")
+        let model = try model(words: SAMPLE_WORDS.ALL)
+        try await draw(ExportView(model: model, words: Array(model.words.prefix(3))), "export")
     }
 
     private func draw(_ view: some View, size: CGSize? = nil, _ name: String, isDark: Bool = false) async throws {

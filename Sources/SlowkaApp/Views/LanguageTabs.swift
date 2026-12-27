@@ -5,21 +5,18 @@ struct LanguageTabs: View {
     @Bindable var model: AppModel
 
     var body: some View {
-        ScrollView(.horizontal) {
-            HStack(spacing: 6) {
-                ForEach(model.tabs, id: \.self) { tab in
-                    Button {
-                        model.open(tab)
-                    } label: {
-                        label(tab)
-                    }
-                    .buttonStyle(.plain)
+        FlowLayout(spacing: 6, lineSpacing: 6) {
+            ForEach(model.tabs, id: \.self) { tab in
+                Button {
+                    model.open(tab)
+                } label: {
+                    label(tab)
                 }
+                .buttonStyle(.plain)
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
         }
-        .scrollIndicators(.never)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
     }
 
     private func label(_ tab: WordTab) -> some View {
@@ -30,7 +27,7 @@ struct LanguageTabs: View {
             ? AnyShapeStyle(color.opacity(LAYOUT.SELECTED_BACKGROUND_OPACITY))
             : AnyShapeStyle(.quaternary.opacity(LAYOUT.BACKGROUND_OPACITY))
         return HStack(spacing: 5) {
-            Text(title(tab))
+            Text(tab.title)
                 .fontWeight(isSelected ? .semibold : .regular)
             Text("\(model.count(in: tab))")
                 .foregroundStyle(isSelected ? AnyShapeStyle(color) : AnyShapeStyle(.secondary))
@@ -41,12 +38,5 @@ struct LanguageTabs: View {
         .background(background, in: .capsule)
         .contentShape(.capsule)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-
-    private func title(_ tab: WordTab) -> String {
-        switch tab {
-        case .language(let code): Languages.title(code)
-        case .review: "Do sprawdzenia"
-        }
     }
 }

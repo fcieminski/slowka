@@ -38,4 +38,19 @@ struct ExportTests {
         #expect(outcome.withoutVoice.map(\.headword) == ["domus"])
         #expect(outcome.unreadable.map(\.headword) == ["家"])
     }
+
+    @Test func exportCanBeStoppedWhileItRuns() async throws {
+        let model = try AppModel.forTests(in: folder)
+        var options = AnkiOptions()
+        options.audio = false
+        let exporter = AnkiExporter(builder: model.builder, speaker: model.speaker, options: options)
+        let words = (1...20).map { Word(language: "en", headword: "word \($0)") }
+        let file = folder.url.appending(path: "cards.apkg")
+        var done = 0
+        let export = Task { try await exporter.export(words, to: file) { done = $0 } }
+        while done == 0 { await Task.yield() }
+        export.cancel()
+        await #expect(throws: CancellationError.self) { try await export.value }
+        #expect(!FileManager.default.fileExists(atPath: file.path))
+    }
 }

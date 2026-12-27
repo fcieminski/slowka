@@ -16,8 +16,17 @@ private func note(
         id: id, language: language, headword: headword, surface: surface, meaning: meaning, meaningSource: source,
         sentence: sentence, createdAt: createdAt, modifiedAt: modifiedAt)
     let ruby = ruby.map { RubySegment(base: $0.0, ruby: $0.1) }
-    return AnkiNote(
-        word: word, languageName: "Język \(language)", ruby: ruby, places: sentence.ranges(of: word.surface), audio: audio)
+    let pieces = sentence.isEmpty ? [] : pieces(of: sentence, around: word.surface)
+    return AnkiNote(word: word, languageName: "Język \(language)", ruby: ruby, sentence: pieces, audio: audio)
+}
+
+private func pieces(of sentence: String, around word: String) -> [SentencePiece] {
+    let others = sentence.split(separator: word, omittingEmptySubsequences: false).map { piece(String($0)) }
+    return Array(others.map { [$0] }.joined(separator: [piece(word, isWord: true)]))
+}
+
+private func piece(_ text: String, ruby: String = "", isWord: Bool = false) -> SentencePiece {
+    SentencePiece(segments: [RubySegment(base: text, ruby: ruby)], isWord: isWord)
 }
 
 private func fields(_ note: AnkiNote, _ change: (inout AnkiOptions) -> Void = { _ in }) -> [AnkiField: String] {
@@ -32,6 +41,27 @@ struct FieldTests {
         #expect(fields(tea)[.furigana] == "お 茶[ちゃ]を 飲[の]む")
         #expect(fields(note("図書館", ruby: [("図", "と"), ("書", "しょ"), ("館", "かん")]))[.furigana] == "図[と]書[しょ]館[かん]")
         #expect(fields(note("コーヒー", ruby: [("コーヒー", "")]))[.furigana] == "")
+    }
+
+    @Test func furiganaIsAboveKanjiInSentence() {
+        let word = Word(language: "ja", headword: "本", sentence: "図書館で本を")
+        let sentence = [piece("図書館", ruby: "としょかん"), piece("で"), piece("本", ruby: "ほん", isWord: true), piece("を")]
+        let book = AnkiNote(word: word, languageName: "Japoński", ruby: [], sentence: sentence, audio: nil)
+        let library = "<ruby>図書館<rt>としょかん</rt></ruby>で"
+        #expect(fields(book)[.sentence] == "\(library)<b><ruby>本<rt>ほん</rt></ruby></b>を")
+        #expect(fields(book)[.sentenceWithGap] == "\(library)<b>[…]</b>を")
+        #expect(fields(book) { $0.furigana = false }[.sentence] == "図書館で<b>本</b>を")
+    }
+
+    @Test func readingThatGivesWordAwayIsMarkedInSentence() {
+        let sentence = [
+            piece("日本", ruby: "にほん", isWord: true), piece("で"), piece("日本語", ruby: "にほんご"), piece("と"), piece("日", ruby: "ひ"),
+        ]
+        let word = Word(language: "ja", headword: "日本", reading: "にほん")
+        let japan = AnkiNote(
+            word: word, languageName: "Japoński", ruby: [RubySegment(base: "日本", ruby: "にほん")], sentence: sentence, audio: nil)
+        let sentenceField = fields(japan)[.sentence]
+        #expect(sentenceField?.contains("<ruby class=\"answer\">日本語<rt>にほんご</rt></ruby>と<ruby>日<rt>ひ</rt></ruby>") == true)
     }
 
     @Test func gapHidesEveryOccurrenceOfWord() {
@@ -96,7 +126,7 @@ struct NoteTypeTests {
         let json = try JSONSerialization.data(withJSONObject: NoteType.json, options: .sortedKeys)
         let fingerprint = SHA256.hash(data: json).prefix(4).map { String(format: "%02x", $0) }.joined()
         #expect(
-            fingerprint == "fb42a5f0",
+            fingerprint == "ed88bad3",
             "After changing the look, raise NoteType.MODIFIED_AT and put the new fingerprint here. Do not change the list of fields or the numbers."
         )
     }
@@ -160,15 +190,16 @@ struct PackageTests {
         #expect(try positions([note("old", createdAt: Date(timeIntervalSince1970: 0))]) == ["old": 1])
     }
 
-    @Test func modificationTimeIsLaterOfWordAndOptions() throws {
+    @Test func modificationTimeIsLatestOfWordOptionsAndNoteType() throws {
         let id = UUID()
-        func modified(optionsChanged: Date) throws -> [Int64] {
-            try export([note("cat", id: id)]) { $0.changedAt = optionsChanged }.database.query(
+        func modified(optionsChanged: Date, wordChanged: Date = WHEN) throws -> [Int64] {
+            try export([note("cat", id: id, modifiedAt: wordChanged)]) { $0.changedAt = optionsChanged }.database.query(
                 "SELECT mod FROM notes WHERE guid = ?", [.text(id.uuidString.lowercased())]
             ) { $0.integer(0) }
         }
         #expect(try modified(optionsChanged: .distantPast) == [1_800_000_000])
         #expect(try modified(optionsChanged: WHEN + 60) == [1_800_000_060])
+        #expect(try modified(optionsChanged: .distantPast, wordChanged: .distantPast) == [NoteType.MODIFIED_AT])
     }
 
     @Test func sharedRecordingIsInPackageOnce() throws {

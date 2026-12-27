@@ -10,7 +10,7 @@ struct WordStoreTests {
         let word = Word(
             language: "ja", headword: "見つける", reading: "みつける", surface: "見つけました", partOfSpeech: "czasownik",
             meaning: "znaleźć\nodkryć", meaningSource: .dictionary, sentence: "鍵を見つけました。", origin: "Chrome",
-            needsReview: true, spokenForm: .reading, createdAt: Date(timeIntervalSince1970: 1000),
+            needsReview: true, isLearned: true, spokenForm: .reading, createdAt: Date(timeIntervalSince1970: 1000),
             modifiedAt: Date(timeIntervalSince1970: 2000))
         try folder.store().add(word)
         #expect(try folder.store().words() == [word])
@@ -43,6 +43,26 @@ struct WordStoreTests {
         #expect(try store.words().first?.meaning == "iść")
     }
 
+    @Test func learnedWordKeepsItsCardAndModificationTime() throws {
+        let store = try folder.store()
+        let old = Date(timeIntervalSince1970: 1000)
+        let words = ["go", "house", "tree"].map { Word(language: "en", headword: $0, createdAt: old, modifiedAt: old) }
+        for word in words { try store.add(word) }
+        try store.setLearned(true, for: [words[0], words[2]])
+        #expect(Set(try folder.store().words().filter(\.isLearned).map(\.headword)) == ["go", "tree"])
+        try store.setLearned(false, for: [words[0], words[2]])
+        #expect(Set(try store.words()) == Set(words))
+    }
+
+    @Test func fileOfOlderVersionKeepsItsWords() throws {
+        let words = try folder.storeWithWord().words()
+        try StoreFolder.makeVersionWithoutLearned(folder.database)
+        let store = try folder.store()
+        #expect(try store.words() == words)
+        try store.setLearned(true, for: words)
+        #expect(try folder.store().words().map(\.isLearned) == [true])
+    }
+
     @Test func editCannotMakeDuplicate() throws {
         let store = try folder.storeWithWord()
         var other = Word(language: "en", headword: "went")
@@ -55,7 +75,7 @@ struct WordStoreTests {
         let store = try folder.store()
         let word = Word(language: "ja", headword: "猫", reading: "ねこ")
         try store.add(word)
-        try store.delete(word)
+        try store.delete([word])
         #expect(try store.words().isEmpty)
         let again = try folder.store().add(Word(language: "ja", headword: "猫", reading: "ねこ", meaning: "kot")).word
         #expect(again.id == word.id && again.meaning == "kot")
@@ -67,7 +87,7 @@ struct WordStoreTests {
         let store = try folder.store()
         var word = Word(language: "en", headword: "go")
         try store.add(word)
-        try store.delete(word)
+        try store.delete([word])
         word = try store.add(Word(language: "en", headword: "go")).word
         word.headword = "went"
         try store.update(word)

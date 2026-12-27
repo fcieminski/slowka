@@ -2,7 +2,14 @@ import Foundation
 import WordModel
 
 extension Database {
-    func createWordTables() throws { try execute(WORD_QUERIES.SCHEMA) }
+    func createWordTables() throws {
+        try execute(WORD_QUERIES.SCHEMA)
+        if try !hasLearnedColumn() { try transaction { try execute(WORD_QUERIES.ADD_LEARNED) } }
+    }
+
+    private func hasLearnedColumn() throws -> Bool {
+        try query(WORD_QUERIES.VERSION) { $0.integer(0) }[0] >= WORD_QUERIES.VERSION_WITH_LEARNED
+    }
 
     func verifyIntegrity() throws {
         let problem = try query(WORD_QUERIES.CHECK) { $0.text(0) }.first { $0 != WORD_QUERIES.CHECK_PASSED }
@@ -12,13 +19,19 @@ extension Database {
 
     func wordCount() throws -> Int { Int(try query(WORD_QUERIES.COUNT) { $0.integer(0) }[0]) }
 
-    func words() throws -> [Word] { try query(WORD_QUERIES.ALL, [], Self.word) }
+    func words() throws -> [Word] {
+        try query(hasLearnedColumn() ? WORD_QUERIES.ALL : WORD_QUERIES.ALL_BEFORE_LEARNED, [], Self.word)
+    }
 
     func word(sameAs word: Word) throws -> Word? { try query(WORD_QUERIES.SAME, Self.key(word), Self.word).first }
 
     func insert(_ word: Word) throws { try run(WORD_QUERIES.INSERT, Self.values(word)) }
 
     func update(_ word: Word) throws { try run(WORD_QUERIES.UPDATE, Self.values(word)) }
+
+    func setLearned(_ isLearned: Bool, for word: Word) throws {
+        try run(WORD_QUERIES.SET_LEARNED, [.integer(isLearned ? 1 : 0)] + Self.id(word))
+    }
 
     func delete(_ word: Word) throws { try run(WORD_QUERIES.DELETE, Self.id(word)) }
 
@@ -56,6 +69,7 @@ extension Database {
             .text(word.spokenForm.rawValue),
             .real(word.createdAt.timeIntervalSince1970),
             .real(word.modifiedAt.timeIntervalSince1970),
+            .integer(word.isLearned ? 1 : 0),
         ]
     }
 
@@ -72,6 +86,7 @@ extension Database {
             sentence: row.text(8),
             origin: row.text(9),
             needsReview: row.integer(10) == 1,
+            isLearned: row.integer(14) == 1,
             spokenForm: SpokenForm(rawValue: row.text(11)) ?? .written,
             createdAt: Date(timeIntervalSince1970: row.real(12)),
             modifiedAt: Date(timeIntervalSince1970: row.real(13)))

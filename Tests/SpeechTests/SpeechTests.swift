@@ -98,7 +98,7 @@ private final class MadeUpVoice: AVSpeechSynthesisVoice, @unchecked Sendable {
 struct VoiceTests {
     @Test(arguments: [("en", "en-US"), ("es", "es-ES"), ("pt", "pt-BR"), ("fr", "fr-FR"), ("ja", "ja-JP"), ("pl", "pl-PL")])
     func naturalVoiceOfMainVariantIsFirst(language: String, variant: String) throws {
-        let first = try #require(Speaker.voices(for: language).first { !$0.isEnhanced })
+        let first = try #require(Speaker.voices(for: language).first { $0.quality == .default })
         #expect(AVSpeechSynthesisVoice(identifier: first.id)?.language == variant)
         #expect(first.id.hasPrefix("com.apple.voice."))
     }

@@ -4,11 +4,15 @@ import UniformTypeIdentifiers
 enum COLORS {
     static let ACCENT_ON_LIGHT = NSColor(red: 0.18, green: 0.27, blue: 0.62, alpha: 1)
     static let ACCENT_ON_DARK = NSColor(red: 0.56, green: 0.65, blue: 0.98, alpha: 1)
-    static let ACCENT = Color(
-        nsColor: NSColor(name: nil) { appearance in
-            appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? ACCENT_ON_DARK : ACCENT_ON_LIGHT
-        })
+    static let ACCENT_IN_APPKIT = NSColor(name: nil) { appearance in
+        appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? ACCENT_ON_DARK : ACCENT_ON_LIGHT
+    }
+    static let ACCENT = Color(nsColor: ACCENT_IN_APPKIT)
     static let REVIEW = Color.orange
+}
+
+enum SHORTCUTS {
+    static let LEARNED = KeyboardShortcut("u")
 }
 
 enum FONTS {
@@ -63,6 +67,12 @@ extension FloatingCard {
     }
 }
 
+extension CloseButton {
+    enum LAYOUT {
+        static let SIZE: CGFloat = 20
+    }
+}
+
 extension NoticeView {
     enum LAYOUT {
         static let WIDTH: CGFloat = 340
@@ -93,6 +103,12 @@ extension ExportView {
     }
 }
 
+extension ExportWordPicker {
+    enum LAYOUT {
+        static let HEIGHT: CGFloat = 200
+    }
+}
+
 extension CommitField {
     enum LAYOUT {
         static let CORNER: CGFloat = 8
@@ -106,6 +122,14 @@ extension RubyText {
     enum LAYOUT {
         static let RUBY_SIZE_IN_BASE_SIZES: CGFloat = 0.42
         static let RUBY_GAP_IN_BASE_SIZES: CGFloat = 0.04
+    }
+}
+
+extension SentenceText {
+    enum LAYOUT {
+        static let LINE_SPACING: CGFloat = 7
+        static let LINE_HEIGHT_WITH_RUBY: CGFloat = 29
+        static let RUBY_SIZE_IN_BASE_SIZES: CGFloat = 0.5
     }
 }
 

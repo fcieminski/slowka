@@ -2,7 +2,7 @@ import html
 import re
 from pathlib import Path
 
-from constants import FIELDS, RECORDING_NAME
+from constants import FIELDS, HIDDEN_READING, RECORDING_NAME, SENTENCE
 from package import normalized
 from studied_collection import fields_of
 
@@ -45,7 +45,8 @@ def card_conditions(output, number, word, fields, media_folder):
     is_reverse = number > 0
     return {
         "word not shown literally": word in page_text(without_readings(back) if is_reverse else front),
-        "furigana on the front": "<rt>" not in front,
+        "reading of the word on the front": not shows_reading_of_word(front, output.css, fields[FIELDS.FURIGANA]),
+        "no furigana in the sentence": has_furigana_in_sentence(back, fields[FIELDS.FURIGANA]),
         "wrong furigana on the back": has_right_furigana(back, fields[FIELDS.FURIGANA], word),
         "audio on the front": not output.question_av_tags,
         "wrong audio on the back": recordings == expected_recordings
@@ -53,6 +54,24 @@ def card_conditions(output, number, word, fields, media_folder):
         "no meaning on the back": page_text(fields[FIELDS.MEANING]) in page_text(back),
         "gap gives the word away": not is_reverse or f"<b>{html.escape(word, quote=False)}</b>" not in front,
     }
+
+
+def shows_reading_of_word(front, css, furigana):
+    is_hidden = 'class="note question"' in front and HIDDEN_READING in css
+    is_in_word = re.search(r"<b>(?:(?!</b>).)*<rt>", front) is not None
+    is_outside_sentence = "<rt>" in re.sub(SENTENCE, "", front)
+    return is_outside_sentence or (is_in_word and not is_hidden) or tells_reading_around_word(front, furigana)
+
+
+def tells_reading_around_word(front, furigana):
+    readings = re.findall(r"([^\s\[\]]+)\[(.+?)\]", furigana)
+    shown = re.findall(r"<ruby>(.*?)<rt>(.*?)</rt></ruby>", re.sub(r"<b>.*?</b>", "", front))
+    return any(base in word and kana in reading for base, kana in readings for word, reading in shown)
+
+
+def has_furigana_in_sentence(back, furigana):
+    sentence = re.search(SENTENCE, back)
+    return not furigana or sentence is None or "<rt>" in sentence[0]
 
 
 def has_right_furigana(back, furigana, word):

@@ -5,6 +5,7 @@ nonisolated enum PICTURES {
     static let FOLDER = ProcessInfo.processInfo.environment["SLOWKA_PICTURES"].map { URL(filePath: $0) }
     static let HOW_TO_DRAW = "Set SLOWKA_PICTURES to the folder for the pictures"
     static let MAIN_WINDOW_SIZE = CGSize(width: 960, height: 660)
+    static let SENTENCES_SIZE = CGSize(width: 460, height: 620)
     static let TIME_TO_DRAW = Duration.milliseconds(500)
 }
 

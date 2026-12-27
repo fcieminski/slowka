@@ -21,10 +21,7 @@ struct WordSentenceView: View {
                     model.change(word) { $0.sentence = value }
                 }
             } else {
-                Text(SentenceHighlight.text(word, places: model.builder.places(of: word)))
-                    .font(.sentence(word.language))
-                    .lineSpacing(7)
-                    .textSelection(.enabled)
+                SentenceText(pieces: model.builder.sentencePieces(of: word), language: word.language)
             }
         }
     }

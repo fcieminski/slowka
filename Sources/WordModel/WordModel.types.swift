@@ -20,6 +20,7 @@ public struct Word: Identifiable, Hashable, Codable, Sendable {
     public var sentence: String
     public var origin: String
     public var needsReview: Bool
+    public var isLearned: Bool
     public var spokenForm: SpokenForm
     public var createdAt: Date
     public var modifiedAt: Date
@@ -27,8 +28,8 @@ public struct Word: Identifiable, Hashable, Codable, Sendable {
     public init(
         id: UUID = UUID(), language: String, headword: String, reading: String = "", surface: String = "",
         partOfSpeech: String = "", meaning: String = "", meaningSource: MeaningSource = .none, sentence: String = "",
-        origin: String = "", needsReview: Bool = false, spokenForm: SpokenForm = .written, createdAt: Date = Date(),
-        modifiedAt: Date = Date()
+        origin: String = "", needsReview: Bool = false, isLearned: Bool = false, spokenForm: SpokenForm = .written,
+        createdAt: Date = Date(), modifiedAt: Date = Date()
     ) {
         self.id = id
         self.language = language
@@ -41,6 +42,7 @@ public struct Word: Identifiable, Hashable, Codable, Sendable {
         self.sentence = sentence
         self.origin = origin
         self.needsReview = needsReview
+        self.isLearned = isLearned
         self.spokenForm = spokenForm
         self.createdAt = createdAt
         self.modifiedAt = modifiedAt
@@ -76,6 +78,16 @@ public struct RubySegment: Hashable, Sendable {
     public init(base: String, ruby: String) {
         self.base = base
         self.ruby = ruby
+    }
+}
+
+public struct SentencePiece: Hashable, Sendable {
+    public let segments: [RubySegment]
+    public let isWord: Bool
+
+    public init(segments: [RubySegment], isWord: Bool) {
+        self.segments = segments
+        self.isWord = isWord
     }
 }
 

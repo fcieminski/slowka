@@ -51,7 +51,7 @@ struct AppModelTests {
 
     @Test func deletingLastWordRemovesTabAndUndoBringsItBack() throws {
         let model = try model(Word(language: "en", headword: "house"), Word(language: "ja", headword: "家"))
-        model.step { $0.delete($0.selectedWord!) }
+        model.step { $0.deleteSelected() }
         #expect(model.tabs == [.language("en")])
         #expect(model.tab == .language("en"))
         model.undoManager.undo()
@@ -97,6 +97,164 @@ struct AppModelTests {
         #expect(model.words[0].modifiedAt == word.modifiedAt)
     }
 
+    @Test func learnedWordLeavesListAndCanComeBack() throws {
+        let model = try model(
+            Word(language: "en", headword: "house"),
+            Word(language: "ja", headword: "家", needsReview: true),
+            Word(language: "ja", headword: "木"),
+            Word(language: "ja", headword: "水"))
+        model.selectedIDs = Set(model.words.filter { ["家", "木"].contains($0.headword) }.map(\.id))
+        model.step { $0.setLearned(true, for: $0.selectedWords) }
+        #expect(model.tabs == [.language("ja"), .language("en"), .learned])
+        #expect(model.visibleWords.map(\.headword) == ["水"])
+        #expect(model.selectedWord?.headword == "水")
+
+        model.undoManager.undo()
+        #expect(model.tabs == [.language("ja"), .language("en"), .review])
+        model.undoManager.redo()
+        model.open(.learned)
+        #expect(Set(model.visibleWords.map(\.headword)) == ["木", "家"])
+        model.step { $0.setLearned(false, for: $0.visibleWords) }
+        #expect(model.tab == .language("ja"))
+        #expect(model.count(in: .language("ja")) == 3)
+    }
+
+    @Test func searchFindsLearnedWordsToo() throws {
+        let model = try model(Word(language: "en", headword: "house"), Word(language: "en", headword: "horse"))
+        model.step { $0.setLearned(true, for: [$0.words[0]]) }
+        model.searchText = "ho"
+        #expect(model.visibleWords.count == 2)
+    }
+
+    @Test func learnedWordCapturedAgainStaysLearned() throws {
+        let model = try model(Word(language: "en", headword: "house"), Word(language: "en", headword: "tree"))
+        model.step { $0.setLearned(true, for: $0.words) }
+        model.step { $0.add(Word(language: "en", headword: "house", sentence: "A house.")) }
+        #expect(model.tab == .learned)
+        #expect(model.selectedWord?.headword == "house")
+        #expect(model.selectedWord?.sentence == "A house.")
+    }
+
+    @Test func deletingManyWordsIsOneUndoStep() throws {
+        let model = try model(
+            Word(language: "en", headword: "house"), Word(language: "en", headword: "tree"), Word(language: "en", headword: "go"))
+        model.selectedIDs = Set(model.words.filter { $0.headword != "house" }.map(\.id))
+        model.step { $0.deleteSelected() }
+        #expect(model.words.map(\.headword) == ["house"])
+        #expect(model.selectedWord?.headword == "house")
+        model.undoManager.undo()
+        #expect(model.words.count == 3)
+        #expect(Set(model.selectedWords.map(\.headword)) == ["go", "tree"])
+    }
+
+    @Test func undoOfDeletionSelectsOnlyVisibleWords() throws {
+        let model = try model(Word(language: "en", headword: "house"), Word(language: "ja", headword: "家"))
+        model.step { $0.delete($0.words) }
+        model.undoManager.undo()
+        #expect(model.selectedWords.count == 1)
+        #expect(model.selectedWords == model.visibleWords)
+    }
+
+    @Test func editOfLearnedWordKeepsItLearned() throws {
+        let model = try model(Word(language: "en", headword: "house"))
+        let shown = model.words[0]
+        model.step { $0.setLearned(true, for: [shown]) }
+        model.step { $0.change(shown) { $0.meaning = "chata" } }
+        #expect(model.words.map(\.meaning) == ["chata"])
+        #expect(try AppModel.forTests(in: folder).words.map(\.isLearned) == [true])
+    }
+
+    @Test func changeOfLanguageKeepsWordLearned() throws {
+        let model = try model(Word(language: "en", headword: "list"), Word(language: "en", headword: "house"))
+        let word = try #require(model.words.first { $0.headword == "list" })
+        model.step { $0.setLearned(true, for: [word]) }
+        model.open(.learned)
+        model.step { $0.changeLanguage(of: $0.selectedWord!, to: "pl") }
+        #expect(model.tab == .learned)
+        #expect(model.selectedWord?.language == "pl")
+    }
+
+    @Test func languageWithOnlyLearnedWordsHasNoTab() throws {
+        let model = try model(Word(language: "en", headword: "house"))
+        model.step { $0.setLearned(true, for: $0.words) }
+        #expect(model.tabs == [.learned])
+        #expect(model.tab == .learned)
+    }
+
+    @Test func markingLastWordOfLanguageInSearchKeepsItSelected() throws {
+        let model = try model(Word(language: "ja", headword: "家"), Word(language: "en", headword: "house"))
+        model.searchText = "hou"
+        model.step { $0.setLearned(true, for: $0.selectedWords) }
+        #expect(model.visibleWords.map(\.headword) == ["house"])
+        #expect(model.selectedWord?.headword == "house")
+    }
+
+    @Test func undoLeavesWordsLearnedEarlier() throws {
+        let model = try model(Word(language: "en", headword: "house"), Word(language: "en", headword: "tree"))
+        let tree = try #require(model.words.first { $0.headword == "tree" })
+        model.step { $0.setLearned(true, for: [tree]) }
+        model.step { $0.setLearned(true, for: $0.words) }
+        model.undoManager.undo()
+        #expect(model.words.filter(\.isLearned).map(\.headword) == ["tree"])
+    }
+
+    @Test func deletedLearnedWordComesBackAsLearned() throws {
+        let model = try model(Word(language: "en", headword: "house"), Word(language: "en", headword: "tree"))
+        let tree = try #require(model.words.first { $0.headword == "tree" })
+        model.step { $0.setLearned(true, for: [tree]) }
+        model.open(.learned)
+        model.step { $0.deleteSelected() }
+        model.undoManager.undo()
+        #expect(model.tab == .learned)
+        #expect(model.visibleWords.map(\.headword) == ["tree"])
+    }
+
+    private func threeWords() throws -> AppModel {
+        let words = ["go", "house", "tree"].enumerated().map {
+            Word(language: "en", headword: $1, createdAt: Date(timeIntervalSince1970: Double($0)))
+        }
+        return try AppModel.forTests(in: folder, words: words)
+    }
+
+    @Test(arguments: [("go", "house"), ("house", "go"), ("tree", "house")])
+    func selectionMovesToNeighbor(taken: String, neighbor: String) throws {
+        let model = try threeWords()
+        model.selectedIDs = Set(model.words.filter { $0.headword == taken }.map(\.id))
+        model.step { $0.setLearned(true, for: $0.selectedWords) }
+        #expect(model.selectedWord?.headword == neighbor)
+    }
+
+    @Test func changeOfOtherWordLeavesSelection() throws {
+        let model = try threeWords()
+        model.selectedIDs = [model.words[2].id]
+        model.step { $0.setLearned(true, for: [$0.words[0]]) }
+        #expect(model.selectedWord?.headword == "go")
+    }
+
+    @Test func manySelectedWordsAreNotOneWord() throws {
+        let model = try threeWords()
+        model.selectedIDs = Set(model.words.map(\.id))
+        #expect(model.selectedWord == nil)
+        #expect(model.selectedWords.count == 3)
+    }
+
+    @Test func exportTakesSelectionOrEverythingToLearn() throws {
+        let model = try threeWords()
+        model.step { $0.setLearned(true, for: [$0.words[0]]) }
+        #expect(model.wordsToExport.map(\.headword) == ["house", "go"])
+        model.selectedIDs = Set(model.words.filter { $0.headword != "house" }.map(\.id))
+        #expect(model.wordsToExport.map(\.headword) == ["tree", "go"])
+    }
+
+    @Test func searchDropsSelectionOfManyWords() throws {
+        let model = try model(Word(language: "en", headword: "house"), Word(language: "en", headword: "tree"))
+        model.searchText = "h"
+        #expect(model.selectedWord?.headword == "tree")
+        model.selectedIDs = Set(model.words.map(\.id))
+        model.searchText = "ho"
+        #expect(model.selectedWords.isEmpty)
+    }
+
     @Test func machineTranslationIsMarked() throws {
         let model = try model(Word(language: "de", headword: "Zusammenhang"))
         let word = model.words[0]
@@ -128,9 +286,8 @@ struct AppModelTests {
 
     @Test func wholeWordIsHighlightedInSentence() throws {
         let word = Word(language: "ja", headword: "いい", sentence: "いいえ、これでいいです。")
-        let text = SentenceHighlight.text(word, places: try model().builder.places(of: word))
-        let bold = text.runs.filter { $0.inlinePresentationIntent == .stronglyEmphasized }
-        #expect(bold.map { String(text[$0.range].characters) } == ["いい"])
-        #expect(text.runs.count == 3)
+        let pieces = try model().builder.sentencePieces(of: word)
+        #expect(pieces.map { $0.segments.map(\.base).joined() } == ["いいえ、これで", "いい", "です。"])
+        #expect(pieces.map(\.isWord) == [false, true, false])
     }
 }

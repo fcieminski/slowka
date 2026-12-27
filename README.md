@@ -40,16 +40,22 @@ Certyfikat do podpisu powstaje przy pierwszym budowaniu w folderze `signing/`. N
 - całe zdanie: ⌘F8 i klikasz w nim słowo, zdanie trafia na kartę
 - skan, zdjęcie, PDF: upuszczasz plik na okno i klikasz słowa, przeciągnięcie łapie kilka naraz
 - zrzut ekranu: ⌃⇧⌘4, potem ⌘V w oknie
+- słowo, które już umiesz: ⌘U przenosi je do zakładki „Umiem”, a „Przywróć do nauki” z powrotem na listę
+- kilka słów naraz: zaznaczasz je z ⌘ albo ⇧, potem „Umiem”, eksport albo usunięcie
+
+Wymowę czytają głosy systemowe. Te, które są na Macu od razu, brzmią dość sztucznie, a lepsze można pobrać za darmo od Apple. Do właściwego miejsca prowadzi przycisk w ustawieniach Słówek, w zakładce „Języki i głosy”. Tam też wybiera się głos dla każdego języka.
 
 Zgody systemu nie są konieczne. Z „Dostępnością” zdanie zapisuje się samo, a „Nagrywanie ekranu” włącza wycinanie fragmentu ekranu pod ⇧⌘F8.
 
 ## Anki
 
-Eksport tworzy plik `.apkg`. Można go robić wiele razy: karty się aktualizują, postępy nauki zostają. Trzeba tylko pamiętać, że:
+Eksport tworzy plik `.apkg`. Trafiają do niego wszystkie słowa oprócz tych z „Umiem”, ale w oknie eksportu można wybrać całe języki albo pojedyncze słowa. Można go robić wiele razy: karty się aktualizują, postępy nauki zostają. Trzeba tylko pamiętać, że:
 
 - poprawki zrobione w Anki mogą zniknąć przy następnym eksporcie, więc lepiej poprawiać w Słówkach
-- słowo usunięte w Anki wróci, dopóki jest w Słówkach, i odwrotnie: usunięte tutaj trzeba usunąć też w Anki
+- słowo usunięte w Anki wróci, jeśli znowu je wyeksportujesz, i odwrotnie: usunięte tutaj trzeba usunąć też w Anki
+- przeniesienie słowa do „Umiem” nie zmienia jego karty w Anki
 - po zmianie języka słowa karta zostaje w starej talii
+- japońskie zdania mają furiganę, ale na przodzie karty nie ma jej nad słowem, którego się uczysz
 - wyłączenie karty odwrotnej nie kasuje już istniejących, w Anki robi to polecenie „Puste karty”
 
 Talie z nagraniami są tylko na własny użytek, bo Apple nie pozwala rozpowszechniać nagrań głosów systemowych.

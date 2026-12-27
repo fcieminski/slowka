@@ -99,7 +99,7 @@ struct Commands {
 
     private func deleteWord() throws {
         let store = try store()
-        try store.delete(try savedWord(in: store))
+        try store.delete([savedWord(in: store)])
     }
 
     private func recordPronunciation() async throws {

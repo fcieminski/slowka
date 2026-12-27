@@ -62,7 +62,8 @@ struct AnkiCollection {
 
     private func modificationTime(of note: AnkiNote) throws -> Int64 {
         let recordedAt = try note.audio?.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate
-        return Int64(max(note.word.modifiedAt, options.changedAt, recordedAt ?? .distantPast).timeIntervalSince1970)
+        let changedAt = max(note.word.modifiedAt, options.changedAt, recordedAt ?? .distantPast)
+        return max(Int64(changedAt.timeIntervalSince1970), NoteType.MODIFIED_AT)
     }
 
     private func json(_ value: [String: Any]) throws -> String {

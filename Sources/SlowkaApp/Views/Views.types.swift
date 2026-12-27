@@ -1,8 +1,14 @@
 import Foundation
+import WordModel
 
 struct WindowActions {
     let openImage: () -> Void
     let openFiles: ([URL]) -> Void
+}
+
+struct ExportRequest: Identifiable {
+    let id = UUID()
+    let words: [Word]
 }
 
 extension ExportView {

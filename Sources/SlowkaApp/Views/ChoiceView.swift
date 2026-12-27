@@ -13,11 +13,7 @@ struct ChoiceView: View {
                     .font(.callout)
                     .foregroundStyle(.secondary)
                 Spacer()
-                Button("Zamknij", systemImage: "xmark", action: close)
-                    .labelStyle(.iconOnly)
-                    .buttonStyle(.plain)
-                    .foregroundStyle(.secondary)
-                    .keyboardShortcut(.cancelAction)
+                CloseButton(close: close)
             }
             ScrollView {
                 FlowLayout(lineSpacing: 5) {

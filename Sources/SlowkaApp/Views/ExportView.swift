@@ -7,11 +7,16 @@ import WordModel
 struct ExportView: View {
     let model: AppModel
     @Environment(\.dismiss) private var dismiss
-    @State private var chosen: Set<String> = []
+    @State private var chosen: Set<Word.ID>
     @State private var stage = Stage.options
     @State private var task: Task<Void, Never>?
 
-    private var words: [Word] { model.words.filter { chosen.contains($0.language) } }
+    init(model: AppModel, words: [Word]) {
+        self.model = model
+        _chosen = State(initialValue: Set(words.map(\.id)))
+    }
+
+    var words: [Word] { model.words(chosen) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
@@ -27,21 +32,17 @@ struct ExportView: View {
         .padding(24)
         .frame(width: LAYOUT.WIDTH)
         .tint(COLORS.ACCENT)
-        .onAppear { chosen = Set(model.languages) }
         .onDisappear { task?.cancel() }
     }
 
     private var options: some View {
         VStack(alignment: .leading, spacing: 18) {
             VStack(alignment: .leading, spacing: 6) {
-                FieldLabel(title: "Języki")
-                ForEach(model.languages, id: \.self) { code in
-                    Toggle(isOn: isChosen(code)) {
-                        let count = Text("\(model.count(in: .language(code)))")
-                            .foregroundStyle(.secondary)
-                        Text("\(Languages.title(code))  \(count)")
-                    }
-                }
+                FieldLabel(title: "Słowa")
+                ExportWordPicker(model: model, chosen: $chosen)
+                Text("Rozwiń język, żeby wybrać pojedyncze słowa.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
             }
             VStack(alignment: .leading, spacing: 6) {
                 FieldLabel(title: "Na kartach")
@@ -50,10 +51,13 @@ struct ExportView: View {
                 Toggle("Zdanie", isOn: option(\.sentence))
                 Toggle("Druga karta: znaczenie → słowo", isOn: option(\.reverseCard))
             }
-            Text("Ponowny eksport aktualizuje karty w Anki. Postępy nauki zostają.")
+            Text("Ponowny eksport aktualizuje karty w Anki. Postępy nauki zostają, a karty niewybranych słów się nie zmieniają.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             HStack {
+                Text("Wybrano \(PolishCount.words(words.count))")
+                    .foregroundStyle(.secondary)
                 Spacer()
                 cancelButton
                 Button("Zapisz plik…", action: chooseFile)
@@ -115,18 +119,6 @@ struct ExportView: View {
                 dismiss()
             }
             .keyboardShortcut(.defaultAction)
-        }
-    }
-
-    private func isChosen(_ code: String) -> Binding<Bool> {
-        Binding {
-            chosen.contains(code)
-        } set: { isChosen in
-            if isChosen {
-                chosen.insert(code)
-            } else {
-                chosen.remove(code)
-            }
         }
     }
 

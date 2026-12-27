@@ -1,4 +1,5 @@
-import Foundation
+import AVFoundation
+import Speech
 import WordModel
 
 extension DayText {
@@ -10,4 +11,11 @@ extension DayText {
         formatter.formattingContext = .middleOfSentence
         return formatter
     }()
+}
+
+extension Voice {
+    static let QUALITY_NAMES: [AVSpeechSynthesisVoiceQuality: String] = [
+        .enhanced: "lepsza jakość",
+        .premium: "najlepsza jakość",
+    ]
 }

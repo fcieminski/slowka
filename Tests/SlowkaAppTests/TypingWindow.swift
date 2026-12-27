@@ -6,6 +6,8 @@ final class TypingWindow {
     private enum KEYS {
         static let RETURN_CODE: UInt16 = 36
         static let RETURN = "\r"
+        static let ESCAPE_CODE: UInt16 = 53
+        static let ESCAPE = "\u{1B}"
     }
 
     private static let TIME_TO_REFRESH = Duration.milliseconds(150)
@@ -26,7 +28,7 @@ final class TypingWindow {
     func refresh() async throws { try await Task.sleep(for: Self.TIME_TO_REFRESH) }
 
     func type(_ text: String, inField number: Int = 0) async throws -> NSTextView {
-        let fields = Self.fields(in: try #require(window.contentView))
+        let fields = views(NSTextField.self).filter(\.isEditable)
         try #require(fields.indices.contains(number))
         let editor = try await focus(fields[number])
         editor.selectAll(nil)
@@ -42,23 +44,41 @@ final class TypingWindow {
     }
 
     func pressReturn() async throws {
-        let event = NSEvent.keyEvent(
-            with: .keyDown,
-            location: .zero,
-            modifierFlags: [],
-            timestamp: 0,
-            windowNumber: window.windowNumber,
-            context: nil,
-            characters: KEYS.RETURN,
-            charactersIgnoringModifiers: KEYS.RETURN,
-            isARepeat: false,
-            keyCode: KEYS.RETURN_CODE)
-        window.sendEvent(try #require(event))
+        window.sendEvent(try keyDown(KEYS.RETURN, code: KEYS.RETURN_CODE))
         try await refresh()
     }
 
-    private static func fields(in view: NSView) -> [NSTextField] {
-        if let field = view as? NSTextField { return [field] }
-        return view.subviews.flatMap(fields)
+    func pressEscape() async throws {
+        let isHandled = window.performKeyEquivalent(with: try keyDown(KEYS.ESCAPE, code: KEYS.ESCAPE_CODE))
+        #expect(isHandled)
+        try await refresh()
+    }
+
+    func pressCommand(_ letter: String) async throws {
+        let isHandled = window.performKeyEquivalent(with: try keyDown(letter, modifiers: .command))
+        #expect(isHandled)
+        try await refresh()
+    }
+
+    private func keyDown(_ characters: String, code: UInt16 = 0, modifiers: NSEvent.ModifierFlags = []) throws -> NSEvent {
+        try #require(
+            NSEvent.keyEvent(
+                with: .keyDown,
+                location: .zero,
+                modifierFlags: modifiers,
+                timestamp: 0,
+                windowNumber: window.windowNumber,
+                context: nil,
+                characters: characters,
+                charactersIgnoringModifiers: characters,
+                isARepeat: false,
+                keyCode: code))
+    }
+
+    func views<Kind: NSView>(_ kind: Kind.Type) -> [Kind] { Self.views(kind, in: window.contentView) }
+
+    private static func views<Kind: NSView>(_ kind: Kind.Type, in view: NSView?) -> [Kind] {
+        if let found = view as? Kind { return [found] }
+        return (view?.subviews ?? []).flatMap { views(kind, in: $0) }
     }
 }
