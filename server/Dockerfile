@@ -24,6 +24,7 @@ RUN swift build --package-path server -c release --static-swift-stdlib --product
 
 FROM program AS package
 COPY server/alwaysdata/start /package/program/
+ARG SLOWKA_VERSION=local
 RUN cd /package/program \
     && mv /opt/slowka/slowka-server /opt/slowka/dictionaries.sqlite /opt/slowka/hiragana.dic . \
     && cp -rL /var/lib/mecab/dic/ipadic-utf8 ipadic \
@@ -31,10 +32,16 @@ RUN cd /package/program \
     && mkdir lib \
     && mv /opt/slowka/SlowkaServer_SlowkaServer.bundle lib/ \
     && cp -L $(ldd slowka-server | grep -o '/[^ ]*') lib/ \
-    && mv lib/ld-linux* lib/loader
+    && mv lib/ld-linux* lib/loader \
+    && echo "$SLOWKA_VERSION" > version
+
+FROM ubuntu:24.04 AS tried
+COPY server/alwaysdata/try-package.sh /
+COPY --from=package /package /package
+RUN /try-package.sh /package
 
 FROM scratch AS alwaysdata
-COPY --from=package /package /
+COPY --from=tried /package /
 
 FROM ubuntu:24.04
 RUN apt-get update \

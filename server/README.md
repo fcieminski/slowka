@@ -17,16 +17,16 @@ Strona otwiera się pod adresem http://localhost:4280. Potrzebna jest przegląda
 Na Linuksie serwer działa w Dockerze. Na Ubuntu 24.04 zainstalujesz go tak:
 
     sudo apt update
-    sudo apt install docker.io docker-compose-v2 docker-buildx
+    sudo apt install docker.io docker-compose-v2 docker-buildx curl unzip
     sudo usermod -aG docker "$USER"
 
 Ostatnie polecenie pozwala Ci używać Dockera bez `sudo`, a więc daje temu kontu pełną władzę nad komputerem. Zadziała po ponownym zalogowaniu. Potem sklonuj repozytorium do folderu `slowka` i uruchamiaj w nim wszystkie następne polecenia.
 
-Najpierw pobierz pliki słowników tak, jak opisuje [główna instrukcja](../README.md), i złóż z nich bazę. Potrzebny jest do tego tylko Python 3:
+Najpierw pobierz bazę słowników (165 MB). Skrypt wyjmuje ją z gotowej aplikacji na Maca:
 
-    python3 -I tools/dictionary
+    ./tools/get_dictionary.sh
 
-Ten krok potrzebuje około 4 GB pamięci. Na mniejszym serwerze pomiń go i skopiuj tam z własnego komputera gotowy plik `Resources/dictionaries.sqlite` (165 MB).
+Możesz też złożyć ją z najnowszych plików słowników według [głównej instrukcji](../README.md), poleceniem `python3 -I tools/dictionary`. Potrzebuje ono Pythona 3 i około 4 GB pamięci.
 
 Potem zbuduj i uruchom serwer. Działa to na procesorach ARM oraz Intel i AMD. Za pierwszym razem pobierają się obrazy Swifta i Ubuntu (około 1,4 GB) oraz biblioteki serwera, a samo budowanie potrzebuje około 2,5 GB pamięci.
 

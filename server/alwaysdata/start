@@ -1,12 +1,21 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
+program="$PWD"
 
 set -a
 source ../settings
 MECABRC=mecabrc
 TZ=Europe/Warsaw
+SLOWKA_VERSION="$(cat version)"
 set +a
+
+stop_when_replaced() {
+    while sleep 5 && kill -0 $$; do
+        if ! [ . -ef "$program" ]; then kill $$; fi
+    done
+}
+stop_when_replaced 2> /dev/null &
 
 exec lib/loader --library-path lib ./slowka-server \
     --data ../data --dictionary dictionaries.sqlite serve --host "$IP" --port "$PORT"

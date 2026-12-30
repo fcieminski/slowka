@@ -7,6 +7,7 @@ extension Website {
         contact = try Self.email(SETTINGS.CONTACT, in: settings)
         mail = try Self.mail(in: settings)
         managementKeyHash = settings[SETTINGS.MANAGEMENT_KEY_HASH]
+        version = settings[SETTINGS.VERSION]
     }
 
     private static func mail(in settings: [String: String]) throws -> MailSettings? {

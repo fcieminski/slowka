@@ -1,0 +1,47 @@
+name: Website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: website
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  website:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      ACCOUNT: ${{ secrets.ALWAYSDATA_ACCOUNT }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Download the dictionary
+        run: tools/get_dictionary.sh
+      - name: Test the website
+        run: node --test 'server/Tests/website/*.test.mjs'
+      - name: Test the program on Linux
+        run: docker build --target test --file server/Dockerfile .
+      - name: Prepare the connection
+        if: env.ACCOUNT != ''
+        env:
+          SSH_KEY: ${{ secrets.ALWAYSDATA_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.ALWAYSDATA_KNOWN_HOSTS }}
+        run: |
+          umask 077
+          mkdir -p ~/.ssh
+          echo "$SSH_KEY" > ~/.ssh/id_ed25519
+          echo "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: Update the website
+        if: env.ACCOUNT != ''
+        run: server/alwaysdata/deploy.sh "$ACCOUNT"

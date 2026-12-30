@@ -11,6 +11,7 @@ import Testing
         let contact: String?
         let sendsCodes: Bool
         let isRegistrationOpen: Bool
+        let version: String?
     }
 
     let folder = TestFolder()
@@ -131,7 +132,8 @@ import Testing
         try await test(website: TEST_WEBSITE.website()) { _, browser in
             let site: Site = try await browser.send(.get, "/api/site").json()
             let expected = Site(
-                operatorName: "Ala Nowak", contact: TEST_WEBSITE.CONTACT, sendsCodes: true, isRegistrationOpen: true)
+                operatorName: "Ala Nowak", contact: TEST_WEBSITE.CONTACT, sendsCodes: true, isRegistrationOpen: true,
+                version: TEST_WEBSITE.VERSION)
             #expect(site == expected)
         }
     }
@@ -139,7 +141,7 @@ import Testing
     @Test func homeServerSendsNothing() async throws {
         try await test(website: nil) { _, browser in
             let site: Site = try await browser.send(.get, "/api/site").json()
-            #expect(site == Site(operatorName: nil, contact: nil, sendsCodes: false, isRegistrationOpen: false))
+            #expect(site == Site(operatorName: nil, contact: nil, sendsCodes: false, isRegistrationOpen: false, version: nil))
             #expect(try await askForCode(browser).status == .notFound)
         }
     }

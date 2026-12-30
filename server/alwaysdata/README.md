@@ -8,7 +8,7 @@ W przykładach konto nazywa się `ala`. Wstaw zamiast niego nazwę swojego. Pole
 
 1. **Załóż konto.** Zarejestruj się na https://www.alwaysdata.com, a potem zaloguj się e-mailem w panelu https://admin.alwaysdata.com. Panel od razu pokaże formularz Plan selection. Jeśli go nie widać, otwórz Subscriptions i kliknij Open a new account. W polu Product zmień plan na Free, bo na początku zaznaczony jest płatny Small. Nazwę (Name) wybierz uważnie, bo stanie się adresem strony. Hasło z tego formularza zapisz, bo Mac wyśle nim program. Karta zwykle nie jest potrzebna, ale bez niej strona może odpowiadać wolniej. Czasem formularz prosi o nią, żeby sprawdzić, czy nie jesteś robotem.
 2. **Otwórz odciski kluczy serwera.** W panelu wejdź w Remote access > SSH/SFTP i kliknij Show fingerprints. Przydadzą się w punkcie 4. Niczego tam nie zmieniaj: użytkownik o nazwie konta już jest, ma hasło z punktu 1, a w kolumnie Authentication powinno być Password active.
-3. **Zbuduj paczkę**, czyli plik `server/alwaysdata/program.tar`. Pomiń ten punkt tylko wtedy, gdy masz już paczkę zbudowaną z obecnej wersji programu. Starszej skrypt z punktu 4 nie wyśle. Potrzebny jest do tego włączony Docker, na Macu na przykład Docker Desktop, i plik `Resources/dictionaries.sqlite`. Jeśli na tym Macu budowałeś już aplikację, plik jest gotowy. Jeśli nie, złóż go tak, jak opisuje część [Linux](../README.md#linux), ale pomiń polecenia z `sudo`, bo są tylko dla Ubuntu.
+3. **Zbuduj paczkę**, czyli plik `server/alwaysdata/program.tar`. Pomiń ten punkt tylko wtedy, gdy masz już paczkę zbudowaną z obecnej wersji programu. Starszej skrypt z punktu 4 nie wyśle. Potrzebny jest do tego włączony Docker, na Macu na przykład Docker Desktop, i plik `Resources/dictionaries.sqlite`. Jeśli na tym Macu budowałeś już aplikację, plik jest gotowy. Jeśli nie, pobierz go poleceniem `./tools/get_dictionary.sh`.
 
         ./server/alwaysdata/build.sh
 
@@ -61,7 +61,7 @@ Po pół godzinie bez odwiedzin alwaysdata zatrzymuje program i włącza go przy
 
 Gdy strona się nie otwiera, w panelu, w Web > Sites, kliknij Logs przy stronie i zostań w zakładce Processes. Program zapisuje tam powód, na przykład brakujące ustawienie.
 
-**Nowa wersja.** Zbuduj paczkę, wyślij ją tym samym poleceniem co w punkcie 4 i kliknij Restart przy stronie w Web > Sites. Zrób to od razu po wysłaniu, bo do tego czasu strona może mieszać starą i nową wersję. Konta i słowa zostają.
+**Nowa wersja.** Zbuduj paczkę i wyślij ją tym samym poleceniem co w punkcie 4. Program co kilka sekund sprawdza, czy go nie podmieniono. Gdy to zobaczy, kończy pracę, a alwaysdata włącza nową wersję przy następnym wejściu na stronę. Konta i słowa zostają. Poprzednia wersja leży w folderze `slowka/old` do następnego wysłania. Może to też robić za Ciebie [GitHub](#wysyłanie-z-githuba).
 
 **Nie otwieraj plików z folderu `slowka/data` przez SSH, gdy strona działa.** SSH działa tam na innym komputerze niż strona, a baza SQLite otwarta naraz z dwóch komputerów może się uszkodzić. Dlatego kody, wylogowanie i kopie idą przez samą stronę. Chroni je klucz z pliku `management-key` w folderze `~/Library/Application Support/Slowka Server` na Macu. Na serwerze jest tylko jego skrót, z którego nie da się odczytać klucza. Żeby zarządzać stroną z drugiego Maca, skopiuj do takiego samego folderu na nim trzy pliki: `management-key`, `website` i `ask-server.sh`.
 
@@ -70,6 +70,28 @@ Jeśli ktoś mógł poznać ten klucz, skasuj plik, wyślij program jeszcze raz 
     rm ~/Library/Application\ Support/Slowka\ Server/management-key
 
 Inne konta na tym samym komputerze alwaysdata mogą połączyć się z programem z pominięciem strony i podać dowolny adres IP. Omijają wtedy ograniczenie prób z jednego adresu, ale nie ograniczenie prób do jednego konta.
+
+## Wysyłanie z GitHuba
+
+Jeśli masz własne repozytorium z tym programem na GitHubie, każdy push do gałęzi `main` może sam zaktualizować stronę. Najpierw zrób punkty 1–6 z pierwszego uruchomienia. Potem zainstaluj [GitHub CLI](https://cli.github.com), zaloguj się w nim poleceniem `gh auth login` na konto, do którego należy repozytorium, i uruchom:
+
+    ./server/alwaysdata/connect-github.sh ala
+
+Skrypt zapyta o hasło z punktu 1, utworzy osobny klucz i zapisze go w sekretach repozytorium. Klucza nie ma w plikach programu ani na Macu. Jeśli Twoje repozytorium to fork, włącz w nim jeszcze workflows w zakładce Actions.
+
+Od tej chwili po każdym pushu GitHub, według pliku `.github/workflows/website.yml`:
+
+1. Uruchamia testy. Jeśli któryś się nie uda, na stronę nic nie trafia.
+2. Porównuje kod z wersją, która działa na stronie. Gdy zmieniły się tylko instrukcje, testy albo aplikacja na Maca, na tym kończy.
+3. Buduje paczkę, uruchamia ją na próbę, wysyła i czeka, aż strona zacznie działać w nowej wersji. Jeśli to się nie uda, dostaniesz e-mail od GitHuba.
+
+GitHub bierze słowniki z wydania podanego w pliku `tools/get_dictionary.sh`, a nie z Twojego Maca. Po ręcznym wysłaniu programu pierwszy push zawsze wysyła go od nowa.
+
+Klucz służy tylko do wysyłania programu, ale wysłany program może na koncie alwaysdata wszystko. Kto zdobędzie klucz, przejmie Twoje konto na GitHubie albo dopisze coś szkodliwego do gałęzi `main`, może więc odczytać, zmienić i skasować wszystkie dane strony. Włącz na GitHubie logowanie dwuetapowe i czytaj całe zmiany od innych osób, zanim je przyjmiesz.
+
+Żeby unieważnić stary klucz, uruchom skrypt jeszcze raz. Zrób to też wtedy, gdy zmieni się plik `unpack.sh`, bo skrypt zapisuje go na serwerze. Jeśli ktoś mógł już użyć klucza, to nie wystarczy, bo jego program mógł zostawić sobie inne wejście. Skasuj wtedy konto alwaysdata i plik `management-key`, załóż nowe konto i wczytaj na nim kopię sprzed włamania według części [Powrót do kopii](#powrót-do-kopii).
+
+Żeby wyłączyć wysyłanie, usuń z repozytorium sekret `ALWAYSDATA_ACCOUNT`, a z pliku `~/.ssh/authorized_keys` na serwerze linię, która kończy się na `slowka-github`.
 
 ## Kopie
 
@@ -100,7 +122,7 @@ Każdy musi się zalogować od nowa, także w aplikacji na Macu, więc napisz do
     sqlite3 accounts-copy.sqlite "SELECT email FROM account"
     rm accounts-copy.sqlite*
 
-Jeśli nowe konto ma inną nazwę, strona ma też nowy adres. Podaj go wszystkim, a w aplikacji na Macu kliknij „Odłącz” i połącz ją z nowym adresem.
+Jeśli nowe konto ma inną nazwę, strona ma też nowy adres. Podaj go wszystkim, a w aplikacji na Macu kliknij „Odłącz” i połącz ją z nowym adresem. Jeśli program wysyła GitHub, uruchom też `connect-github.sh` z nazwą nowego konta.
 
 Co jeszcze zmienia powrót do kopii, opisuje punkt 5 w części [Powrót do kopii na nowym serwerze](../README.md#powrót-do-kopii-na-nowym-serwerze).
 
@@ -108,6 +130,6 @@ Co jeszcze zmienia powrót do kopii, opisuje punkt 5 w części [Powrót do kopi
 
 - Darmowe konto nie może zarabiać: żadnych reklam ani sprzedaży.
 - Nie da się podłączyć własnej domeny. Do tego potrzebny jest płatny plan.
-- Program zajmuje około 310 MB, a podczas wysyłania nowej wersji dwa razy tyle. Na słowa wszystkich osób i ich codzienne kopie zostaje około 400 MB.
+- Program zajmuje około 310 MB, a razem z poprzednią wersją dwa razy tyle. Na słowa wszystkich osób i ich codzienne kopie zostaje około 400 MB.
 - Pamięci wystarcza na listę 20 tysięcy słów. Dłuższe są już blisko granicy.
 - Regulamin pozwala firmie zaproponować płatny plan albo zamknąć darmowe konto, które zużywa za dużo. Dzięki kopiom na Macu przeniesiesz wtedy wszystko na inny serwer.

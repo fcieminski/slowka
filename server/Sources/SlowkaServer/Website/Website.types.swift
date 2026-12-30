@@ -7,6 +7,7 @@ public struct Website: Sendable {
     let contact: Email
     let mail: MailSettings?
     let managementKeyHash: String?
+    let version: String?
 }
 
 struct MailSettings: Sendable {
@@ -20,6 +21,7 @@ struct SiteCard: ResponseEncodable {
     let contact: String?
     let sendsCodes: Bool
     let isRegistrationOpen: Bool
+    let version: String?
 }
 
 struct MissingSettingError: LocalizedError {

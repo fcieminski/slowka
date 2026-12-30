@@ -9,5 +9,6 @@
 !server/Tests
 !server/japanese
 !server/alwaysdata/start
+!server/alwaysdata/try-package.sh
 **/.DS_Store
 **/__pycache__

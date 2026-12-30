@@ -7,5 +7,4 @@ rm -rf new old
 mkdir new
 tar -xzf - -C new
 if [ -e program ]; then mv program old; fi
-mv new/program new/settings .
-rm -rf old
+mv new/* .
