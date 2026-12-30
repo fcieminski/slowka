@@ -28,6 +28,8 @@ extension Word {
 }
 
 extension SyncRequest {
+    var repeatsWord: Bool { Set(changes.map(\.word.id)).count < changes.count }
+
     var cleaned: SyncRequest {
         let changes = changes.map {
             WordChange(

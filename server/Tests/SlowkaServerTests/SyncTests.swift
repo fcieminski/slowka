@@ -183,6 +183,18 @@ struct SyncTests {
         }
     }
 
+    @Test func repeatedWordIsRefused() async throws {
+        let word = Word(language: "en", headword: "go")
+        let changes = [0, 1].map { WordChange(word: word, changedAt: Date(timeIntervalSince1970: $0), isDeleted: false) }
+        try await test { address in
+            let client = try await connect(to: address)
+            await #expect(throws: SyncError.notSlowka) {
+                try await client.exchange(SyncRequest(serverRun: nil, after: 0, changes: changes))
+            }
+            #expect(try await websiteStore().words().isEmpty)
+        }
+    }
+
     @Test func signedOutMacGetsClearAnswer() async throws {
         try await test { address in
             let client = try await connect(to: address)
