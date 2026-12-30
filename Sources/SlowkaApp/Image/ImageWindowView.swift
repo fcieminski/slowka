@@ -47,12 +47,8 @@ struct ImageWindowView: View {
     @ViewBuilder private var status: some View {
         switch document.state {
         case .reading:
-            HStack(spacing: 8) {
-                ProgressView()
-                    .controlSize(.small)
-                Text("Czytam tekst z obrazu…")
-            }
-            .modifier(StatusCapsule())
+            ReadingStatus()
+                .modifier(StatusCapsule())
         case .ready:
             if marks.isEmpty {
                 Text("Kliknij słowo, żeby je dodać. Przeciągnij, żeby objąć kilka wyrazów.")
@@ -98,6 +94,22 @@ struct ImageWindowView: View {
     private func addWord(_ range: Range<String.Index>, on page: ImagePage) -> Word? {
         model.add(
             model.builder.word(in: page.text, range: range, origin: document.origin, furigana: page.furigana(for: range)))
+    }
+}
+
+struct ReadingStatus: View {
+    @State private var isSlow = false
+
+    var body: some View {
+        HStack(spacing: 8) {
+            ProgressView()
+                .controlSize(.small)
+            Text(isSlow ? TEXTS.SLOW_READING : TEXTS.READING)
+        }
+        .task {
+            try? await Task.sleep(for: TIMES.SLOW_READING)
+            isSlow = true
+        }
     }
 }
 

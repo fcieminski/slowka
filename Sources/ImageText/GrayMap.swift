@@ -77,6 +77,8 @@ struct GrayMap {
         }!
     }
 
+    var background: CGFloat { CGFloat(commonShade) / CGFloat(SHADES.WHITE) }
+
     private var commonShade: UInt8 {
         let counts = shadeCounts(inColumns: 0..<width)
         return UInt8(counts.indices.max { counts[$0] < counts[$1] }!)
@@ -90,12 +92,10 @@ struct GrayMap {
 
     func erasing(_ areas: [CGRect]) -> GrayMap {
         var copy = self
-        let shade = CGFloat(commonShade) / CGFloat(SHADES.WHITE)
         copy.pixels.withUnsafeMutableBytes {
             let context = Self.context(width: width, height: height, data: $0.baseAddress!)
-            context.setFillColor(gray: shade, alpha: 1)
-            context.fill(
-                areas.map { CGRect(x: $0.minX, y: CGFloat(height) - $0.maxY, width: $0.width, height: $0.height).integral })
+            context.setFillColor(gray: background, alpha: 1)
+            context.fill(areas.map { $0.flipped(inHeight: CGFloat(height)).integral })
         }
         return copy
     }

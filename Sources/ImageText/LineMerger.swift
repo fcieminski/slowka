@@ -8,19 +8,22 @@ struct LineMerger {
     private let wordStarts: [Int]
     private let letters: [Character]
     private let matches: [Int?]
+    private let occupied: [CGRect]
 
-    static func merged(latin: TextLine, japanese: TextLine) -> TextLine {
+    static func merged(latin: TextLine, japanese: TextLine, otherLines: [CGRect] = []) -> TextLine {
         let japanese = withoutLookalikes(japanese)
-        return japanese.characters.contains(where: \.isUnspaced) ? LineMerger(latin: latin, japanese: japanese).merged() : latin
+        guard japanese.characters.contains(where: \.isUnspaced) else { return latin }
+        return LineMerger(latin: latin, japanese: japanese, otherLines: otherLines).merged()
     }
 
-    private init(latin: TextLine, japanese: TextLine) {
+    private init(latin: TextLine, japanese: TextLine, otherLines: [CGRect]) {
         self.japanese = japanese
         visibleIndices = japanese.characters.indices.filter { !japanese.characters[$0].isWhitespace }
         visibleCharacters = visibleIndices.map { japanese.characters[$0] }
         words = latin.characters.indices.split { latin.characters[$0].isWhitespace }.map(latin.part)
         wordStarts = words.reduce(into: [0]) { $0.append($0.last! + $1.characters.count) }
         letters = words.flatMap(\.characters)
+        occupied = words.map(\.box) + otherLines
         matches = Self.matches(of: letters.map(Self.simplified), in: visibleCharacters.map(Self.simplified))
     }
 
@@ -63,13 +66,20 @@ struct LineMerger {
         let found = visibleCharacters[place]
         let japaneseCount = found.count(where: \.isUnspaced)
         let isJapaneseWord = japaneseCount > 1 || japaneseCount == 1 && !found.contains(where: \.isLatinLetter)
-        guard !unmatchedWords.isEmpty, isJapaneseWord else { return unmatchedWords.map { words[$0] } }
+        guard isJapaneseWord else { return unmatchedWords.map { words[$0] } }
         var line = japanese
         for letter in unmatchedWords.flatMap(letterRange) where !letters[letter].isLetter {
             guard let match = matches[letter], !line.characters[visibleIndices[match]].isUnspaced else { continue }
             line.characters[visibleIndices[match]] = letters[letter]
         }
-        return [line.part(visibleIndices[place.lowerBound]...visibleIndices[place.upperBound - 1])]
+        let word = line.part(visibleIndices[place.lowerBound]...visibleIndices[place.upperBound - 1])
+        return unmatchedWords.isEmpty && isOccupied(word) ? [] : [word]
+    }
+
+    private func isOccupied(_ word: TextLine) -> Bool {
+        zip(word.characters, word.frames).contains { character, frame in
+            !character.isWhitespace && occupied.contains { $0.contains(frame.center) }
+        }
     }
 
     private static func matches(of characters: [String], in others: [String]) -> [Int?] {
@@ -98,7 +108,7 @@ struct LineMerger {
         return matches
     }
 
-    private static func simplified(_ character: Character) -> String {
+    static func simplified(_ character: Character) -> String {
         String(SAME_WHEN_COMPARED[character] ?? character)
             .folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
     }

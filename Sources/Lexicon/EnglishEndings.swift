@@ -2,8 +2,8 @@ import Foundation
 import WordModel
 
 enum EnglishEndings {
-    static func bases(of word: String) -> [(base: String, partsOfSpeech: Set<String>)] {
-        ALL.filter { word.hasSuffix($0.text) }.flatMap { ending in
+    static func bases(of word: String, endings: [Ending] = ALL) -> [(base: String, partsOfSpeech: Set<String>)] {
+        endings.filter { word.hasSuffix($0.text) }.flatMap { ending in
             let stem = String(word.dropLast(ending.text.count))
             let minLength = ending.partsOfSpeech.contains(PART_OF_SPEECH.NOUN) ? LIMITS.MIN_NOUN_LENGTH : LIMITS.MIN_BASE_LENGTH
             return bases(of: stem, before: ending).filter { $0.count >= minLength }.map { ($0, ending.partsOfSpeech) }

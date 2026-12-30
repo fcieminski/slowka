@@ -3,20 +3,34 @@ import CoreGraphics
 enum CharacterFrames {
     static func repaired(_ frames: [CGRect], in box: CGRect, isVertical: Bool) -> [CGRect] {
         var frames = isVertical ? frames.map(\.transposed) : frames
-        undoShiftByOneCharacter(&frames)
+        if let signs = signsOfShift(isVertical: isVertical) { undoShiftByOneCharacter(&frames, signs: signs) }
         divideWordFrames(&frames)
         fillMissing(&frames, in: isVertical ? box.transposed : box)
         return isVertical ? frames.map(\.transposed) : frames
     }
 
-    private static func undoShiftByOneCharacter(_ frames: inout [CGRect]) {
+    private static func signsOfShift(isVertical: Bool) -> SignsOfShift? {
+        guard #available(macOS 27, *) else { return SIGNS_OF_SHIFT.MACOS_26 }
+        return isVertical ? nil : SIGNS_OF_SHIFT.MACOS_27
+    }
+
+    private static func undoShiftByOneCharacter(_ frames: inout [CGRect], signs: SignsOfShift) {
         let known = frames.indices.filter { !frames[$0].isNull }
         let found = known.map { frames[$0] }
-        guard let typical = found.map(\.width).median, found.count > 1, found[0] != found[1], found[0].width > typical,
-            found[found.count - 1].width < typical * LIMITS.MAX_LAST_WIDTH_IN_TYPICAL_WIDTHS
+        guard let typical = found.map(\.width).median, found.count > 1, found[0] != found[1],
+            found[0].width > typical * signs.minFirstWidthInTypicalWidths,
+            found[found.count - 1].width < typical * LIMITS.MAX_LAST_WIDTH_IN_TYPICAL_WIDTHS,
+            shareOfOverlapping(found) >= signs.minShareOfOverlapping
         else { return }
         let (first, second) = found[0].divided(atDistance: found[0].width / 2, from: .minXEdge)
         for (index, frame) in zip(known, [first, second] + found.dropFirst().dropLast()) { frames[index] = frame }
+    }
+
+    private static func shareOfOverlapping(_ frames: [CGRect]) -> CGFloat {
+        let overlapping = zip(frames, frames.dropFirst()).count {
+            $0 != $1 && $0.maxX > $1.minX + LIMITS.MIN_OVERLAP_IN_PIXELS
+        }
+        return CGFloat(overlapping) / CGFloat(frames.count - 1)
     }
 
     private static func divideWordFrames(_ frames: inout [CGRect]) {

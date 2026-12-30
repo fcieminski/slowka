@@ -7,10 +7,12 @@ public final class Speaker {
     private let cache: URL
     private let player = AVSpeechSynthesizer()
     private let recorder = AVSpeechSynthesizer()
+    private let recordingEnd = RecordingEnd()
     private var bestVoices: [String: AVSpeechSynthesisVoice] = [:]
 
     public init(cache: URL) {
         self.cache = cache
+        recorder.delegate = recordingEnd
         NotificationCenter.default.addObserver(
             forName: AVSpeechSynthesizer.availableVoicesDidChangeNotification, object: nil, queue: .main
         ) { [weak self] _ in
@@ -47,6 +49,7 @@ public final class Speaker {
 
     private func sound(of utterance: AVSpeechUtterance) async -> Sound {
         let parts = AsyncStream<Sound> { stream in
+            if #available(macOS 27, *) { recordingEnd.of(utterance) { stream.finish() } }
             recorder.write(utterance) { @Sendable buffer in
                 guard let buffer = buffer as? AVAudioPCMBuffer, buffer.frameLength > 0, let channel = buffer.floatChannelData?[0]
                 else { return stream.finish() }

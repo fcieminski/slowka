@@ -8,12 +8,14 @@ struct SentenceFurigana {
 
     private let builder: WordBuilder
     private let word: Word
+    private let wordRuby: [RubySegment]
     private let sentence: String
     private let wordsWithKanji: [Range<String.Index>]
 
     init(builder: WordBuilder, word: Word) {
         self.builder = builder
         self.word = word
+        wordRuby = JapaneseReading.ruby(headword: word.headword, reading: word.reading)
         sentence = word.sentence
         let words = word.language == LANGUAGE_CODES.JAPANESE ? builder.finder.words(in: word.sentence) : []
         wordsWithKanji = words.filter { Script.hasKanji(String(word.sentence[$0])) }
@@ -22,7 +24,7 @@ struct SentenceFurigana {
     func segments(ofWordIn place: Range<String.Index>) -> [RubySegment] {
         let known =
             word.reading.isEmpty
-            ? nil : JapaneseReading.ruby(form: String(sentence[place]), headword: word.headword, reading: word.reading)
+            ? nil : JapaneseReading.ruby(form: String(sentence[place]), headword: word.headword, headwordRuby: wordRuby)
         return known ?? segments(in: place) { ruby(over: $0.clamped(to: place)) }
     }
 

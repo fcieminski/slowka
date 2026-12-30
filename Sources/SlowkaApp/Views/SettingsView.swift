@@ -7,6 +7,7 @@ struct SettingsView: View {
         TabView {
             Tab("Ogólne", systemImage: "gearshape") { GeneralSettings(model: model) }
             Tab("Języki i głosy", systemImage: "globe") { LanguageSettings(model: model) }
+            Tab("Synchronizacja", systemImage: "arrow.triangle.2.circlepath") { SyncSettings(sync: model.sync) }
             Tab("Kopie zapasowe", systemImage: "clock.arrow.circlepath") { BackupSettings(model: model) }
             Tab("Źródła", systemImage: "books.vertical") { SourceSettings(model: model) }
         }

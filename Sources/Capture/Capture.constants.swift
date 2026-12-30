@@ -31,7 +31,7 @@ extension SentenceFurigana {
 
 extension TextCleaner {
     static let EDGE_CHARACTERS = CharacterSet.whitespacesAndNewlines.union(.punctuationCharacters).union(.symbols)
-    static let INVISIBLE_SCALARS: Set<Unicode.Scalar> = ["\u{200B}", "\u{2060}", "\u{FEFF}"]
+    static let INVISIBLE_SCALARS: Set<Unicode.Scalar> = ["\0", "\u{200B}", "\u{2060}", "\u{FEFF}"]
     static let SOFT_HYPHEN = "\u{AD}"
     static let RADICAL_SCALARS: ClosedRange<UInt32> = 0x2E80...0x2FDF
     static let KANJI_BY_RADICAL: [Character: Character] = [

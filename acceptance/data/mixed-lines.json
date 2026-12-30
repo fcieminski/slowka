@@ -24,13 +24,19 @@
     "x": 227,
     "y": 108,
     "headword": "おはようございます",
-    "sentence": "Rano mówimy おはようございます zamiast こんにちは."
+    "sentence": "Rano mówimy おはようございます zamiast こんにちは.",
+    "other_sentences": [
+     "Rano mówimy おはようございます zamiast こんにちは。"
+    ]
    },
    {
     "x": 451,
     "y": 108,
     "headword": "おはようございます",
-    "sentence": "Rano mówimy おはようございます zamiast こんにちは."
+    "sentence": "Rano mówimy おはようございます zamiast こんにちは.",
+    "other_sentences": [
+     "Rano mówimy おはようございます zamiast こんにちは。"
+    ]
    },
    {
     "x": 168,

@@ -48,6 +48,10 @@ public struct Word: Identifiable, Hashable, Codable, Sendable {
         self.modifiedAt = modifiedAt
     }
 
+    public func isSameEntry(as other: Word) -> Bool {
+        language == other.language && headword == other.headword && reading == other.reading
+    }
+
     public var spokenText: String { spokenForm == .reading && !reading.isEmpty ? reading : headword }
 }
 
@@ -71,7 +75,7 @@ public struct LexiconEntry: Identifiable, Hashable, Sendable {
     }
 }
 
-public struct RubySegment: Hashable, Sendable {
+public struct RubySegment: Hashable, Codable, Sendable {
     public let base: String
     public let ruby: String
 
@@ -81,7 +85,7 @@ public struct RubySegment: Hashable, Sendable {
     }
 }
 
-public struct SentencePiece: Hashable, Sendable {
+public struct SentencePiece: Hashable, Codable, Sendable {
     public let segments: [RubySegment]
     public let isWord: Bool
 

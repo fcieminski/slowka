@@ -2,7 +2,15 @@ import Foundation
 import Language
 
 enum TextCleaner {
-    static func word(_ text: String) -> String { oneLine(text).trimmingCharacters(in: EDGE_CHARACTERS) }
+    static func word(_ text: String) -> String {
+        let rest = oneLine(text).drop(while: isEdge)
+        guard let last = rest.lastIndex(where: { !isEdge($0) }) else { return "" }
+        return String(rest[...last])
+    }
+
+    private static func isEdge(_ character: Character) -> Bool {
+        character.unicodeScalars.first.map(EDGE_CHARACTERS.contains) ?? false
+    }
 
     static func sentence(_ text: String) -> String { oneLine(text).trimmingCharacters(in: .whitespacesAndNewlines) }
 

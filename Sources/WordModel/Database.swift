@@ -53,12 +53,15 @@ public final class Database: @unchecked Sendable {
         }
     }
 
-    public func transaction(_ work: () throws -> Void) throws {
+    public func transaction<Outcome>(_ work: () throws -> Outcome) throws -> Outcome {
         try lock.withLock {
+            let isInsideOther = sqlite3_get_autocommit(handle) == 0
+            if isInsideOther { return try work() }
             try execute(TRANSACTION.BEGIN)
             do {
-                try work()
+                let outcome = try work()
                 try execute(TRANSACTION.COMMIT)
+                return outcome
             } catch {
                 try? execute(TRANSACTION.ROLL_BACK)
                 throw error

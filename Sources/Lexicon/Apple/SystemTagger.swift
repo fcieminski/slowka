@@ -3,7 +3,7 @@ import WordModel
 
 enum SystemTagger {
     static func tags(of word: String, at place: Range<String.Index>?, in sentence: String, language: String) -> Tags {
-        guard LANGUAGES.contains(language) else { return Tags(lemma: nil, partsOfSpeech: []) }
+        guard LANGUAGES.contains(language) else { return Tags(lemmas: [], partsOfSpeech: []) }
         let text = place == nil ? word : sentence
         let range = place ?? text.startIndex..<text.endIndex
         let tagger = tagger(for: text, language: NLLanguage(rawValue: language))
@@ -16,7 +16,8 @@ enum SystemTagger {
         if language == LANGUAGE_CODES.ENGLISH {
             lexicalClass = lexicalClass.map { EnglishSentence.correctedTag($0, at: range, in: sentence) }
         }
-        return Tags(lemma: tag(.lemma)?.rawValue, partsOfSpeech: lexicalClass.flatMap { PARTS_OF_SPEECH[$0] } ?? [])
+        let lemmas = tag(.lemma).map { [$0.rawValue] } ?? []
+        return Tags(lemmas: lemmas, partsOfSpeech: lexicalClass.flatMap { PARTS_OF_SPEECH[$0] } ?? [])
     }
 
     static func tagger(for text: String, language: NLLanguage) -> NLTagger {

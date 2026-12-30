@@ -41,3 +41,10 @@ extension Languages {
         "pl", "pt", "ro", "ru", "si", "sk", "sv", "ta", "te", "th", "tr", "uk", "ur", "vi", "zh",
     ]
 }
+
+extension Word {
+    public static let TEXT_FIELDS: [WordField] = [
+        WordField(\.language), WordField(\.headword), WordField(\.reading), WordField(\.surface), WordField(\.partOfSpeech),
+        WordField(\.meaning), WordField(\.meaningSource), WordField(\.sentence), WordField(\.origin), WordField(\.spokenForm),
+    ]
+}

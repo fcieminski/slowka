@@ -11,12 +11,19 @@ public struct ImageReader: Sendable {
         readsJapanese = languages.contains(LANGUAGE_CODES.JAPANESE)
     }
 
+    public func prepare() async {
+        _ = try? await recognizer.lines(in: PreparationPage.drawn())
+    }
+
     public func read(_ original: CGImage) async throws -> ImagePage {
         let scale = Self.scale(upTo: 1, for: original)
         let cleaned = try await withoutFurigana(GrayMap.scaled(GrayMap.opaque(original), by: scale))
         var lines = cleaned.lines
-        if readsJapanese { lines = try await MixedLines().repaired(lines, in: cleaned.map, scale: cleaned.scale) }
+        if readsJapanese {
+            lines = try await MixedLines().repaired(lines, in: cleaned.map, scale: cleaned.scale)
+        }
         if lines.isEmpty { lines = try await LoneTextReader(recognizer: recognizer).lines(in: cleaned.map) }
+        if readsJapanese { lines = try await LoneJapaneseReader().lines(insteadOf: lines, in: cleaned.map) }
         guard !lines.isEmpty else { throw ImageReadError.nothingFound }
         let columns = ColumnSplitter.split(lines, on: cleaned.map)
         let glyphs = PageLayout(columns, imageWidth: cleaned.map.width).glyphs

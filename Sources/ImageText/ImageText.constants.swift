@@ -1,8 +1,14 @@
 import CoreGraphics
 
 extension CharacterFrames {
+    enum SIGNS_OF_SHIFT {
+        static let MACOS_26 = SignsOfShift(minFirstWidthInTypicalWidths: 1, minShareOfOverlapping: 0)
+        static let MACOS_27 = SignsOfShift(minFirstWidthInTypicalWidths: 0, minShareOfOverlapping: 0.6)
+    }
+
     enum LIMITS {
         static let MAX_LAST_WIDTH_IN_TYPICAL_WIDTHS: CGFloat = 0.5
+        static let MIN_OVERLAP_IN_PIXELS: CGFloat = 1
     }
 }
 
@@ -11,6 +17,8 @@ extension ColumnSplitter {
         static let MIN_COLUMN_GAP_IN_LINE_HEIGHTS: CGFloat = 0.7
         static let MIN_ALIGNED_LINES = 2
         static let MIN_ALIGNED_LINES_PER_CROSSING_LINE = 2
+        static let MIN_COLUMN_WIDTH_IN_LINE_HEIGHTS: CGFloat = 3
+        static let MAX_CUT_SHIFT_IN_LINE_HEIGHTS: CGFloat = 0.15
     }
 }
 
@@ -72,6 +80,20 @@ extension LineMerger {
     ]
 }
 
+extension LoneJapaneseReader {
+    enum LIMITS {
+        static let MAX_LENGTH_IN_CHARACTERS: CGFloat = 8
+        static let MAX_GAP_IN_THICKNESSES: CGFloat = 0.8
+        static let MAX_EXTRA_CHARACTERS = 1
+        static let MAX_INK_THICKNESS_IN_LINE_THICKNESSES: CGFloat = 1.25
+    }
+
+    static let SENTENCES = [
+        SentenceSheet.Sentence(before: Array("これは"), after: Array("です")),
+        SentenceSheet.Sentence(before: Array("あの"), after: Array("がある")),
+    ]
+}
+
 extension LoneTextReader {
     enum LIMITS {
         static let COPIES = 3
@@ -115,6 +137,30 @@ extension PlacedLine {
     static let LIST_NUMBER_ENDS: Set<Character> = [".", "．", ")", "）"]
 }
 
+extension PreparationPage {
+    enum SIZES {
+        static let WIDTH: CGFloat = 520
+        static let LINE_HEIGHT: CGFloat = 80
+        static let CHARACTER: CGFloat = 28
+    }
+
+    static let LINES = ["これは日本語の文です", "To jest polskie zdanie", "مرحبا بالعالم العربي", "नमस्ते दुनिया हिन्दी"]
+}
+
+extension SentenceSheet {
+    enum LIMITS {
+        static let MIN_WORD_LENGTH_IN_CHARACTERS: CGFloat = 1.5
+    }
+
+    enum SIZES {
+        static let CHARACTER: CGFloat = 48
+        static let INK: CGFloat = 43
+        static let MARGIN: CGFloat = 24
+    }
+
+    static let FONT = "HiraginoSans-W3"
+}
+
 extension TextLine {
     enum LIMITS {
         static let CUT_EDGE_TOLERANCE_IN_PIXELS: CGFloat = 2
@@ -128,7 +174,11 @@ extension TextRecognizer {
         static let PIECE_HEIGHT_IN_TEXT_HEIGHTS: CGFloat = 50
         static let PIECE_OVERLAP_IN_TEXT_HEIGHTS: CGFloat = 6
         static let MAX_SHORT_LINE_WIDTH_IN_LINE_HEIGHTS: CGFloat = 2
+        static let READ_CANDIDATES = 2
     }
+
+    static let HYPHEN = "-"
+    static let DASH = "—"
 }
 
 extension UnreadAreas {

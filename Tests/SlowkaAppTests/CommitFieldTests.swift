@@ -56,6 +56,14 @@ extension TypingTests {
             #expect(saved.text == "chata")
         }
 
+        @Test func receivingWordsSavesWithoutDisturbingTyping() async throws {
+            let (window, editor) = try await typing("chata ")
+            NotificationCenter.default.post(name: .wordsWillBeReceived, object: nil)
+            #expect(saved.text == "chata")
+            try await window.refresh()
+            #expect(editor.string == "chata ")
+        }
+
         @Test(arguments: [(true, "chata"), (false, "budynek")])
         func onlySuggestionGivesWayToTyping(isSuggestion: Bool, expected: String) async throws {
             let (window, editor) = try await typing("chata")

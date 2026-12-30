@@ -14,6 +14,7 @@ enum WORD_QUERIES {
             language TEXT NOT NULL, headword TEXT NOT NULL, reading TEXT NOT NULL, id TEXT NOT NULL,
             PRIMARY KEY (language, headword, reading)
         );
+        CREATE INDEX IF NOT EXISTS deleted_word_id ON deleted_word (id);
         PRAGMA journal_mode = WAL;
         """
     static let VERSION = "PRAGMA user_version"
@@ -26,7 +27,7 @@ enum WORD_QUERIES {
         id, language, headword, reading, surface, part_of_speech, meaning, meaning_source, sentence, origin, needs_review,
         spoken_form, created_at, modified_at
         """
-    private static let COLUMNS = FIRST_COLUMNS + ", is_learned"
+    static let COLUMNS = FIRST_COLUMNS + ", is_learned"
     static let ALL = "SELECT \(COLUMNS) FROM word ORDER BY created_at DESC"
     static let ALL_BEFORE_LEARNED = "SELECT \(FIRST_COLUMNS), 0 FROM word ORDER BY created_at DESC"
     static let SAME = "SELECT \(COLUMNS) FROM word WHERE language = ? AND headword = ? AND reading = ?"
@@ -42,7 +43,15 @@ enum WORD_QUERIES {
     static let COPY = "VACUUM INTO ?"
     static let REMEMBER_DELETED =
         "INSERT OR REPLACE INTO deleted_word SELECT language, headword, reading, id FROM word WHERE id = ?"
+    static let REMEMBER_DELETED_ELSEWHERE = "INSERT OR REPLACE INTO deleted_word VALUES (?, ?, ?, ?)"
     static let COUNT = "SELECT count(*) FROM word"
+    static let ROW_SIZE_IN_BYTES = 300
+    static let SIZE_IN_BYTES = """
+        SELECT (SELECT count(*) * \(ROW_SIZE_IN_BYTES) FROM word_change)
+            + (SELECT coalesce(sum(octet_length(
+                language || headword || reading || surface || part_of_speech || meaning || sentence || origin)), 0) FROM word)
+            + (SELECT coalesce(sum(octet_length(language || headword || reading)), 0) FROM deleted_word)
+        """
     static let ALL_DELETED = "SELECT language, headword, reading, id FROM deleted_word"
     static let ADD_DELETED = "INSERT OR IGNORE INTO deleted_word VALUES (?, ?, ?, ?)"
     static let DELETED_ID = "SELECT id FROM deleted_word WHERE language = ? AND headword = ? AND reading = ?"

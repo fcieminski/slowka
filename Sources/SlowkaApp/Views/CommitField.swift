@@ -33,16 +33,20 @@ struct CommitField: View {
             .onDisappear(perform: save)
             .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in save() }
             .onReceive(NotificationCenter.default.publisher(for: NSWindow.willBeginSheetNotification)) { _ in save() }
+            .onReceive(NotificationCenter.default.publisher(for: .wordsWillBeReceived)) { _ in commitTyped() }
     }
+
+    private var typed: String { draft.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     private func valueChanged(from old: String) {
         let isTyping = isFocused && draft != old
-        if !(isSuggestion && isTyping) { draft = value }
+        if typed != value, !(isSuggestion && isTyping) { draft = value }
     }
 
     private func save() {
-        let trimmed = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        commitTyped()
         draft = value
-        if trimmed != value { commit(trimmed) }
     }
+
+    private func commitTyped() { if typed != value { commit(typed) } }
 }

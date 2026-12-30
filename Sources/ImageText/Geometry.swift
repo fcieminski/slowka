@@ -8,6 +8,17 @@ extension CGRect {
     var center: CGPoint { CGPoint(x: midX, y: midY) }
     var transposed: CGRect { CGRect(x: minY, y: minX, width: height, height: width) }
 
+    var thickness: CGFloat { min(width, height) }
+    var lengthInThicknesses: CGFloat { max(width, height) / thickness }
+
+    func flipped(inHeight total: CGFloat) -> CGRect { CGRect(x: minX, y: total - maxY, width: width, height: height) }
+
+    func transform(to target: CGRect) -> CGAffineTransform {
+        CGAffineTransform(translationX: -minX, y: -minY)
+            .concatenating(CGAffineTransform(scaleX: target.width / width, y: target.height / height))
+            .concatenating(CGAffineTransform(translationX: target.minX, y: target.minY))
+    }
+
     func distance(to point: CGPoint) -> CGFloat {
         hypot(max(minX - point.x, point.x - maxX, 0), max(minY - point.y, point.y - maxY, 0))
     }

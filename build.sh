@@ -16,7 +16,7 @@ products=$(xcrun swift build -c release --show-bin-path)
 app=.build/Słówka.app
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
-cp "$products/Slowka" "$app/Contents/MacOS/"
+xcrun strip -S -o "$app/Contents/MacOS/Slowka" "$products/Slowka"
 cp Resources/Info.plist "$app/Contents/"
 cp Resources/Slowka.icns Resources/dictionaries.sqlite "$app/Contents/Resources/"
 cp libraries/lame/COPYING "$app/Contents/Resources/LAME-LICENSE.txt"

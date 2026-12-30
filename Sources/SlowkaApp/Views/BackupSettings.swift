@@ -46,8 +46,13 @@ struct BackupSettings: View {
         .confirmationDialog("Przywrócić słowa z tej kopii?", isPresented: isConfirming, presenting: chosen) { backup in
             Button("Przywróć") { model.restore(backup) }
         } message: { backup in
-            Text("\(backup.summary). Obecny stan zapisze się najpierw jako osobna kopia, więc możesz do niego wrócić.")
+            Text("\(backup.summary). \(effects.joined(separator: " "))")
         }
+    }
+
+    private var effects: [String] {
+        ["Obecny stan zapisze się najpierw jako osobna kopia, więc możesz do niego wrócić."]
+            + (model.sync.connection == nil ? [] : ["Ta lista zastąpi też słowa na stronie i w telefonie."])
     }
 
     private func row(_ backup: WordBackup) -> some View {
@@ -55,7 +60,7 @@ struct BackupSettings: View {
             Button("Przywróć…") { chosen = backup }
         } label: {
             Text(backup.title)
-            Text(PolishCount.words(backup.wordCount) + (backup.isFromBeforeRestore ? ", stan sprzed przywracania" : ""))
+            Text(backup.details)
         }
     }
 }

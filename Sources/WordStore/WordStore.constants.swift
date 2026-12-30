@@ -1,5 +1,9 @@
 import Foundation
 
+enum CHANGE_TIME {
+    static let STEP_IN_SECONDS = 0.001
+}
+
 extension WordStore {
     enum FILES {
         static let DATABASE = "slowka.sqlite"

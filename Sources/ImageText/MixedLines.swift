@@ -12,14 +12,16 @@ struct MixedLines {
             zip(line.characters, line.frames).filter(\.0.isUnspaced).map(\.1)
         }
         let latinReading = japaneseFrames.isEmpty ? [] : try await latin.lines(in: map.erasing(japaneseFrames), scale: scale)
-        return lines.map { line in
+        let boxes = lines.map(\.box)
+        return lines.enumerated().map { index, line in
             if Self.isMixed(line) {
                 return Self.withMissingLetters(line, from: latinReading.filter { Self.isLevel(line, with: $0) })
             }
-            let center = line.box.center
+            let center = boxes[index].center
             guard Self.isLatin(line), let same = japaneseReading.first(where: { !$0.isVertical && $0.box.contains(center) })
             else { return line }
-            return LineMerger.merged(latin: line, japanese: same)
+            let otherLines = boxes.indices.filter { $0 != index }.map { boxes[$0] }
+            return LineMerger.merged(latin: line, japanese: same, otherLines: otherLines)
         }
     }
 
@@ -44,12 +46,18 @@ struct MixedLines {
             let box = word.box
             let pieces = latinWords.filter { box.minX < $0.box.midX && $0.box.midX < box.maxX }
             let isNameInPieces = pieces.dropFirst().contains { $0.characters[0].isUppercase }
-            guard !isNameInPieces, pieces.reduce(0, { $0 + $1.characters.count }) == run.count else { continue }
+            guard !isNameInPieces, isSameWord(word.characters, pieces.flatMap(\.characters)) else { continue }
             let completed = withMissingLetters(word, fromPieces: pieces)
             result.characters.replaceSubrange(run, with: completed.characters)
             result.frames.replaceSubrange(run, with: completed.frames)
         }
         return result
+    }
+
+    private static func isSameWord(_ letters: [Character], _ others: [Character]) -> Bool {
+        let comparable = zip(letters, others).filter { !LETTERS_MISSING_IN_JAPANESE_READING.contains($1) }
+        let same = comparable.count { LineMerger.simplified($0) == LineMerger.simplified($1) }
+        return letters.count == others.count && 2 * same >= comparable.count
     }
 
     private static func withMissingLetters(_ word: TextLine, fromPieces pieces: [TextLine]) -> TextLine {

@@ -95,7 +95,7 @@ extension AppDelegate: NSWindowDelegate {
 
     func windowWillReturnUndoManager(_ window: NSWindow) -> UndoManager? { model.undoManager }
 
-    private var imageReader: ImageReader { ImageReader(languages: model.settings.userLanguages) }
+    var imageReader: ImageReader { ImageReader(languages: model.settings.userLanguages) }
 
     private func openDocument(_ make: () throws -> ImageDocument) {
         model.attempt {

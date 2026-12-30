@@ -3,6 +3,12 @@ __pycache__/
 
 /.build/
 /.swiftpm/
+/server/.build/
+/server/.swiftpm/
+/server/data/
+/server/.env
+/server/alwaysdata/program.tar
+/*.tar
 /*.app/
 /libraries/
 /signing/

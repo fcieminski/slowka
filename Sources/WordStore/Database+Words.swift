@@ -5,6 +5,7 @@ extension Database {
     func createWordTables() throws {
         try execute(WORD_QUERIES.SCHEMA)
         if try !hasLearnedColumn() { try transaction { try execute(WORD_QUERIES.ADD_LEARNED) } }
+        try createChangeTable()
     }
 
     private func hasLearnedColumn() throws -> Bool {
@@ -16,6 +17,8 @@ extension Database {
         if let problem { throw DatabaseError(message: problem, isDamage: true) }
         try run(WORD_QUERIES.REQUIRE_TABLE)
     }
+
+    func sizeInBytes() throws -> Int { Int(try query(WORD_QUERIES.SIZE_IN_BYTES) { $0.integer(0) }[0]) }
 
     func wordCount() throws -> Int { Int(try query(WORD_QUERIES.COUNT) { $0.integer(0) }[0]) }
 
@@ -40,6 +43,10 @@ extension Database {
     }
 
     func rememberDeleted(_ word: Word) throws { try run(WORD_QUERIES.REMEMBER_DELETED, Self.id(word)) }
+
+    func rememberDeletedElsewhere(_ word: Word) throws {
+        try run(WORD_QUERIES.REMEMBER_DELETED_ELSEWHERE, Self.key(word) + Self.id(word))
+    }
 
     func forgetDeleted(_ word: Word) throws { try run(WORD_QUERIES.FORGET_DELETED, Self.id(word)) }
 
@@ -73,7 +80,7 @@ extension Database {
         ]
     }
 
-    private static func word(_ row: Row) -> Word {
+    static func word(_ row: Row) -> Word {
         Word(
             id: UUID(uuidString: row.text(0)) ?? UUID(),
             language: row.text(1),

@@ -45,6 +45,7 @@ struct MixedLinesTests {
         ("寝ます。（ide spad）", "    (idę spać)", "寝ます。（idę spać）"),
         ("歩きます。 =Ittakes ten", "      =It takes ten", "歩きます。 =It takes ten"), ("Shinkansenは速い", "Shinkanser", "Shinkansenは速い"),
         ("PlayStationで遊ぶ。", "Play Station", "PlayStationで遊ぶ。"),
+        ("猫 zamiast", "  J zamias", "猫 zamiast"), ("私 ia", "  ja", "私 ja"), ("猫 iye w", "  żyć w", "猫 żyć w"),
         ("馬と猫。 kon i kod", "     koń i kot", "馬と猫。 koń i kod"), ("猫です。 po japonisku", "     po japońsku", "猫です。 po japonisku"),
     ])
     func latinReadingRestoresOnlyMissingLetters(japanese: String, latin: String, expected: String) {
@@ -84,6 +85,16 @@ struct MixedLinesTests {
     ])
     func latinLineWithoutJapaneseWordsStays(latin: String, japanese: String) {
         #expect(LineMerger.merged(latin: line(latin), japanese: line(japanese)).text == latin)
+    }
+
+    @Test(arguments: [
+        ("Czasownik     należy do", "Czasownik 食べる nalezy do", [], "Czasownik 食べる należy do"),
+        ("Czasownik należy do", "Czasownik 食べる nalezy do", [], "Czasownik należy do"),
+        ("Lekcja     druga", "Lekcja 食べる druga", [CGRect(x: 70, y: 0, width: 30, height: 20)], "Lekcja druga"),
+        ("kwiat – ", "kwiat ー 花", [], "kwiat – 花"),
+    ])
+    func missingJapaneseWordFillsOnlyFreePlace(latin: String, japanese: String, otherLines: [CGRect], expected: String) {
+        #expect(LineMerger.merged(latin: line(latin), japanese: line(japanese), otherLines: otherLines).text == expected)
     }
 
     @Test(arguments: [

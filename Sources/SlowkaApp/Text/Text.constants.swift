@@ -1,6 +1,7 @@
 import AVFoundation
 import Speech
 import WordModel
+import WordStore
 
 extension DayText {
     static let FORMATTER: DateFormatter = {
@@ -11,6 +12,15 @@ extension DayText {
         formatter.formattingContext = .middleOfSentence
         return formatter
     }()
+}
+
+extension WordBackup {
+    enum TEXTS {
+        static let ORIGINS: [Kind: String] = [
+            .beforeRestore: "stan sprzed przywracania",
+            .beforeSync: "stan sprzed połączenia z serwerem",
+        ]
+    }
 }
 
 extension Voice {

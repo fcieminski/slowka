@@ -55,7 +55,7 @@ struct DamagedFileTests {
         }
     }
 
-    @Test func lockedCopyCanTakePlaceOfDamagedFile() throws {
+    @Test(.needsFileLocks) func lockedCopyCanTakePlaceOfDamagedFile() throws {
         let backup = try backupOfWord()
         try setLocked(true, backup.file)
         defer { try? setLocked(false, backup.file) }
@@ -64,7 +64,7 @@ struct DamagedFileTests {
         #expect(try folder.store().words().map(\.headword) == ["go"])
     }
 
-    @Test func failedReplacementLeavesDamagedFileInPlace() throws {
+    @Test(.needsFileLocks) func failedReplacementLeavesDamagedFileInPlace() throws {
         let backup = try backupOfWord()
         for file in [folder.database, folder.journal] { try Data.DAMAGED.write(to: file) }
         try setLocked(true, folder.journal)

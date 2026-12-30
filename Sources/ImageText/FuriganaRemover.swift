@@ -8,7 +8,8 @@ enum FuriganaRemover {
             guard lines.contains(where: \.isJapanese) else { continue }
             if isVertical { (text, furigana) = (text.rotatedLeft(), furigana.rotatedLeft()) }
             let words = findWords(on: text, lines: lines)
-            for word in words { move(word, from: &text, to: &furigana) }
+            var moved: Set<Int> = []
+            for word in words { move(word, from: &text, to: &furigana, moved: &moved) }
             if isVertical { (text, furigana) = (text.rotatedRight(), furigana.rotatedRight()) }
             isFound = isFound || !words.isEmpty
         }
@@ -109,7 +110,9 @@ enum FuriganaRemover {
         }
     }
 
-    private static func move(_ word: FuriganaWord, from text: inout GrayMap, to furigana: inout GrayMap) {
+    private static func move(
+        _ word: FuriganaWord, from text: inout GrayMap, to furigana: inout GrayMap, moved: inout Set<Int>
+    ) {
         var pixels: Set<Int> = []
         for pixel in word.pixels {
             let column = pixel % text.width
@@ -120,9 +123,10 @@ enum FuriganaRemover {
                 }
             }
         }
-        for pixel in pixels {
+        for pixel in pixels.subtracting(moved) {
             furigana.pixels[pixel] = text.pixels[pixel]
             text.pixels[pixel] = word.backgroundShade
         }
+        moved.formUnion(pixels)
     }
 }

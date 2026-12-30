@@ -146,8 +146,12 @@ def wrong_words(page, normalized):
         (page["file"], expected["headword"], word.get("headword"), word.get("sentence"))
         for expected, word in zip(expected_words, words)
         if expected["headword"] != word.get("headword")
-        or normalized(expected["sentence"]) != normalized(word.get("sentence", ""))
+        or normalized(word.get("sentence", "")) not in map(normalized, accepted_sentences(expected))
     ]
+
+
+def accepted_sentences(expected):
+    return [expected["sentence"], *expected.get("other_sentences", [])]
 
 
 def without_spaces_and_number(sentence):

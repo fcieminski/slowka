@@ -1,5 +1,6 @@
 import Foundation
 import TestSupport
+import Testing
 import WordModel
 import WordStore
 
@@ -26,7 +27,18 @@ struct StoreFolder {
         }
     }
 
+    static func makeVersionWithoutChanges(_ file: URL) throws {
+        try Database(path: file.path).execute(
+            """
+            DROP TABLE word_change;
+            DROP TRIGGER word_after_insert;
+            DROP TRIGGER word_after_update;
+            DROP TRIGGER word_after_delete;
+            """)
+    }
+
     static func makeVersionWithoutLearned(_ file: URL) throws {
+        try makeVersionWithoutChanges(file)
         try Database(path: file.path).execute("ALTER TABLE word DROP COLUMN is_learned; PRAGMA user_version = 0")
     }
 
@@ -37,6 +49,16 @@ extension Data {
     static let DAMAGED = Data("damaged".utf8)
 
     mutating func erasePage() { replaceSubrange(10 * 4096..<11 * 4096, with: Data(count: 4096)) }
+}
+
+extension Trait where Self == ConditionTrait {
+    static var needsFileLocks: Self {
+        #if os(macOS)
+            .enabled(if: true)
+        #else
+            .disabled("Only macOS can lock a file")
+        #endif
+    }
 }
 
 func setLocked(_ isLocked: Bool, _ file: URL) throws {

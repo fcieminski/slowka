@@ -1,0 +1,13 @@
+*
+!Package.swift
+!Sources
+!Tests
+!Resources/dictionaries.sqlite
+!server/Package.swift
+!server/Package.resolved
+!server/Sources
+!server/Tests
+!server/japanese
+!server/alwaysdata/start
+**/.DS_Store
+**/__pycache__

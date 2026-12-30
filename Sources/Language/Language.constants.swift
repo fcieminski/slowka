@@ -59,8 +59,6 @@ extension LanguageDetector {
         static let FOREIGN_WORD = 0.7
         static let CHINESE = 0.98
     }
-    static let LANGUAGE_CODE_LENGTH = 2
-    static let STRESS_MARK = "\u{301}"
 }
 
 extension WordFinder {

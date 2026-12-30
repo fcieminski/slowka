@@ -51,6 +51,20 @@ extension InkStrip {
     }
 }
 
+extension CharacterFrames {
+    struct SignsOfShift {
+        var minFirstWidthInTypicalWidths: CGFloat
+        var minShareOfOverlapping: CGFloat
+    }
+}
+
+extension SentenceSheet {
+    struct Sentence {
+        var before: [Character]
+        var after: [Character]
+    }
+}
+
 extension PageLayout {
     struct Glyph {
         var character: Character

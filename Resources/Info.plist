@@ -42,6 +42,13 @@
 	<string>26.0</string>
 	<key>LSUIElement</key>
 	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Słówka łączą się z Twoim serwerem Słówek, żeby lista słów była taka sama na wszystkich urządzeniach.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Słownik japońsko-polski: Fryderyk Mazurek, CC BY-NC-SA 4.0. Polski Wikisłownik, CC BY-SA 4.0. MP3: LAME, LGPL.</string>
 	<key>NSServices</key>

@@ -85,7 +85,7 @@ public struct WordBuilder: Sendable {
     }
 
     private func isWord(_ text: Substring) -> Bool {
-        text.contains(where: \.isLetter) && !WordFinder.isJapaneseParticle(String(text))
+        TextCleaner.word(String(text)).contains(where: \.isLetter) && !WordFinder.isJapaneseParticle(String(text))
     }
 
     private func place(of selection: Selection) -> Range<String.Index>? {

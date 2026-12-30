@@ -37,9 +37,7 @@ struct LoneTextReader {
     private static func part(of line: TextLine, in copy: CGRect, movedTo source: CGRect) -> TextLine? {
         let indices = line.frames.indices.filter { copy.contains(line.frames[$0].center) }
         guard !indices.isEmpty else { return nil }
-        let move = CGAffineTransform(translationX: -copy.minX, y: -copy.minY)
-            .concatenating(CGAffineTransform(scaleX: source.width / copy.width, y: source.height / copy.height))
-            .concatenating(CGAffineTransform(translationX: source.minX, y: source.minY))
-        return line.part(indices).mapFrames { $0.applying(move) }
+        let move = copy.transform(to: source)
+        return line.part(indices).withoutSpaceAtEnds.mapFrames { $0.applying(move) }
     }
 }

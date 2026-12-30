@@ -98,7 +98,5 @@ MAX_LOUDNESS_DIFFERENCE_DECIBELS = 3
 
 SERVICE_WORDS = ["thorough", "neglect", "borrow"]
 MAX_SERVICE_SECONDS = 1
-NETWORK_SYMBOLS = (
-    "URLSession|NSURLConnection|CFNetwork|CFSocket|CFStreamCreatePair|nw_connection|7Network"
-    "|_getaddrinfo|_connect$|_socket$"
-)
+NETWORK_NAMES = r"URLSession|NSURLConnection|CFNetwork|CFSocket|CFStream|NWConnection|import Network|getaddrinfo|\bsocket\("
+NETWORK_MODULE = "Sync"

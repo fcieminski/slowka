@@ -36,6 +36,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSUpdateDynamicServices()
         if let notice = model.startNotice { show(notice) }
+        Task(priority: .utility) { await imageReader.prepare() }
+        Task { await model.sync.keepSyncing() }
         guard !wasLaunchedAtLogin else { return }
         Task {
             try? await Task.sleep(for: TIMES.WAIT_FOR_SERVICE_OR_FILE)
@@ -43,7 +45,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    func applicationDidBecomeActive(_ notification: Notification) { refreshHotKeysIfPermissionChanged() }
+    func applicationDidBecomeActive(_ notification: Notification) {
+        refreshHotKeysIfPermissionChanged()
+        model.sync.syncSoon()
+    }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
         showMainWindow()

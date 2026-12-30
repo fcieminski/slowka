@@ -12,9 +12,22 @@ struct JapaneseReadingTests {
         #expect(segments.map { $0.ruby.isEmpty ? $0.base : "[\($0.base)|\($0.ruby)]" }.joined() == expected)
     }
 
+    @Test(.timeLimit(.minutes(1))) func wordWithManyPossibleReadingsIsSolvedQuickly() {
+        let headword = String(repeating: "漢あ", count: 50)
+        let segments = JapaneseReading.ruby(headword: headword, reading: String(repeating: "あ", count: 150))
+        #expect(segments.map(\.base).joined() == headword)
+        #expect(segments.filter { !$0.ruby.isEmpty }.map(\.ruby) == Array(repeating: "ああ", count: 50))
+    }
+
+    @Test(arguments: [("漢字", ""), ("かな", "かな"), ("", "かな"), ("食べる", "のむ"), ("ー", "ー")])
+    func readingThatDoesNotFitLeavesWordWhole(headword: String, reading: String) {
+        #expect(JapaneseReading.ruby(headword: headword, reading: reading).map(\.base) == [headword])
+    }
+
     @Test func systemGivesReadingOfUnknownWord() {
         #expect(JapaneseReading.reading(of: "図書館") == "としょかん")
         #expect(JapaneseReading.reading(of: "古い辞書") == "ふるいじしょ")
         #expect(JapaneseReading.reading(of: "ラーメン") == "らーめん")
+        #expect(JapaneseReading.reading(of: "龘") == "")
     }
 }

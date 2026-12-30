@@ -12,7 +12,7 @@ public final class Lexicon: Sendable {
     {
         let place = sentence.wholeWord(form, from: wordStart)
         let tags = SystemTagger.tags(of: form, at: place, in: sentence, language: language)
-        let found = matches(for: form, language: language, lemma: tags.lemma)
+        let found = matches(for: form, language: language, lemmas: tags.lemmas)
         guard found.count > 1, language != LANGUAGE_CODES.JAPANESE else { return found.map(\.entry) }
         let capital = Capital(form, at: place, in: sentence)
         return found.map { (match: $0, order: order(of: $0, tags: tags, capital: capital)) }
@@ -22,8 +22,8 @@ public final class Lexicon: Sendable {
 
     public func contains(_ form: String, language: String) -> Bool {
         if !database.matches(form, language: language).isEmpty { return true }
-        let lemma = SystemTagger.tags(of: form, at: nil, in: "", language: language).lemma
-        return !matches(for: form, language: language, lemma: lemma).isEmpty
+        let lemmas = SystemTagger.tags(of: form, at: nil, in: "", language: language).lemmas
+        return !matches(for: form, language: language, lemmas: lemmas).isEmpty
     }
 
     public func languages(containing form: String) -> Set<String> {
@@ -44,26 +44,27 @@ public final class Lexicon: Sendable {
         return usual.entry.reading == Script.hiragana(reading)
     }
 
-    private func matches(for form: String, language: String, lemma: String?) -> [LexiconMatch] {
+    private func matches(for form: String, language: String, lemmas: [String]) -> [LexiconMatch] {
         let words = form.split(whereSeparator: \.isWhitespace).map(String.init)
         var found = database.matches(form, language: language)
         if found.isEmpty, language == LANGUAGE_CODES.ENGLISH,
             LexiconDatabase.fold(form).hasSuffix(Self.ENGLISH_POSSESSIVE)
         {
-            return matches(for: String(form.dropLast(Self.ENGLISH_POSSESSIVE.count)), language: language, lemma: lemma)
+            return matches(for: String(form.dropLast(Self.ENGLISH_POSSESSIVE.count)), language: language, lemmas: lemmas)
         }
         if words.count == 1 {
-            found += bases(of: form, stored: found, language: language, lemma: lemma)
+            found += bases(of: form, stored: found, language: language, lemmas: lemmas)
         } else if words.count <= LIMITS.MAX_PHRASE_WORDS {
             found += phrases(words, language: language)
         }
         return found.unique(by: \.entry.id)
     }
 
-    private func bases(of word: String, stored: [LexiconMatch], language: String, lemma: String?) -> [LexiconMatch] {
+    private func bases(of word: String, stored: [LexiconMatch], language: String, lemmas: [String]) -> [LexiconMatch] {
         let known = stored.filter(\.isInflected) + (language == LANGUAGE_CODES.ENGLISH ? englishBases(of: word) : [])
-        guard known.isEmpty, let lemma, LexiconDatabase.fold(lemma) != LexiconDatabase.fold(word) else { return known }
-        return headwords(lemma, language: language)
+        guard known.isEmpty else { return known }
+        return lemmas.filter { LexiconDatabase.fold($0) != LexiconDatabase.fold(word) }
+            .flatMap { headwords($0, language: language) }
     }
 
     private func englishBases(of word: String) -> [LexiconMatch] {
@@ -89,12 +90,12 @@ public final class Lexicon: Sendable {
         let found = texts.dropFirst().flatMap { headwords($0, language: language) }
         guard found.isEmpty, language == LANGUAGE_CODES.POLISH, words.contains(Self.POLISH_REFLEXIVE) else { return found }
         let withoutReflexive = words.filter { $0 != Self.POLISH_REFLEXIVE }.joined(separator: " ")
-        return matches(for: withoutReflexive, language: language, lemma: nil)
+        return matches(for: withoutReflexive, language: language, lemmas: [])
     }
 
     private func baseForms(of word: String, language: String) -> [String] {
         let stored = database.matches(word, language: language)
-        return bases(of: word, stored: stored, language: language, lemma: nil).reduce(into: [word]) { forms, base in
+        return bases(of: word, stored: stored, language: language, lemmas: []).reduce(into: [word]) { forms, base in
             if !forms.contains(base.entry.headword) { forms.append(base.entry.headword) }
         }
     }

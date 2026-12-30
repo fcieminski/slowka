@@ -19,6 +19,62 @@ struct PageLayoutTests {
         #expect(try await READER.read(sheet.draw()).text == left + "\n" + right)
     }
 
+    private func split(_ lines: [TextLine], drawn texts: [(text: String, x: CGFloat, y: CGFloat)]) -> [String] {
+        let blocks = texts.map {
+            Sheet.Block(text: $0.text, area: CGRect(x: $0.x, y: $0.y, width: 400, height: 40), size: 20, font: "Helvetica")
+        }
+        let map = GrayMap(Sheet(size: CGSize(width: 600, height: 160), blocks: blocks).draw())
+        return ColumnSplitter.split(lines, on: map).map(\.text)
+    }
+
+    @Test func numberStaysWithItsTextWhenAnotherRowIsReadInPieces() {
+        let lines = [
+            TextLine("1.   Piekarz otworzył", x: 20, y: 20), TextLine("2.", x: 20, y: 60),
+            TextLine("Kowal zamknął", x: 120, y: 60),
+        ]
+        let drawn: [(String, CGFloat, CGFloat)] = [
+            ("1.", 20, 20), ("Piekarz otworzył", 120, 20), ("2.", 20, 60), ("Kowal zamknął", 120, 60),
+        ]
+        #expect(split(lines, drawn: drawn) == lines.map(\.text))
+    }
+
+    @Test func wordIsNotCutWhenItsFramesStartTooEarly() {
+        let left = "left column here "
+        var glued = TextLine(left + "right column", x: 20, y: 20, characterSize: CGSize(width: 9.5, height: 20))
+        for index in left.count..<glued.characters.count {
+            glued.frames[index] = CGRect(x: 184 + CGFloat(index - left.count) * 10, y: 20, width: 10, height: 20)
+        }
+        let others = [60, 100].map { TextLine("next row", x: 220, y: $0, characterSize: CGSize(width: 10, height: 20)) }
+        let drawn: [(String, CGFloat, CGFloat)] = [
+            ("left column here", 20, 20), ("right column", 220, 20), ("next row", 220, 60), ("next row", 220, 100),
+        ]
+        #expect(split([glued] + others, drawn: drawn).prefix(2) == ["left column here", "right column"])
+    }
+
+    @Test func firstCharacterThatCoversGapStaysInItsColumn() {
+        let texts: [(String, CGFloat, CGFloat)] = [
+            ("山の道を歩く", 20, 20), ("秋がすきです", 180, 20), ("花がさいた", 20, 60), ("川の水は青い", 180, 60),
+            ("鳥がないた", 20, 100), ("空がきれいだ", 180, 100),
+        ]
+        var lines = texts.map { TextLine($0.0, x: $0.1, y: $0.2) }
+        var glued = lines[0]
+        glued.characters += lines[1].characters
+        glued.frames += [lines[1].frames[0].union(lines[0].frames.last!.offsetBy(dx: 20, dy: 0))] + lines[1].frames.dropFirst()
+        lines.replaceSubrange(0...1, with: [glued])
+        #expect(split(lines, drawn: texts).prefix(2) == ["山の道を歩く", "秋がすきです"])
+    }
+
+    @Test func narrowColumnsOfTableAreSeparate() async throws {
+        let rows = [["水", "みず", "a drink"], ["火", "ひ", "a fire"], ["木", "き", "a tree"], ["金", "きん", "a coin"]]
+        let blocks = rows.enumerated().flatMap { number, row in
+            zip(row, [28, 84, 168]).map { text, x in
+                Sheet.Block(text: text, area: CGRect(x: x, y: 15 + number * 48, width: 180, height: 44), size: 28)
+            }
+        }
+        let text = try await READER.read(Sheet(size: CGSize(width: 350, height: 220), blocks: blocks).draw()).text
+        #expect(text == (0..<3).map { column in rows.map { $0[column] }.joined(separator: "\n") }.joined(separator: "\n"))
+    }
+
     @Test func verticalTiersAreReadFromTopToBottom() async throws {
         let top = "春になると川の水が増えて、魚がたくさん戻ってくる。"
         let bottom = "冬は雪が深いので、村の人は家で白い紙を作っている。"

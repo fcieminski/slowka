@@ -2,13 +2,15 @@ import Foundation
 import WordModel
 
 public final class WordStore: Sendable {
-    private let database: Database
+    let database: Database
     private let backupFolder: BackupFolder
+
+    public static func file(in folder: URL) -> URL { folder.appending(path: FILES.DATABASE) }
 
     public init(folder: URL) throws {
         backupFolder = BackupFolder(in: folder)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let file = folder.appending(path: FILES.DATABASE)
+        let file = Self.file(in: folder)
         let isNew = !FileManager.default.fileExists(atPath: file.path)
         do {
             database = try Database(path: file.path)
@@ -21,13 +23,14 @@ public final class WordStore: Sendable {
 
     public func words() throws -> [Word] { try database.words() }
 
+    public func sizeInBytes() throws -> Int { try database.sizeInBytes() }
+
+    public func transaction<Outcome>(_ work: () throws -> Outcome) throws -> Outcome { try database.transaction(work) }
+
     @discardableResult
     public func add(_ word: Word) throws -> AddResult {
         guard var known = try database.word(sameAs: word) else { return .added(try addNew(word)) }
-        guard known.sentence.isEmpty, !word.sentence.isEmpty else { return .existing(known, gainedSentence: false) }
-        known.sentence = word.sentence
-        known.surface = word.surface
-        known.origin = word.origin
+        guard known.takeMissingSentence(from: word) else { return .existing(known, gainedSentence: false) }
         return .existing(try update(known), gainedSentence: true)
     }
 
@@ -35,9 +38,11 @@ public final class WordStore: Sendable {
     public func update(_ word: Word, changesCard: Bool = true) throws -> Word {
         if let other = try database.word(sameAs: word), other.id != word.id { throw WordStoreError.duplicate(other) }
         var changed = word
-        if changesCard { changed.modifiedAt = Date() }
+        if changesCard {
+            changed.modifiedAt = max(Date(), word.modifiedAt.addingTimeInterval(CHANGE_TIME.STEP_IN_SECONDS))
+        }
         try database.update(changed)
-        return changed
+        return try database.word(sameAs: changed) ?? changed
     }
 
     public func setLearned(_ isLearned: Bool, for words: [Word]) throws {
@@ -55,7 +60,7 @@ public final class WordStore: Sendable {
         return added
     }
 
-    private func insert(_ word: Word) throws {
+    func insert(_ word: Word) throws {
         try database.insert(word)
         try database.forgetDeleted(word)
     }
@@ -77,6 +82,10 @@ extension WordStore {
 
     public func backUp() throws {
         if try database.wordCount() > 0 { try backupFolder.save(database, as: .daily) }
+    }
+
+    public func backUpBeforeSync() throws {
+        if try database.wordCount() > 0 { try backupFolder.save(database, as: .beforeSync) }
     }
 
     public func restore(_ backup: WordBackup) throws {
@@ -101,7 +110,7 @@ extension WordStore {
 
     public static func replaceDamagedFile(in folder: URL, with backup: WordBackup) throws {
         let files = FileManager.default
-        let database = folder.appending(path: FILES.DATABASE)
+        let database = file(in: folder)
         let restored = folder.appending(path: FILES.RESTORED)
         let damaged = folder.appending(path: FILES.DAMAGED_PREFIX + FileStamp.dayAndTime(Date()) + FILES.DAMAGED_SUFFIX)
         try Database(path: backup.file.path, readOnly: true).copy(to: restored)

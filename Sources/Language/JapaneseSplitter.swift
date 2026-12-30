@@ -37,15 +37,10 @@ struct JapaneseSplitter {
     }
 
     private func pieces(of text: String, in run: Range<String.Index>) -> [Range<String.Index>] {
-        let string = String(text[run]) as CFString
-        let all = CFRange(location: 0, length: CFStringGetLength(string))
-        let tokenizer = CFStringTokenizerCreate(
-            nil, string, all, kCFStringTokenizerUnitWord, Locale(identifier: LANGUAGE_CODES.JAPANESE) as CFLocale)
         var pieces: [Range<String.Index>] = []
-        while !CFStringTokenizerAdvanceToNextToken(tokenizer).isEmpty {
-            let token = CFStringTokenizerGetCurrentTokenRange(tokenizer)
-            let start = text.utf16.index(run.lowerBound, offsetBy: token.location)
-            let end = text.utf16.index(start, offsetBy: token.length)
+        for word in JapaneseTokenizer.words(in: String(text[run])) {
+            let start = text.utf16.index(run.lowerBound, offsetBy: word.location)
+            let end = text.utf16.index(start, offsetBy: word.length)
             let piece = text.characterBoundary(start)..<text.characterBoundary(end)
             guard let first = text[piece].first, first.isLetter || first.isNumber else { continue }
             if let previous = pieces.last, continuesPiece(first, after: text[text.index(before: previous.upperBound)]) {

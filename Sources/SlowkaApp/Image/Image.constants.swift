@@ -30,3 +30,14 @@ extension PageCanvasView {
         static let PADDING_IN_CHARACTER_SIZES: CGFloat = 0.06
     }
 }
+
+extension ReadingStatus {
+    enum TEXTS {
+        static let READING = "Czytam tekst z obrazu…"
+        static let SLOW_READING = "Pierwszy obraz po aktualizacji systemu czytam nawet dwie minuty…"
+    }
+
+    enum TIMES {
+        static let SLOW_READING = Duration.seconds(8)
+    }
+}

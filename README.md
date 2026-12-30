@@ -2,13 +2,21 @@
 
 Słownik na Maca do nauki języków. Zaznaczasz słowo w dowolnym programie, wciskasz ⌘F8 i masz je zapisane: polskie znaczenie, czytanie, zdanie, z którego pochodzi, i wymowę. Potem eksportujesz wszystko do Anki.
 
-Najwięcej pracy poszło w japoński: odmianę, furiganę i skany podręczników. Angielski też działa dobrze, a pozostałe języki na tyle, na ile zna je polski Wikisłownik. Aplikacja nie łączy się z internetem.
+Najwięcej pracy poszło w japoński: odmianę, furiganę i skany podręczników. Angielski też działa dobrze, a pozostałe języki na tyle, na ile zna je polski Wikisłownik. Aplikacja z niczym się nie łączy, dopóki sam nie włączysz synchronizacji ze swoim serwerem.
 
 ![Okno Słówek](docs/window.png)
 
+## Pobieranie
+
+Potrzebny jest macOS 26 i Mac z procesorem Apple. Ze strony [Releases](https://github.com/fcieminski/slowka/releases/latest) pobierz plik `Slowka-….zip`, rozpakuj go i przenieś `Słówka.app` do Programów. Słowniki są w środku.
+
+Nie mam płatnego konta deweloperskiego Apple, więc macOS nie zna autora aplikacji i za pierwszym razem jej nie otworzy. Zamknij ostrzeżenie, wejdź w Ustawienia systemowe › Prywatność i ochrona i przy Słówkach kliknij „Otwórz mimo to”. Jeśli wolisz nie ufać gotowemu plikowi, zbuduj aplikację sam.
+
+Aplikacja nie aktualizuje się sama. Nową wersję wgrywasz na miejsce starej, a słowa zostają.
+
 ## Budowanie
 
-Gotowej aplikacji do pobrania nie ma, trzeba ją zbudować u siebie. Potrzebne są:
+Potrzebne są:
 
 - macOS 26 i Mac z procesorem Apple
 - Xcode 26; jeśli nie leży w `/Applications/Xcode.app`, ustaw zmienną `DEVELOPER_DIR`
@@ -60,6 +68,17 @@ Eksport tworzy plik `.apkg`. Trafiają do niego wszystkie słowa oprócz tych z 
 
 Talie z nagraniami są tylko na własny użytek, bo Apple nie pozwala rozpowszechniać nagrań głosów systemowych.
 
+## Synchronizacja
+
+W folderze `server` jest mały serwer ze stroną, na której dodajesz i przeglądasz słowa w przeglądarce, także w telefonie. W ustawieniach aplikacji, w zakładce „Synchronizacja”, logujesz się e-mailem i hasłem ze strony i odtąd lista jest wspólna. Każda osoba ma na serwerze własne konto i własną listę. Jak uruchomić serwer i założyć konto, opisuje [server/README.md](server/README.md).
+
+- Przed pierwszym połączeniem zapisuje się kopia słów, a potem obie listy łączą się w jedną.
+- To samo słowo zapisane w dwóch miejscach zostaje jedno. Zostaje wcześniejszy wpis, a z drugiego dochodzi zdanie, jeśli go brakowało, i znaczenie wpisane ręcznie.
+- Jeśli zmienisz to samo słowo w dwóch miejscach, wygrywa późniejsza zmiana. „Umiem” łączy się osobno, więc nie cofa poprawionego znaczenia.
+- Bez połączenia aplikacja działa jak zwykle, a zmiany wysyła później.
+- Przywrócenie kopii na Macu przywraca tę listę wszędzie.
+- Do serwera poza domową siecią aplikacja łączy się tylko przez https.
+
 ## Gdzie są słowa
 
 W `~/Library/Application Support/Slowka/`. Po każdej zmianie powstaje kopia w `backups/`, po jednej na dzień, z ostatnich 30 dni, w których coś się zmieniło. Przywraca się je w ustawieniach. To ten sam dysk, więc Time Machine dalej się przydaje.
@@ -74,12 +93,17 @@ Swift, SwiftUI z domieszką AppKit, SQLite. Moduły w `Sources/`:
     ImageText    czytanie obrazów, usuwanie furigany, kolejność linii
     Capture      zamienia zaznaczenie na wpis w słowniku
     CLame        dostęp do biblioteki LAME
+    CMeCab       dostęp do programu MeCab, tylko na Linuksie
+    SQLite3      dostęp do SQLite, tylko na Linuksie
     Speech       głosy systemowe, MP3
     AnkiExport   plik .apkg
-    WordStore    słowa użytkownika i kopie
+    WordStore    słowa użytkownika, kopie, łączenie dwóch list
+    Sync         wymiana słów z serwerem
     SlowkaApp    okna i skróty
     Slowka       uruchamia aplikację
     slowka-cli   to samo z wiersza poleceń, używają go testy
+
+Serwer działa też na Linuksie. Kod dla jednego systemu leży w folderach `Apple` i `Linux`, a `Package.swift` pomija folder drugiego systemu.
 
 Przed samym `swift build` albo otwarciem projektu w Xcode uruchom raz `tools/get_lame.sh` (`./build.sh` robi to sam).
 
@@ -99,7 +123,7 @@ Testy Anki potrzebują osobnego środowiska z Pythonem 3.10 lub nowszym (w Xcode
     python3 -m venv tools/.anki-test
     tools/.anki-test/bin/python -m pip install anki==26.11
 
-Testy zakładają bazę z obu słowników. U mnie przechodzą na macOS 26.6 z Wikisłownikiem z 19 grudnia 2026 i słownikiem Mazurka w wersji `21f3d17e`. Na innych wersjach pojedyncze wyniki mogą się różnić, bo część pracy wykonują modele wbudowane w system. Progi zaliczenia są w `acceptance/constants.py`, trochę poniżej obecnych wyników: mają wyłapać pogorszenie, a nie udawać, że wszystko działa bezbłędnie.
+Testy zakładają bazę z obu słowników. U mnie przechodzą na macOS 27.3 z Wikisłownikiem z 19 grudnia 2026 i słownikiem Mazurka w wersji `21f3d17e`. Na innych wersjach pojedyncze wyniki mogą się różnić, bo część pracy wykonują modele wbudowane w system. Progi zaliczenia są w `acceptance/constants.py`, trochę poniżej obecnych wyników: mają wyłapać pogorszenie, a nie udawać, że wszystko działa bezbłędnie.
 
 Reguły językowe były poprawiane na zdaniach z `acceptance/data`, więc na nich wypadają lepiej niż w życiu. Na 256 nowych zdaniach, wybranych tak, żeby słowo dało się pomylić (np. 降る i 降りる), aplikacja trafiła w dobre japońskie hasło 119 razy na 136, a w dobrą angielską część mowy 96 razy na 120.
 
@@ -113,4 +137,6 @@ Kod jest na licencji MIT (plik `LICENSE`). Dane i biblioteka mają własne:
 
 - słownik japońsko-polski: Fryderyk Mazurek, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pl), na podstawie JMdict/EDRDG ([warunki](https://www.edrdg.org/edrdg/licence.html)). Nie wolno go używać komercyjnie, a więc także aplikacji zbudowanej z tym słownikiem. Repozytorium zachowane w archiwum ma w pliku `LICENCE` GPL v3. Warunki CC BY-NC-SA autor podał w drugim repozytorium z tym samym słownikiem, którego już nie ma, i trzymam się ich, bo są ostrzejsze.
 - polski Wikisłownik: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pl), wyciąg z [kaikki.org](https://kaikki.org)
-- [LAME](https://lame.sourceforge.io): LGPL. Biblioteki nie ma w repozytorium, `tools/get_lame.sh` kopiuje ją z Homebrew, a treść licencji trafia do aplikacji. Funkcje `hip_*` w `Sources/CLame` są celowo puste: dekoder MP3 nie jest tu potrzebny, a wymagałby kolejnej biblioteki.
+- serwer: [Hummingbird](https://github.com/hummingbird-project/hummingbird) i biblioteki Swifta od Apple, Apache 2.0. Pobierają się przy budowaniu, a pełna lista jest w `server/Package.resolved`.
+- [MeCab](https://taku910.github.io/mecab/) (BSD, LGPL albo GPL, do wyboru) i słownik IPADIC z własną, otwartą licencją: używa ich tylko serwer na Linuksie. W repozytorium ich nie ma, instalują się z pakietów Ubuntu razem z treścią licencji.
+- [LAME](https://lame.sourceforge.io): LGPL. Biblioteki nie ma w repozytorium, `tools/get_lame.sh` kopiuje ją z Homebrew, a treść licencji trafia do aplikacji. W gotowej aplikacji LAME jest częścią programu, a jej źródła leżą obok w Releases. Żeby użyć własnej wersji, podmień `libraries/lame/libmp3lame.a` i uruchom `./build.sh`. Funkcje `hip_*` w `Sources/CLame` są celowo puste: dekoder MP3 nie jest tu potrzebny, a wymagałby kolejnej biblioteki.

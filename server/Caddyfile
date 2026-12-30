@@ -1,0 +1,32 @@
+{
+	admin off
+	persist_config off
+	servers {
+		protocols h1 h2
+	}
+	log {
+		format filter {
+			request delete
+			remote delete
+			remote_addr delete
+			error regexp "->\S+" "->"
+			user_agent delete
+			uri delete
+		}
+	}
+}
+
+{$SLOWKA_ADDRESS} {
+	header Strict-Transport-Security max-age=31536000
+	request_body {
+		max_size 32MiB
+	}
+	reverse_proxy slowka:{$PORT} {
+		header_up X-Real-IP {remote_host}
+		request_buffers 128KiB
+		response_buffers 128KiB
+	}
+	handle_errors 502 {
+		respond "Słówka na chwilę się zatrzymały. Odśwież stronę za minutę."
+	}
+}

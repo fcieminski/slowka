@@ -37,6 +37,18 @@ struct FuriganaTests {
         #expect(page.furigana(for: try #require(page.text.range(of: "動物園"))) == "どうぶつえん")
     }
 
+    @Test func furiganaOfLineReadTwiceIsMovedOnce() async throws {
+        let image = story()
+        let lines = try await TextRecognizer(languages: ["ja"]).lines(in: image)
+        func furigana(of lines: [TextLine]) -> [UInt8] {
+            var text = GrayMap(image)
+            var furigana = text.blank()
+            #expect(FuriganaRemover.moveFurigana(from: &text, to: &furigana, lines: lines))
+            return furigana.pixels
+        }
+        #expect(furigana(of: lines + lines) == furigana(of: lines))
+    }
+
     @Test func charactersInReversedOrderAreNotTakenForFurigana() {
         var text = GrayMap(Sheet(size: CGSize(width: 120, height: 100)).draw())
         var furigana = text.blank()

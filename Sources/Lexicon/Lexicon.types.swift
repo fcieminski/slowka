@@ -1,8 +1,7 @@
 import Foundation
-import NaturalLanguage
 import WordModel
 
-public struct DictionarySource: Hashable, Sendable {
+public struct DictionarySource: Hashable, Codable, Sendable {
     public let name: String
     public let license: String
     public let licenseURL: String
@@ -36,7 +35,7 @@ struct LexiconMatch {
 
 extension SystemTagger {
     struct Tags {
-        let lemma: String?
+        let lemmas: [String]
         let partsOfSpeech: [String]
     }
 }
@@ -46,18 +45,5 @@ extension EnglishEndings {
         let text: String
         let replacements: [String]
         let partsOfSpeech: Set<String>
-    }
-}
-
-extension EnglishSentence {
-    struct Token {
-        let text: String
-        let tag: NLTag
-        let range: Range<String.Index>
-        let lemma: String
-
-        var isBaseForm: Bool { lemma == text }
-        var isWord: Bool { text.contains { $0.isLetter || $0.isNumber } }
-        var isPlural: Bool { tag == .noun && !isBaseForm && !text.hasSuffix(ENDINGS.GERUND) }
     }
 }

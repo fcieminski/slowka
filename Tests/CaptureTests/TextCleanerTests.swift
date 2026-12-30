@@ -9,7 +9,9 @@ struct TextCleanerTests {
         ("imple\u{AD}\nmentation", "implementation"),
         ("هستی\u{200C}شناسی", "هستی\u{200C}شناسی"),
         ("Donau-\nDampfschiff", "Donau-Dampfschiff"), ("⽇本⼈", "日本人"), ("⻑い", "長い"), ("⿊い", "黒い"), ("Kraków[3]", "Kraków"),
-        ("give\nup", "give up"), ("図書\n館", "図書館"), ("e\u{301}t\u{E9}", "été"),
+        ("of course 🙂", "of course"), ("👍🏽 give up❤️", "give up"), ("🙂", ""), ("give up ☺\u{FE0E} 👨‍👩‍👧", "give up"),
+        ("മീന്\u{200D}", "മീന്\u{200D}"),
+        ("give\nup", "give up"), ("図書\n館", "図書館"), ("\0do\0m\0", "dom"), ("e\u{301}t\u{E9}", "été"),
     ])
     func wordLosesPunctuationAndInvisibleCharacters(raw: String, expected: String) { #expect(TextCleaner.word(raw) == expected) }
 

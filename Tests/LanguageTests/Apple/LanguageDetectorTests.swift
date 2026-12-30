@@ -29,6 +29,10 @@ struct LanguageDetectorTests {
         #expect(detect("house", "「house」は家という意味です。") == "en")
     }
 
+    @Test func zeroCharacterInWordIsHarmless() {
+        #expect(detect("A\0", "A\0A\0A\0A\0Aは字です。") == "ja")
+    }
+
     @Test func sentenceShowsLanguageEvenOutsideUserLanguages() {
         #expect(detect("bestellen", "Ich möchte bitte einen Kaffee bestellen.") == "de")
         #expect(detect("hand", "Er nahm das Kind an die Hand und ging nach Hause.") == "de")

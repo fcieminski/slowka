@@ -12,12 +12,12 @@ struct BackupFolder: Sendable {
         files().compactMap { try? Self.backup(in: $0) }.sorted { $0.savedAt > $1.savedAt }
     }
 
-    func save(_ database: Database, as kind: Kind) throws {
+    func save(_ database: Database, as kind: WordBackup.Kind) throws {
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         let unfinished = url.appending(path: FILES.UNFINISHED)
         let copy = url.appending(path: Self.name(kind, at: Date()))
-        try database.copy(to: unfinished)
         defer { try? FileManager.default.removeItem(at: unfinished) }
+        try database.copy(to: unfinished)
         try Data(contentsOf: unfinished).write(to: copy, options: .atomic)
         deleteOldest(kind, sparing: copy)
     }
@@ -29,19 +29,20 @@ struct BackupFolder: Sendable {
             return nil
         }
         return WordBackup(
-            file: file, savedAt: savedAt, wordCount: try database.wordCount(), isFromBeforeRestore: isOwn(file, .beforeRestore))
+            file: file, savedAt: savedAt, wordCount: try database.wordCount(),
+            kind: WordBackup.Kind.allCases.first { isOwn(file, $0) } ?? .daily)
     }
 
-    private static func name(_ kind: Kind, at date: Date) -> String {
+    private static func name(_ kind: WordBackup.Kind, at date: Date) -> String {
         kind.rawValue + (kind == .daily ? FileStamp.day(date) : FileStamp.dayAndTime(date)) + "." + FILES.EXTENSION
     }
 
-    private static func isOwn(_ file: URL, _ kind: Kind) -> Bool {
+    private static func isOwn(_ file: URL, _ kind: WordBackup.Kind) -> Bool {
         let pattern = "^\(kind.rawValue)\(FileStamp.PATTERN)\\.\(FILES.EXTENSION)$"
         return file.lastPathComponent.range(of: pattern, options: .regularExpression) != nil
     }
 
-    private func deleteOldest(_ kind: Kind, sparing new: URL) {
+    private func deleteOldest(_ kind: WordBackup.Kind, sparing new: URL) {
         let others = files().filter { Self.isOwn($0, kind) && $0.lastPathComponent != new.lastPathComponent }
         let newestFirst = others.sorted { $0.lastPathComponent > $1.lastPathComponent }
         for file in newestFirst.dropFirst(LIMITS.COPIES_OF_KIND - 1) { try? FileManager.default.removeItem(at: file) }

@@ -37,6 +37,18 @@ struct BackupTests {
         #expect(try folder.backupNames().count == 1)
     }
 
+    @Test func failedCopyDoesNotTakeSpace() throws {
+        try folder.addManyWords()
+        let store = try folder.store()
+        try Database(path: folder.database.path).execute(
+            "DELETE FROM word WHERE headword = 'word 0'; PRAGMA wal_checkpoint(TRUNCATE)")
+        var content = try Data(contentsOf: folder.database)
+        content.erasePage()
+        try content.write(to: folder.database, options: [])
+        #expect(throws: DatabaseError.self) { try store.backUp() }
+        #expect(try folder.backupNames() == [])
+    }
+
     @Test func emptyDictionaryIsNotCopied() throws {
         let store = try folder.store()
         let word = Word(language: "en", headword: "go")
@@ -66,7 +78,7 @@ struct BackupTests {
         #expect(try folder.backupNames() == ([today] + later.dropFirst()).sorted())
     }
 
-    @Test func lockedOldCopyDoesNotStopNewOne() throws {
+    @Test(.needsFileLocks) func lockedOldCopyDoesNotStopNewOne() throws {
         let store = try folder.storeWithWord()
         let older = days("2026-01")
         _ = try addCopies(store, older)
@@ -99,7 +111,7 @@ struct BackupTests {
             try store.backUp()
         }
         #expect(try folder.backupNames().filter { $0.hasPrefix("words-") }.count == 30)
-        #expect(store.backups().contains { $0.isFromBeforeRestore })
+        #expect(store.backups().contains { $0.kind == .beforeRestore })
     }
 
     @Test func restoringPresentWordsDoesNothing() throws {
@@ -147,7 +159,7 @@ struct BackupTests {
         #expect(words["edited"]?.meaning == original.meaning && words["edited"]!.modifiedAt > old)
         #expect(try store.add(Word(language: "en", headword: "added")).word.id == added.id)
 
-        let previous = try #require(store.backups().first { $0.isFromBeforeRestore })
+        let previous = try #require(store.backups().first { $0.kind == .beforeRestore })
         try store.restore(previous)
         #expect(Set(try store.words().map(\.headword)) == Set(before.map(\.headword)))
         #expect(try store.words().first { $0.id == edited.id }?.meaning == "złe")

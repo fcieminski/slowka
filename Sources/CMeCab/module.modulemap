@@ -1,0 +1,5 @@
+module CMeCab [system] {
+    header "mecab-library.h"
+    link "mecab"
+    export *
+}

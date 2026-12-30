@@ -34,6 +34,29 @@ struct WordStoreTests {
         #expect(try store.words().count == 2)
     }
 
+    @Test func failureUndoesEveryChangeInTransaction() throws {
+        let store = try folder.storeWithWord()
+        let words = try store.words()
+        #expect(throws: CancellationError.self) {
+            try store.transaction {
+                try store.add(Word(language: "en", headword: "come"))
+                try store.delete(words)
+                throw CancellationError()
+            }
+        }
+        #expect(try store.words() == words)
+    }
+
+    @Test func everyDeletionMakesListSmaller() throws {
+        let store = try folder.store()
+        for number in 0..<50 { try store.add(Word(language: "en", headword: "\(number)", meaning: "x")) }
+        for word in try store.words() {
+            let size = try store.sizeInBytes()
+            try store.delete([word])
+            #expect(try store.sizeInBytes() < size)
+        }
+    }
+
     @Test func editMovesModificationTime() throws {
         let store = try folder.store()
         var word = Word(language: "en", headword: "go", modifiedAt: Date(timeIntervalSince1970: 0))

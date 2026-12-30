@@ -38,7 +38,7 @@ extension MainView {
 
 extension SettingsView {
     enum LAYOUT {
-        static let SIZE = CGSize(width: 640, height: 460)
+        static let SIZE = CGSize(width: 700, height: 460)
     }
 }
 

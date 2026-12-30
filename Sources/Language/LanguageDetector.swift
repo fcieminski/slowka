@@ -1,5 +1,4 @@
 import Foundation
-import NaturalLanguage
 import WordModel
 
 public struct LanguageDetector: Sendable {
@@ -40,7 +39,7 @@ public struct LanguageDetector: Sendable {
     private func isAbbreviation(_ word: String) -> Bool { word.contains(where: \.isLetter) && word == word.uppercased() }
 
     private func isMostlyJapanese(_ sentence: String, without word: String) -> Bool {
-        let rest = sentence.replacingOccurrences(of: word, with: "")
+        let rest = sentence.replacing(word, with: "")
         let japanese = rest.count(where: \.isUnspaced)
         return Script.hasKana(rest) && japanese * 2 >= rest.count(where: \.isLetter)
     }
@@ -83,14 +82,9 @@ public struct LanguageDetector: Sendable {
     }
 
     private func scores(of text: String, weight: (String) -> Double) -> [(code: String, score: Double)] {
-        let recognizer = NLLanguageRecognizer()
-        recognizer.processString(text.precomposedStringWithCanonicalMapping.replacingOccurrences(of: Self.STRESS_MARK, with: ""))
-        let hypotheses = recognizer.languageHypotheses(withMaximum: Languages.ALL.count)
-        let scores = Dictionary(
-            hypotheses.map { (String($0.key.rawValue.prefix(Self.LANGUAGE_CODE_LENGTH)), $0.value) }, uniquingKeysWith: +
-        )
-        .filter { Languages.ALL.contains($0.key) }
-        .map { (code: $0.key, score: $0.value * weight($0.key)) }
+        let scores = LanguageRecognizer.probabilities(of: text)
+            .filter { Languages.ALL.contains($0.key) }
+            .map { (code: $0.key, score: $0.value * weight($0.key)) }
         let total = scores.map(\.score).reduce(0, +)
         return scores.map { ($0.code, $0.score / total) }.sorted { $0.score > $1.score }
     }

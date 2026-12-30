@@ -9,6 +9,10 @@ struct TextLine {
     var text: String { String(characters) }
     var box: CGRect { frames.union }
 
+    var thickness: CGFloat { isVertical ? box.width : box.height }
+
+    var isOnlyJapanese: Bool { characters.allSatisfy(\.isUnspaced) }
+
     var isJapanese: Bool {
         let japanese = characters.count(where: \.isUnspaced)
         return japanese > 0 && japanese >= characters.count(where: \.isLatinLetter)
@@ -16,6 +20,11 @@ struct TextLine {
 
     func part(_ indices: some Sequence<Int>) -> TextLine {
         TextLine(characters: indices.map { characters[$0] }, frames: indices.map { frames[$0] }, isVertical: isVertical)
+    }
+
+    var withoutSpaceAtEnds: TextLine {
+        let visible = characters.indices.filter { !characters[$0].isWhitespace }
+        return part(visible.isEmpty ? 0..<0 : visible.first!..<(visible.last! + 1))
     }
 
     func mapFrames(_ transform: (CGRect) -> CGRect) -> TextLine {

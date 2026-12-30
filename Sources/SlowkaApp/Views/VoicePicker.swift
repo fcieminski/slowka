@@ -29,7 +29,7 @@ struct VoicePicker: View {
         }
     }
 
-    private func chosenVoice(among voices: [Voice]) -> Binding<Voice.ID?> {
+    func chosenVoice(among voices: [Voice]) -> Binding<Voice.ID?> {
         Binding {
             voices.first { $0.id == model.settings.voices[language] }?.id
         } set: { id in

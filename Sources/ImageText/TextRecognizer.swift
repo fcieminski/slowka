@@ -74,8 +74,17 @@ struct TextRecognizer {
         let size = CGSize(width: image.width, height: image.height)
         return try await request.perform(on: image).compactMap { observation in
             let box = observation.boundingBox.toImageCoordinates(size, origin: .upperLeft)
-            return observation.topCandidates(1).first.map { Self.line($0, box: box, imageSize: size) }
+            let candidates = observation.topCandidates(LIMITS.READ_CANDIDATES)
+            guard let best = candidates.first else { return nil }
+            var line = Self.line(best, box: box, imageSize: size)
+            line.characters = Array(Self.withDashes(best.string, from: candidates.map(\.string)))
+            line = line.withoutSpaceAtEnds
+            return line.characters.isEmpty ? nil : line
         }
+    }
+
+    private static func withDashes(_ text: String, from candidates: [String]) -> String {
+        candidates.last { $0.replacing(DASH, with: HYPHEN) == text } ?? text
     }
 
     private static func line(_ candidate: RecognizedText, box: CGRect, imageSize: CGSize) -> TextLine {

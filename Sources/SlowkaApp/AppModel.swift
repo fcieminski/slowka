@@ -10,7 +10,7 @@ import WordStore
 @Observable
 final class AppModel {
     private(set) var words: [Word] {
-        didSet { if words != oldValue { backUp() } }
+        didSet { if words != oldValue { wordsChanged() } }
     }
     private(set) var builder: WordBuilder
     var tab: WordTab?
@@ -20,6 +20,7 @@ final class AppModel {
 
     let lexicon: Lexicon
     let speaker: Speaker
+    let sync: SyncModel
     @ObservationIgnored let undoManager = UndoManager()
     @ObservationIgnored var showNotice: (Notice) -> Void = { _ in }
     @ObservationIgnored var showChoice: (SentenceChoice) -> Void = { _ in }
@@ -39,9 +40,12 @@ final class AppModel {
         self.lexicon = lexicon
         builder = WordBuilder(lexicon: lexicon, userLanguages: settings.userLanguages)
         speaker = Speaker(cache: folder.appending(path: APP_DEFAULTS.RECORDINGS_FOLDER))
+        sync = SyncModel(store: store, folder: folder)
         words = try store.words()
         openFirstTab()
         if !store.hasBackups { backUp() }
+        sync.receiveWords = { [weak self] in self?.showReceivedWords() }
+        sync.reportSignedOut = { [weak self] in self?.showNotice(.failure($0)) }
     }
 
     static func openOfferingRestore(
@@ -181,7 +185,7 @@ final class AppModel {
                 showNotice(.added(added))
                 translateIfNeeded(added)
             case .existing(let known, let gainedSentence):
-                if gainedSentence, let old { registerUndo("Dopisanie zdania") { $0.update(old) } }
+                if gainedSentence, let old { registerUndo("Dopisanie zdania", ofEditFrom: old, to: known) }
                 showNotice(.known(known, gainedSentence: gainedSentence))
             }
             reveal([result.word])
@@ -205,7 +209,7 @@ final class AppModel {
             reviewed.needsReview = word.needsReview
             let saved = try store.update(word, changesCard: reviewed != word)
             words[position] = saved
-            registerUndo("Zmiana słowa") { $0.update(old) }
+            registerUndo("Zmiana słowa", ofEditFrom: old, to: saved)
             if old.language != saved.language { reveal([saved]) }
             keepTabValid()
         }
@@ -248,6 +252,28 @@ final class AppModel {
         }
     }
 
+    private func wordsChanged() {
+        backUp()
+        sync.syncSoon()
+    }
+
+    private func showReceivedWords() {
+        attempt {
+            let received = try store.words()
+            guard received != words else { return }
+            let position = visibleWords.firstIndex { selectedIDs.contains($0.id) }
+            selectedIDs = Set(selectedWords.map { id(of: $0, in: received) })
+            words = received
+            keepTabValid()
+            if let position { keepSelectionVisible(near: position) }
+        }
+    }
+
+    private func id(of word: Word, in received: [Word]) -> Word.ID {
+        if received.contains(where: { $0.id == word.id }) { return word.id }
+        return received.first { $0.isSameEntry(as: word) }?.id ?? word.id
+    }
+
     private func takeOffList(_ changed: [Word], _ change: () throws -> Void) {
         attempt {
             let ids = Set(changed.map(\.id))
@@ -269,6 +295,10 @@ final class AppModel {
     private func registerUndo(_ name: String? = nil, _ undo: @escaping (AppModel) -> Void) {
         undoManager.registerUndo(withTarget: self, handler: undo)
         if let name, !undoManager.isUndoing, !undoManager.isRedoing { undoManager.setActionName(name) }
+    }
+
+    private func registerUndo(_ name: String, ofEditFrom old: Word, to new: Word) {
+        registerUndo(name) { $0.change(new) { $0.undoEdit(from: old, to: new) } }
     }
 
     func changeLanguage(of word: Word, to language: String) {

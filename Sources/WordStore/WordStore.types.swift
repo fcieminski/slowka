@@ -40,13 +40,36 @@ public struct WordBackup: Identifiable, Hashable, Sendable {
     public let file: URL
     public let savedAt: Date
     public let wordCount: Int
-    public let isFromBeforeRestore: Bool
+    public let kind: Kind
     public var id: URL { file }
 }
 
-extension BackupFolder {
-    enum Kind: String {
+extension WordBackup {
+    public enum Kind: String, CaseIterable, Sendable {
         case daily = "words-"
         case beforeRestore = "before-restore-"
+        case beforeSync = "before-sync-"
+    }
+}
+
+public struct WordChange: Hashable, Codable, Sendable {
+    public let word: Word
+    public let textAt: Date
+    public let learnedAt: Date
+    public let reviewAt: Date
+    public let isDeleted: Bool
+
+    public var changedAt: Date { max(textAt, learnedAt, reviewAt) }
+
+    public init(word: Word, textAt: Date, learnedAt: Date, reviewAt: Date, isDeleted: Bool) {
+        self.word = word
+        self.textAt = textAt
+        self.learnedAt = learnedAt
+        self.reviewAt = reviewAt
+        self.isDeleted = isDeleted
+    }
+
+    public init(word: Word, changedAt: Date, isDeleted: Bool) {
+        self.init(word: word, textAt: changedAt, learnedAt: changedAt, reviewAt: changedAt, isDeleted: isDeleted)
     }
 }
