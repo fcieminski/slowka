@@ -1,14 +1,14 @@
 import Capture
+import Foundation
 import Hummingbird
-import Lexicon
 import Testing
 
 @testable import SlowkaServer
 
 @Suite struct WordLookupTests {
-    let lookup: WordLookup
+    private let lookup: WordLookup
 
-    init() throws { lookup = WordLookup(lexicon: try Lexicon(path: TestDictionary.PATH)) }
+    init() throws { lookup = WordLookup(lexicon: try TestDictionaries.LEXICON.get(), languages: ["ja", "en"]) }
 
     @Test func wordGetsMeaningAndReading() throws {
         let card = try #require(try lookup.look(up: "図書館").card)
@@ -32,7 +32,7 @@ import Testing
         #expect(card.word.surface == clicked)
         #expect(!card.word.meaning.isEmpty)
         #expect(card.sentence.contains { $0.isWord })
-        #expect(WordLookup.LANGUAGES.contains(card.word.language))
+        #expect(["ja", "en"].contains(card.word.language))
     }
 
     @Test(arguments: [(-1, 2), (0, 0), (3, 5), (0, Int.max), (Int.max, 1), (3, 1)])
@@ -45,6 +45,34 @@ import Testing
         #expect(throws: CaptureError.empty) { try lookup.card(at: PlaceRequest(text: text, start: 0, length: 1)) }
         let pieces = try lookup.look(up: "Ⓐ 犬がいる。").choice?.pieces
         #expect(pieces?.contains { $0.isWord && $0.text == "Ⓐ" } == false)
+    }
+
+    @Test func wordKnownInManyChosenLanguagesOffersThemAll() throws {
+        let lookup = WordLookup(lexicon: try TestDictionaries.LEXICON.get(), languages: ["en", "es", "pl"])
+        let card = try #require(try lookup.look(up: "pan").card)
+        #expect(Set([card.word.language] + card.otherEntries.map(\.language)) == ["en", "es", "pl"])
+        let spanish = try #require(card.otherEntries.first { $0.language == "es" })
+        #expect(spanish.meaning.contains("chleb"))
+        var own = spanish
+        own.meaning = "pieczywo"
+        own.meaningSource = .user
+        for word in [spanish, own] { #expect(lookup.card(of: word).otherEntries.contains { $0.language == "pl" }) }
+    }
+
+    @Test(arguments: [
+        ("abuelos", "Ayer fuimos al mercado con mis abuelos.", "es", "abuelo"),
+        ("market", "Yesterday we went to the market with my grandparents.", "en", "market"),
+        ("rynek", "Wczoraj poszliśmy na rynek z dziadkami.", "pl", "rynek"),
+        ("市場", "昨日、祖父と市場へ行きました。", "ja", "市場"),
+    ]) func sentenceShowsWhichChosenLanguageIsMeant(
+        _ clicked: String, _ sentence: String, _ language: String, _ headword: String
+    ) throws {
+        let lookup = WordLookup(lexicon: try TestDictionaries.LEXICON.get(), languages: ["ja", "en", "pl", "es"])
+        let place = NSRange(try #require(sentence.range(of: clicked)), in: sentence)
+        let card = try lookup.card(at: PlaceRequest(text: sentence, start: place.location, length: place.length))
+        #expect(card.word.language == language)
+        #expect(card.word.headword == headword)
+        #expect(!card.word.needsReview)
     }
 
     @Test func otherEntriesDifferFromTheChosenOne() throws {

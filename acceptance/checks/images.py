@@ -62,7 +62,8 @@ def mixed_lines():
 
 def read_group(group):
     images = [image for image in load("images.json") if image["group"] == group]
-    return list(zip(images, in_parallel(read_if_possible, [image["file"] for image in images])))
+    first, *others = [image["file"] for image in images]
+    return list(zip(images, [read_if_possible(first), *in_parallel(read_if_possible, others)]))
 
 
 def in_parallel(function, items):

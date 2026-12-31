@@ -16,7 +16,8 @@ extension ServerApplication {
         in folder: TestFolder, website: Website? = nil, mailer: any Mailer = TestMailer()
     ) throws -> ServerApplication {
         try ServerApplication(
-            dataFolder: folder.url, dictionary: TestDictionary.PATH, website: website, hasher: PasswordHasher(rounds: 2)
+            dataFolder: folder.url, lexicon: TestDictionaries.LEXICON.get(), website: website,
+            hasher: PasswordHasher(rounds: 2)
         ) { _ in mailer }
     }
 

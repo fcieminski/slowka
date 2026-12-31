@@ -6,7 +6,7 @@ import WordModel
 
 @testable import SlowkaApp
 
-@Suite(.enabled(if: TestDictionary.IS_BUILT, "\(TestDictionary.HOW_TO_BUILD)"))
+@Suite(.enabled(if: TestDictionaries.IS_BUILT, "\(TestDictionaries.HOW_TO_BUILD)"))
 struct SettingsTests {
     private let folder = TemporaryFolder()
 
@@ -20,10 +20,10 @@ struct SettingsTests {
     }
 
     @Test func missingSettingsGetDefaults() throws {
-        try Data(#"{"userLanguages": ["de"], "anki": {"audio": false}}"#.utf8).write(to: file)
+        try Data(#"{"userLanguages": ["pl"], "anki": {"audio": false}}"#.utf8).write(to: file)
         let model = try AppModel.forTests(in: folder)
         var expected = AppSettings()
-        expected.userLanguages = ["de"]
+        expected.userLanguages = ["pl"]
         expected.anki.audio = false
         #expect(model.settings == expected)
         #expect(model.startNotice == nil)

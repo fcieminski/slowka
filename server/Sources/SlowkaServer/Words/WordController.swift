@@ -5,7 +5,7 @@ import WordStore
 
 struct WordController: Sendable {
     let stores: WordStores
-    let lookup: WordLookup
+    let lookups: WordLookups
 
     func addRoutes(to group: RouterGroup<AccountContext>) {
         group.get("words", use: list)
@@ -27,7 +27,7 @@ struct WordController: Sendable {
 
     @Sendable private func show(_ request: Request, context: AccountContext) async throws -> WordCard {
         let id = try Self.wordID(context)
-        return lookup.card(of: try await stores.store(of: context.accountID).word(id))
+        return try lookups.lookup(for: context.accountID).card(of: try await stores.store(of: context.accountID).word(id))
     }
 
     @Sendable private func change(_ request: Request, context: AccountContext) async throws -> WordCard {
@@ -38,7 +38,7 @@ struct WordController: Sendable {
             let changed = try changes.applied(to: word)
             return changed == word ? word : try store.update(changed)
         }
-        return lookup.card(of: saved)
+        return try lookups.lookup(for: context.accountID).card(of: saved)
     }
 
     @Sendable private func setLearned(_ request: Request, context: AccountContext) async throws -> HTTPResponse.Status {

@@ -2,6 +2,7 @@ import AppKit
 import Capture
 import Foundation
 import SwiftUI
+import Sync
 import TestSupport
 import Testing
 import WordModel
@@ -60,6 +61,40 @@ struct WindowPictures {
     @Test func export() async throws {
         let model = try model(words: SAMPLE_WORDS.ALL)
         try await draw(ExportView(model: model, words: Array(model.words.prefix(3))), "export")
+    }
+
+    @Test func synchronization() async throws {
+        try await draw(SyncDetails(sync: model(words: []).sync), "synchronization")
+    }
+
+    @Test func dictionaries() async throws {
+        let model = try model(words: [SAMPLE_WORDS.WITHOUT_DICTIONARY])
+        try await draw(WordDetailView(model: model, word: model.words[0]), size: PICTURES.SENTENCES_SIZE, "no-dictionary")
+        try await draw(DictionaryPicker(model: model), "dictionaries")
+        model.settings.userLanguages.append("es")
+        try await draw(LanguageSettings(model: model), size: PICTURES.SETTINGS_SIZE, "languages")
+    }
+
+    @Test(arguments: [false, true])
+    func mainWindow(isDark: Bool) async throws {
+        let view = try MainView(model: model(words: SAMPLE_WORDS.ALL), actions: actions)
+        try await draw(view, size: PICTURES.MAIN_WINDOW_SIZE, "main", isDark: isDark)
+    }
+
+    @Test func smallestWindow() async throws {
+        let view = try MainView(model: model(words: SAMPLE_WORDS.ALL), actions: actions)
+        try await draw(view, size: MainView.LAYOUT.MIN_SIZE, "main-smallest", isDark: true)
+    }
+
+    @Test func connected() async throws {
+        let model = try model(words: SAMPLE_WORDS.ALL)
+        model.sync.signIn = { SyncConnection(server: $0, email: $1, token: $2) }
+        model.sync.exchange = { _, _ in SyncReply(serverRun: UUID(), revision: 1, changes: []) }
+        await model.sync.connect(to: SYNC_API.USUAL_ADDRESS, email: "ala@example.com", password: "token")
+        try await draw(SyncDetails(sync: model.sync), "connected")
+        model.sync.exchange = { _, _ in throw SyncError.unreachable }
+        await model.sync.sync()
+        try await draw(SyncDetails(sync: model.sync), "connected-problem")
     }
 
     private func draw(_ view: some View, size: CGSize? = nil, _ name: String, isDark: Bool = false) async throws {

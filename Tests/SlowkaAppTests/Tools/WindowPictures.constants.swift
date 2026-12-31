@@ -6,6 +6,7 @@ nonisolated enum PICTURES {
     static let HOW_TO_DRAW = "Set SLOWKA_PICTURES to the folder for the pictures"
     static let MAIN_WINDOW_SIZE = CGSize(width: 960, height: 660)
     static let SENTENCES_SIZE = CGSize(width: 460, height: 620)
+    static let SETTINGS_SIZE = CGSize(width: 560, height: 560)
     static let TIME_TO_DRAW = Duration.milliseconds(500)
 }
 
@@ -36,6 +37,8 @@ enum SAMPLE_WORDS {
     static let LONG = Word(
         language: "en", headword: "take something into consideration", meaning: "brać coś pod uwagę", meaningSource: .dictionary)
 
+    static let WITHOUT_DICTIONARY = Word(
+        language: "es", headword: "madrugada", sentence: "Nos levantamos de madrugada para ver el mar.", origin: "Chrome")
     static let ALL = [
         JAPANESE,
         Word(

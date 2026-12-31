@@ -1,4 +1,5 @@
 import Sync
+import WordModel
 
 extension AccountStore {
     enum FILES {
@@ -10,6 +11,7 @@ extension AccountStore {
         static let UNUSED_SESSION_IN_SECONDS = 180.0 * 24 * 60 * 60
     }
 
+    static let LANGUAGE_SEPARATOR = ","
     static let SECONDS_BETWEEN_USE_MARKS = 60.0 * 60
     static let TIME_BETWEEN_CLEANINGS = Duration.seconds(60 * 60)
 }
@@ -53,7 +55,7 @@ enum SESSION_COOKIE {
 
 enum DEVICE_NAMES {
     static let BY_USER_AGENT = [
-        (SYNC_API.MAC_APP, "Słówka na Macu"), ("iPhone", "iPhone"), ("iPad", "iPad"), ("Android", "Android"),
+        (SYNC_API.MAC_APP, "\(APP.NAME) na Macu"), ("iPhone", "iPhone"), ("iPad", "iPad"), ("Android", "Android"),
         ("Macintosh", "Przeglądarka na Macu"), ("Windows", "Przeglądarka na Windowsie"),
         ("Linux", "Przeglądarka na Linuksie"),
     ]

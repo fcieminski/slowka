@@ -213,7 +213,7 @@ struct SyncTests {
             _ = try await connect(to: address)
             let token = try await server.token()
             let session = try #require(try server.accounts.store.session(token: token))
-            #expect(try server.accounts.store.devices(of: session).contains { $0.name == "Słówka na Macu" })
+            #expect(try server.accounts.store.devices(of: session).contains { $0.name == "Kotobako na Macu" })
         }
     }
 

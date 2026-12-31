@@ -16,7 +16,7 @@ public enum WordStoreError: LocalizedError {
         guard case .unreadable(let file, let details, let isDamaged) = self else { return nil }
         return """
             Plik „\(file.lastPathComponent)” jest \(isDamaged ? "uszkodzony" : "teraz niedostępny") (\(details)). \
-            Słówka nic w nim nie zmieniły.
+            \(APP.NAME) nic w nim nie zmieniło.
 
             \(isDamaged ? ADVICE.DAMAGED : ADVICE.UNAVAILABLE)
 

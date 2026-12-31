@@ -1,5 +1,4 @@
 import Foundation
-import Lexicon
 import TestSupport
 import Testing
 import WordModel
@@ -7,7 +6,7 @@ import WordStore
 
 @testable import SlowkaApp
 
-@Suite(.enabled(if: TestDictionary.IS_BUILT, "\(TestDictionary.HOW_TO_BUILD)"))
+@Suite(.enabled(if: TestDictionaries.IS_BUILT, "\(TestDictionaries.HOW_TO_BUILD)"))
 struct BackupTests {
     private static let DAMAGED = Data("damaged".utf8)
 
@@ -17,7 +16,7 @@ struct BackupTests {
 
     private func open(confirmRestore: (WordBackup) -> Bool) throws -> AppModel? {
         try AppModel.openOfferingRestore(
-            folder: folder.url, lexicon: Lexicon(path: TestDictionary.PATH), confirmRestore: confirmRestore)
+            folder: folder.url, resources: AppModel.resources(in: folder), confirmRestore: confirmRestore)
     }
 
     @Test func everyChangeIsBackedUp() throws {

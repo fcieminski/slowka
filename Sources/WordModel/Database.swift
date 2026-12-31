@@ -82,6 +82,7 @@ public final class Database: @unchecked Sendable {
         case .text(let text): sqlite3_bind_text(statement, index, text, -1, Self.COPIED_BY_SQLITE)
         case .integer(let number): sqlite3_bind_int64(statement, index, number)
         case .real(let number): sqlite3_bind_double(statement, index, number)
+        case .null: sqlite3_bind_null(statement, index)
         }
     }
 

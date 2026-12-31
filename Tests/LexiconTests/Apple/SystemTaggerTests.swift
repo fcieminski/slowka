@@ -2,12 +2,11 @@ import Lexicon
 import TestSupport
 import Testing
 
-@Suite(.enabled(if: TestDictionary.IS_BUILT, "\(TestDictionary.HOW_TO_BUILD)"))
+@Suite(.enabled(if: TestDictionaries.IS_BUILT, "\(TestDictionaries.HOW_TO_BUILD)"))
 struct SystemTaggerTests {
-    private static let LEXICON = Result { try Lexicon(path: TestDictionary.PATH) }
     private let lexicon: Lexicon
 
-    init() throws { lexicon = try Self.LEXICON.get() }
+    init() throws { lexicon = try TestDictionaries.LEXICON.get() }
 
     @Test(arguments: CASES.PARTS_OF_SPEECH)
     func sentenceTellsPartOfSpeech(example: PartOfSpeech) throws {
@@ -20,6 +19,6 @@ struct SystemTaggerTests {
     func irregularFormLeadsToItsHeadword(language: String, form: String, headword: String) {
         #expect(lexicon.entries(for: form, language: language).contains { $0.headword == headword })
         #expect(lexicon.contains(form, language: language))
-        #expect(lexicon.languages(containing: form).contains(language))
+        #expect(lexicon.languages(containing: form, among: ["en", language]) == [language])
     }
 }

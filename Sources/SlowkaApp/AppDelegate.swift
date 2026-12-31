@@ -64,7 +64,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func makeStatusItem() -> NSStatusItem {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        item.button?.image = NSImage(systemSymbolName: "character.book.closed", accessibilityDescription: "Słówka")
+        item.button?.image = NSImage(systemSymbolName: "character.book.closed", accessibilityDescription: APP.NAME)
         item.menu = MainMenu.status(target: self)
         return item
     }

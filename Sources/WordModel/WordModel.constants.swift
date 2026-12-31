@@ -1,5 +1,9 @@
 import Foundation
 
+public enum APP {
+    public static let NAME = "Kotobako"
+}
+
 public enum LOCALES {
     public static let POLISH = Locale(identifier: "pl_PL")
 }
@@ -35,10 +39,15 @@ public enum PART_OF_SPEECH {
 }
 
 extension Languages {
+    public static let USUAL = [LANGUAGE_CODES.JAPANESE, LANGUAGE_CODES.ENGLISH, LANGUAGE_CODES.POLISH]
+
     public static let ALL: [String] = [
-        "am", "ar", "bg", "bn", "bo", "ca", "cs", "da", "de", "el", "en", "es", "fa", "fi", "fr", "gu", "he", "hi", "hr", "hu",
-        "hy", "id", "is", "it", "ja", "ka", "kk", "km", "kn", "ko", "lo", "ml", "mn", "mr", "ms", "my", "nb", "nl", "or", "pa",
-        "pl", "pt", "ro", "ru", "si", "sk", "sv", "ta", "te", "th", "tr", "uk", "ur", "vi", "zh",
+        "af", "am", "ar", "az", "ba", "be", "bg", "bn", "bo", "br", "bs", "ca", "ce", "cs", "cu", "cy", "da", "de", "el",
+        "en", "eo", "es", "et", "eu", "fa", "fi", "fo", "fr", "fy", "ga", "gl", "gu", "gv", "he", "hi", "hr", "ht", "hu",
+        "hy", "ia", "id", "io", "is", "it", "ja", "ka", "kk", "kl", "km", "kn", "ko", "kw", "la", "lb", "lo", "lt", "lv",
+        "mg", "mk", "ml", "mn", "mr", "ms", "mt", "my", "nb", "ne", "nl", "nn", "nv", "oc", "or", "pa", "pi", "pl", "ps",
+        "pt", "ro", "ru", "sa", "si", "sk", "sl", "so", "sq", "sr", "sv", "sw", "ta", "te", "tg", "th", "tk", "tl", "tr",
+        "ug", "uk", "ur", "uz", "vi", "vo", "wo", "xh", "yi", "zh", "zu",
     ]
 }
 

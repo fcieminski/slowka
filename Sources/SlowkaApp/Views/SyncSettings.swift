@@ -4,6 +4,11 @@ import Sync
 struct SyncSettings: View {
     @Bindable var sync: SyncModel
     @State private var password = ""
+    @FocusState private var focusedField: Field?
+
+    private enum Field { case email, password }
+
+    private var canConnect: Bool { !sync.isWorking && !sync.email.isEmpty && !password.isEmpty }
 
     var body: some View {
         Form {
@@ -55,10 +60,15 @@ struct SyncSettings: View {
                 Text(TEXTS.PURPOSE)
                 Text(TEXTS.PURPOSE_DETAILS)
             }
+            Group {
+                TextField("E-mail", text: $sync.email, prompt: Text(TEXTS.EMAIL_PROMPT))
+                    .focused($focusedField, equals: .email)
+                SecureField("Hasło", text: $password, prompt: Text(TEXTS.PASSWORD_PROMPT))
+                    .focused($focusedField, equals: .password)
+                    .onSubmit(connect)
+            }
+            .textFieldStyle(.roundedBorder)
             TextField("Adres serwera", text: $sync.address)
-            TextField("E-mail", text: $sync.email)
-            SecureField("Hasło", text: $password)
-                .onSubmit(connect)
             if let problem = sync.problem { failure(problem) }
             HStack {
                 Spacer()
@@ -67,7 +77,8 @@ struct SyncSettings: View {
                         .controlSize(.small)
                 }
                 Button("Połącz", action: connect)
-                    .disabled(sync.isWorking || sync.email.isEmpty || password.isEmpty)
+                    .buttonStyle(.borderedProminent)
+                    .disabled(!canConnect)
             }
         } footer: {
             HStack {
@@ -79,6 +90,7 @@ struct SyncSettings: View {
                 }
             }
         }
+        .onAppear { focusedField = sync.email.isEmpty ? .email : .password }
     }
 
     private func failure(_ text: String) -> some View {
@@ -87,6 +99,7 @@ struct SyncSettings: View {
     }
 
     private func connect() {
+        guard canConnect else { return }
         Task {
             await sync.connect(to: sync.address, email: sync.email, password: password)
             if sync.connection != nil, !sync.isSignedOut { password = "" }

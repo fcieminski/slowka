@@ -7,6 +7,7 @@ export const API = {
   ACCOUNT_PASSWORD: '/api/account/password',
   ACCOUNT_DELETION: '/api/account/deletion',
   DEVICES: '/api/account/devices',
+  LANGUAGES: '/api/account/languages',
   WORDS_FILE: '/api/account/words.csv',
   WORDS: '/api/words',
   LOOKUP: '/api/lookup',
@@ -23,7 +24,7 @@ export const HTTP = {
 export const ROUTES = {
   HOME: '#/',
   WORD: '#/word/',
-  SOURCES: '#/sources',
+  DICTIONARIES: '#/dictionaries',
   ACCOUNT: '#/account',
 };
 
@@ -36,6 +37,20 @@ export const PASSWORDS = {
 
 export const LANGUAGES = {
   JAPANESE: 'ja',
+};
+
+export const LANGUAGE_NAMES_UNKNOWN_TO_CHROME = {
+  ba: 'baszkirski',
+  bo: 'tybetański',
+  ce: 'czeczeński',
+  cu: 'cerkiewnosłowiański',
+  gv: 'manx',
+  io: 'ido',
+  kl: 'grenlandzki',
+  kw: 'kornijski',
+  nv: 'nawaho',
+  pi: 'palijski',
+  vo: 'wolapik',
 };
 
 export const MEANING_SOURCES = {
@@ -59,7 +74,7 @@ export const FORMS = {
 
 export const EXACT_TYPING = { autocapitalize: 'none', autocorrect: 'off' };
 
-export const ENTRY_FIELDS = ['headword', 'reading', 'partOfSpeech', 'meaning', 'meaningSource', 'spokenForm'];
+export const ENTRY_FIELDS = ['language', 'headword', 'reading', 'partOfSpeech', 'meaning', 'meaningSource', 'spokenForm'];
 
 export const CONVERSION_KEY_CODE = 229;
 
@@ -71,7 +86,7 @@ export const VIEWS = {
   START: 'start',
   HOME: 'home',
   WORD: 'word',
-  SOURCES: 'sources',
+  DICTIONARIES: 'dictionaries',
   ACCOUNT: 'account',
 };
 

@@ -82,7 +82,7 @@ struct SentenceFurigana {
 
     private func entry(for spelling: String, at place: Place) -> LexiconEntry? {
         let word = Word(language: LANGUAGE_CODES.JAPANESE, headword: spelling, sentence: sentence)
-        return builder.entries(for: word, wordStart: place.lowerBound).first { !$0.reading.isEmpty }
+        return builder.entriesInAnyDictionary(for: word, wordStart: place.lowerBound).first { !$0.reading.isEmpty }
     }
 
     private func ruby(over form: String, spelledAs spelling: String, from entry: LexiconEntry) -> [RubySegment]? {

@@ -16,3 +16,7 @@ export const externalLink = (label, href) =>
   element('a', { href, target: '_blank', rel: 'noopener noreferrer' }, label);
 
 export const labelled = (label, field) => element('label', { className: 'field' }, element('span', {}, label), field);
+
+export const section = (title, ...nodes) => element('section', {}, element('h2', {}, title), ...nodes);
+
+export const hint = (text) => element('p', { className: 'hint' }, text);

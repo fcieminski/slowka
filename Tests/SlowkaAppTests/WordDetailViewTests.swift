@@ -8,7 +8,7 @@ import WordStore
 @testable import SlowkaApp
 
 extension TypingTests {
-    @Suite(.enabled(if: TestDictionary.IS_BUILT, "\(TestDictionary.HOW_TO_BUILD)"))
+    @Suite(.enabled(if: TestDictionaries.IS_BUILT, "\(TestDictionaries.HOW_TO_BUILD)"))
     struct WordDetailViewTests {
         private let folder = TemporaryFolder()
 

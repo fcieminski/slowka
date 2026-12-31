@@ -2,7 +2,7 @@
 !Package.swift
 !Sources
 !Tests
-!Resources/dictionaries.sqlite
+!Resources/dictionaries
 !server/Package.swift
 !server/Package.resolved
 !server/Sources

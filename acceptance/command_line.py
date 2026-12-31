@@ -3,7 +3,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from constants import COMMAND_LINE_TOOL, DATA_FOLDER, DICTIONARY, MAX_SHOWN_OUTPUT, ROOT, TEST_DATA_FOLDER
+from constants import COMMAND_LINE_TOOL, DATA_FOLDER, DICTIONARIES, MAX_SHOWN_OUTPUT, ROOT, TEST_DATA_FOLDER
 
 
 class CommandFailed(Exception):
@@ -35,7 +35,7 @@ def build_command_line_tool():
 
 
 def slowka(*arguments, data=TEST_DATA_FOLDER, text_input=None):
-    return run(COMMAND_LINE_TOOL, "--dictionary", DICTIONARY, "--data", data, *arguments, text_input=text_input)
+    return run(COMMAND_LINE_TOOL, "--dictionaries", DICTIONARIES, "--data", data, *arguments, text_input=text_input)
 
 
 def slowka_results(*arguments, **options):

@@ -12,11 +12,22 @@ public struct LanguageDetector: Sendable {
 
     public func detect(word: String, sentence: String) -> LanguageGuess {
         if let guess = byScript(word, sentence) { return guess }
-        let known = languagesOf(word).union(languagesOf(word.lowercased())).intersection(Languages.ALL)
+        let known = languages(knowing: word)
         let others = Script.isUnspaced(word) ? known : known.subtracting([LANGUAGE_CODES.JAPANESE])
-        if let guess = bySentence(word, sentence, others) { return guess }
-        let isOnlyJapanese = others.isEmpty && !known.isEmpty && userLanguages.contains(LANGUAGE_CODES.JAPANESE)
-        return isOnlyJapanese ? uncertain(LANGUAGE_CODES.JAPANESE) : byWord(word, others)
+        let context = context(of: word, in: sentence)
+        let best = scores(of: context, weight: { weight($0, others) }).first { $0.score >= MIN_SCORES.SENTENCE }?.code
+        if !context.isEmpty, let guess = bySentence(word, context, best, others) { return guess }
+        let guess = others.isEmpty && !known.isEmpty ? uncertain(LANGUAGE_CODES.JAPANESE) : byWord(word, others)
+        return best == nil ? guess : uncertain(guess.code)
+    }
+
+    private func context(of word: String, in sentence: String) -> String {
+        let context = Script.hasKanji(word) ? sentence : String(sentence.map { $0.isUnspaced ? " " : $0 })
+        return context.count(where: \.isLetter) > word.count(where: \.isLetter) ? context : ""
+    }
+
+    private func languages(knowing word: String) -> Set<String> {
+        languagesOf(word).union(languagesOf(word.lowercased())).intersection(userLanguages)
     }
 
     private func byScript(_ word: String, _ sentence: String) -> LanguageGuess? {
@@ -44,37 +55,67 @@ public struct LanguageDetector: Sendable {
         return Script.hasKana(rest) && japanese * 2 >= rest.count(where: \.isLetter)
     }
 
-    private func bySentence(_ word: String, _ sentence: String, _ known: Set<String>) -> LanguageGuess? {
-        let context = Script.hasKanji(word) ? sentence : String(sentence.map { $0.isUnspaced ? " " : $0 })
-        guard context.count(where: \.isLetter) > word.count(where: \.isLetter) else { return nil }
-        guard let best = scores(of: context, weight: { weight($0, known) }).first, best.score >= MIN_SCORES.SENTENCE else {
-            return nil
+    private func bySentence(_ word: String, _ context: String, _ best: String?, _ known: Set<String>) -> LanguageGuess? {
+        let onlyKnown = known.count == 1 ? known.first : nil
+        if let best, best == onlyKnown { return certain(best) }
+
+        let candidates = known.isEmpty ? Set(userLanguages) : known
+        let unseenBySystem = candidates.subtracting(LanguageRecognizer.LANGUAGES)
+        if let best, known.contains(best), unseenBySystem.isEmpty, isClearly(best, context) { return certain(best) }
+
+        let isOnlyChoice = onlyKnown.map { best == nil || unseenBySystem.contains($0) } ?? false
+        let counted = byKnownWords(word, context, candidates, isOnlyChoice)
+        guard let best, userLanguages.contains(best) else { return counted }
+        if let counted, unseenBySystem.contains(counted.code) { return counted }
+        if isOnlyChoice, let onlyKnown { return uncertain(onlyKnown) }
+        guard known.contains(best) else {
+            return LanguageGuess(code: best, isCertain: known.isEmpty && unseenBySystem.isEmpty)
         }
-        let isContradicted =
-            userLanguages.contains(best.code) && !known.contains(best.code) && !known.isDisjoint(with: userLanguages)
-        return LanguageGuess(code: best.code, isCertain: !isContradicted)
+        if let counted, counted.code != best, unseenBySystem.isEmpty { return uncertain(counted.code) }
+        return LanguageGuess(code: best, isCertain: counted != nil)
+    }
+
+    private func isClearly(_ code: String, _ context: String) -> Bool {
+        scores(of: context, weight: { _ in 1 }).contains { $0.code == code && $0.score >= MIN_SCORES.CLEAR_SENTENCE }
+    }
+
+    private func byKnownWords(_ word: String, _ sentence: String, _ candidates: Set<String>, _ isOnlyChoice: Bool)
+        -> LanguageGuess?
+    {
+        if Script.hasKanji(word) {
+            guard candidates.contains(LANGUAGE_CODES.CHINESE) else { return nil }
+            return LanguageGuess(code: LANGUAGE_CODES.CHINESE, isCertain: isOnlyChoice)
+        }
+        let words = sentence.split { !$0.isLetter && !MARKS.APOSTROPHES.contains($0) }.map(String.init)
+        let counts = words.reduce(into: [String: Int]()) { counts, word in
+            for code in languages(knowing: word) { counts[code, default: 0] += 1 }
+        }
+        guard let best = counts.filter({ candidates.contains($0.key) }).max(by: { $0.value < $1.value }),
+            counts.allSatisfy({ $0.key == best.key || $0.value < best.value })
+        else { return nil }
+        let isSentenceKnown = Double(best.value) >= MIN_SCORES.KNOWN_WORDS * Double(words.count)
+        return LanguageGuess(code: best.key, isCertain: isOnlyChoice || isSentenceKnown)
     }
 
     private func byWord(_ word: String, _ known: Set<String>) -> LanguageGuess {
         let mine = userLanguages.filter(known.contains)
-        if mine.count == 1 { return LanguageGuess(code: mine[0], isCertain: !looksForeign(word, known)) }
+        if mine.count == 1 { return certain(mine[0]) }
 
-        let candidates = mine.isEmpty ? userLanguages : mine
-        if known.isEmpty || mine.count > 1 {
-            let spelled = SystemSpelling.languages(accepting: word, among: candidates)
-            if spelled.count == 1 { return LanguageGuess(code: spelled[0], isCertain: known.isEmpty) }
-        }
+        let candidates = mine.isEmpty ? languages(writtenLike: word) : mine
+        let spelled = SystemSpelling.languages(accepting: word, among: candidates)
+        if spelled.count == 1 { return LanguageGuess(code: spelled[0], isCertain: known.isEmpty) }
+
         let learned = mine.filter { $0 != LANGUAGE_CODES.POLISH }
         if learned.count == 1 { return uncertain(learned[0]) }
-        let possible = mine.isEmpty ? known : Set(mine)
-        let scores = scores(of: word, weight: { weight($0, known) })
-        let best = scores.first { possible.contains($0.code) } ?? scores.first
-        return uncertain(best?.code ?? candidates.first ?? Languages.ALL[0])
+        let best = scores(of: word, weight: { weight($0, known) }).first { candidates.contains($0.code) }
+        return uncertain(best?.code ?? candidates.first ?? LANGUAGE_CODES.ENGLISH)
     }
 
-    private func looksForeign(_ word: String, _ known: Set<String>) -> Bool {
-        guard let best = scores(of: word, weight: { _ in 1 }).first else { return false }
-        return best.score >= MIN_SCORES.FOREIGN_WORD && !userLanguages.contains(best.code) && known.contains(best.code)
+    private func languages(writtenLike word: String) -> [String] {
+        let isUnspaced = Script.isUnspaced(word)
+        let similar = userLanguages.filter { Self.UNSPACED_LANGUAGES.contains($0) == isUnspaced }
+        guard similar.isEmpty else { return similar }
+        return isUnspaced ? Self.UNSPACED_LANGUAGES : userLanguages
     }
 
     private func weight(_ code: String, _ known: Set<String>) -> Double {

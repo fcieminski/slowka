@@ -1,5 +1,10 @@
+import Foundation
+import WordModel
+
 enum PolishCount {
-    static func words(_ count: Int) -> String { "\(count) \(formOfWord(for: count))" }
+    static func words(_ count: Int) -> String {
+        "\(count.formatted(.number.locale(LOCALES.POLISH))) \(formOfWord(for: count))"
+    }
 
     private static func formOfWord(for count: Int) -> String {
         if count == 1 { return "słowo" }

@@ -7,7 +7,7 @@ struct Arguments {
     let host: String
     let port: Int
     let dataFolder: URL
-    let dictionary: String
+    let dictionaries: URL
 
     init(_ raw: [String]) throws {
         var values: [String] = []
@@ -27,6 +27,6 @@ struct Arguments {
         self.port = port
         host = options[OPTIONS.HOST] ?? SERVER_DEFAULTS.HOST
         dataFolder = URL(filePath: options[OPTIONS.DATA] ?? SERVER_DEFAULTS.DATA_FOLDER)
-        dictionary = options[OPTIONS.DICTIONARY] ?? SERVER_DEFAULTS.DICTIONARY
+        dictionaries = URL(filePath: options[OPTIONS.DICTIONARIES] ?? SERVER_DEFAULTS.DICTIONARIES)
     }
 }

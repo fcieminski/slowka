@@ -2,6 +2,7 @@ import AppKit
 import Capture
 import ImageText
 import SwiftUI
+import WordModel
 
 extension AppDelegate: NSWindowDelegate {
     @objc func showMainWindow() {
@@ -12,7 +13,7 @@ extension AppDelegate: NSWindowDelegate {
             mainWindow
             ?? makeWindow(
                 MainView(model: model, actions: actions),
-                title: "Słówka",
+                title: APP.NAME,
                 size: MainView.LAYOUT.INITIAL_SIZE,
                 savedFrame: SAVED_FRAMES.MAIN_WINDOW)
         mainWindow = window
@@ -69,8 +70,10 @@ extension AppDelegate: NSWindowDelegate {
     @objc func snipScreen() {
         guard ScreenSnip.isAllowed else {
             show(
-                .failure("Wycinanie ekranu wymaga zgody „Nagrywanie ekranu”. Bez niej zrób zrzut ⌃⇧⌘4 i wklej go w oknie Słówek.")
-            )
+                .failure(
+                    """
+                    Wycinanie ekranu wymaga zgody „Nagrywanie ekranu”. Bez niej zrób zrzut ⌃⇧⌘4 i wklej go w oknie \(APP.NAME).
+                    """))
             ScreenSnip.requestPermission()
             return
         }

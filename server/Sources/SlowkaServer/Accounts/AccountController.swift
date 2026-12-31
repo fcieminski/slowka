@@ -1,13 +1,17 @@
 import Foundation
 import Hummingbird
+import WordModel
 
 struct AccountController: Sendable {
     let accounts: Accounts
     let stores: WordStores
+    let dictionaries: ChosenDictionaries
 
     func addRoutes(to group: RouterGroup<AccountContext>) {
         group.get("account", use: show)
         group.put("account/password", use: changePassword)
+        group.put("account/languages/:language", use: addDictionary)
+        group.delete("account/languages/:language", use: removeDictionary)
         group.delete("account/devices/:id", use: signOutDevice)
         group.post("account/deletion", use: delete)
         group.get("account/words.csv", use: downloadWords)
@@ -15,7 +19,19 @@ struct AccountController: Sendable {
 
     @Sendable private func show(_ request: Request, context: AccountContext) async throws -> AccountCard {
         let account = try accounts.account(of: context.session)
-        return AccountCard(email: account.email.text, devices: try accounts.store.devices(of: context.session))
+        return AccountCard(
+            email: account.email.text, devices: try accounts.store.devices(of: context.session),
+            languages: try dictionaries.languages(of: account.id), dictionaries: dictionaries.available.sorted())
+    }
+
+    @Sendable private func addDictionary(_ request: Request, context: AccountContext) async throws -> HTTPResponse.Status {
+        try dictionaries.add(context.parameters.require("language"), to: context.accountID)
+        return .noContent
+    }
+
+    @Sendable private func removeDictionary(_ request: Request, context: AccountContext) async throws -> HTTPResponse.Status {
+        try dictionaries.remove(context.parameters.require("language"), from: context.accountID)
+        return .noContent
     }
 
     @Sendable private func changePassword(_ request: Request, context: AccountContext) async throws -> HTTPResponse.Status {

@@ -25,9 +25,14 @@ struct WordMeaningView: View {
                 font: .title3,
                 isSuggestion: word.meaningSource == .machineTranslation,
                 commit: saveMeaning)
-            if word.meaning.isEmpty, word.language != LANGUAGE_CODES.POLISH {
-                Button("Przetłumacz", systemImage: "translate", action: startTranslation)
-                    .help("Tłumaczenie Apple. Za pierwszym razem macOS zapyta o pobranie pakietu języka.")
+            if word.meaning.isEmpty {
+                HStack {
+                    if !model.hasDictionary(word.language), model.dictionaries.canAdd(word.language) { addDictionaryButton }
+                    if word.language != LANGUAGE_CODES.POLISH {
+                        Button("Przetłumacz", systemImage: "translate", action: startTranslation)
+                            .help("Tłumaczenie Apple. Za pierwszym razem macOS zapyta o pobranie pakietu języka.")
+                    }
+                }
             }
             let others = otherEntries
             if !others.isEmpty {
@@ -48,6 +53,13 @@ struct WordMeaningView: View {
             guard let result = try? await session.translate(word.headword) else { return }
             model.setMachineTranslation(result.targetText, for: word)
         }
+    }
+
+    private var addDictionaryButton: some View {
+        Button("Dodaj słownik (\(Languages.name(word.language)))", systemImage: "books.vertical") {
+            Task { await model.addDictionary(word.language) }
+        }
+        .disabled(model.dictionaries.downloading.contains(word.language))
     }
 
     private var otherEntries: [LexiconEntry] {

@@ -1,15 +1,14 @@
-import Lexicon
 import TestSupport
 import Testing
 import WordModel
 
 @testable import Capture
 
-@Suite(.enabled(if: TestDictionary.IS_BUILT, "\(TestDictionary.HOW_TO_BUILD)"))
+@Suite(.enabled(if: TestDictionaries.IS_BUILT, "\(TestDictionaries.HOW_TO_BUILD)"))
 struct SentenceFuriganaTests {
     private let builder: WordBuilder
 
-    init() throws { builder = WordBuilder(lexicon: try Lexicon(path: TestDictionary.PATH), userLanguages: ["ja", "en", "pl"]) }
+    init() throws { builder = WordBuilder(lexicon: try TestDictionaries.LEXICON.get(), userLanguages: Languages.USUAL) }
 
     private func written(_ word: Word) -> String {
         builder.sentencePieces(of: word)

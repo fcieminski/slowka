@@ -1,8 +1,10 @@
 import SwiftUI
+import WordModel
 
 struct WelcomeView: View {
     let model: AppModel
     let actions: WindowActions
+    @State private var isAddingDictionary = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 26) {
@@ -15,7 +17,7 @@ struct WelcomeView: View {
             step(
                 "character.cursor.ibeam",
                 "Zaznacz słowo w dowolnym programie i naciśnij \(model.settings.captureHotKey.label)",
-                "Na klawiaturze MacBooka dołóż fn. Działa też menu pod prawym przyciskiem: Usługi, Dodaj do Słówek.")
+                "Na klawiaturze MacBooka dołóż fn. Działa też menu pod prawym przyciskiem: Usługi, Dodaj do \(APP.NAME).")
             step(
                 "text.quote",
                 "Zaznacz całe zdanie i naciśnij ten sam skrót",
@@ -24,12 +26,23 @@ struct WelcomeView: View {
                 "text.viewfinder",
                 "Upuść tu obraz, skan albo PDF",
                 "Klikaj słowa prosto na obrazie. Zrzut ekranu (⌃⇧⌘4) wklej tu przez ⌘V.")
-            Button("Otwórz obraz albo PDF…", action: actions.openImage)
-                .controlSize(.large)
+            step(
+                "books.vertical", "Wybierz słowniki", dictionaries)
+            HStack {
+                Button("Otwórz obraz albo PDF…", action: actions.openImage)
+                Button("Dodaj słownik…") { isAddingDictionary = true }
+            }
+            .controlSize(.large)
         }
+        .sheet(isPresented: $isAddingDictionary) { DictionaryPicker(model: model) }
         .padding(40)
         .frame(maxWidth: LAYOUT.MAX_WIDTH, maxHeight: .infinity, alignment: .leading)
         .frame(maxWidth: .infinity)
+    }
+
+    private var dictionaries: String {
+        let ready = model.settings.userLanguages.filter(model.hasDictionary)
+        return ready.isEmpty ? "Teraz nie masz żadnego." : "Teraz masz: \(Languages.names(ready))."
     }
 
     private func step(_ icon: String, _ title: String, _ detail: String) -> some View {

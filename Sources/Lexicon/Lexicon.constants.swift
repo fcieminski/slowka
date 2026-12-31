@@ -1,11 +1,14 @@
 import WordModel
 
-extension LexiconDatabase {
-    static let SCHEMA_VERSION: Int64 = 2
-    static let IGNORED_SCALARS: Set<Unicode.Scalar> = ["\u{AD}", "\u{301}"]
+extension String {
+    static let IGNORED_SCALARS: Set<Unicode.Scalar> = ["\u{AD}", "\u{301}", "\u{307}"]
+    static let APOSTROPHES: Set<Unicode.Scalar> = ["\u{2018}", "\u{2019}", "\u{2BB}", "\u{2BC}"]
 }
 
 extension Lexicon {
+    public static let FILE_TYPE = "sqlite"
+    public static let SCHEMA_VERSION: Int64 = 3
+
     enum LIMITS {
         static let MAX_PHRASE_WORDS = 5
         static let MAX_FORMS_OF_PHRASE_WORD = 3
@@ -15,8 +18,14 @@ extension Lexicon {
         static let INFLECTED_FORM: Int64 = 3
     }
     static let LANGUAGES_WITH_RULES = SystemTagger.LANGUAGES.union([LANGUAGE_CODES.POLISH])
+    static let LANGUAGES_WITH_DOTLESS_I: Set = ["tr", "az"]
+    static let DOTLESS_I = "ı"
     static let ENGLISH_POSSESSIVE = "'s"
     static let POLISH_REFLEXIVE = "się"
+}
+
+extension LexiconMatch {
+    static let FIRST_IMPORTED_RANK: Int64 = 900_000
 }
 
 extension Capital {

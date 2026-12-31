@@ -7,7 +7,7 @@ import WordStore
 
 @testable import SlowkaApp
 
-@Suite(.enabled(if: TestDictionary.IS_BUILT, "\(TestDictionary.HOW_TO_BUILD)"))
+@Suite(.enabled(if: TestDictionaries.IS_BUILT, "\(TestDictionaries.HOW_TO_BUILD)"))
 struct SyncModelTests {
     private static let CONNECTION = SyncConnection(
         server: URL(string: "http://192.168.1.20:4280")!, email: "ala@example.com", token: "token")
@@ -230,6 +230,7 @@ struct SyncModelTests {
         var signedOut: [SyncConnection] = []
         model.sync.signOut = { signedOut.append($0) }
         await model.sync.disconnect()
+        #expect(model.sync.address == SYNC_API.USUAL_ADDRESS)
         model.step { $0.add(Word(language: "en", headword: "go")) }
         await model.sync.sync()
         #expect(try signedOut == [Self.CONNECTION] && server.words().isEmpty)

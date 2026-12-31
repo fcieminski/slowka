@@ -1,8 +1,9 @@
 import AnkiExport
 import Foundation
+import WordModel
 
 struct AppSettings: Codable, Equatable {
-    var userLanguages = APP_DEFAULTS.USER_LANGUAGES
+    var userLanguages = Languages.USUAL
     var captureHotKey = HOT_KEYS.CAPTURE
     var snipHotKey = HOT_KEYS.SNIP
     var voices: [String: String] = [:]

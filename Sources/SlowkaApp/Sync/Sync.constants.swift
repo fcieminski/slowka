@@ -1,8 +1,6 @@
 import Foundation
 
 extension SyncModel {
-    static let USUAL_ADDRESS = "http://localhost:4280"
-
     enum FILES {
         static let CONNECTION = "connection.json"
     }
@@ -19,12 +17,14 @@ extension Notification.Name {
 
 extension SyncSettings {
     enum TEXTS {
-        static let PURPOSE = "Ta sama lista słów na Macu i na stronie"
+        static let PURPOSE = "Zaloguj się, żeby słowa trafiły na stronę"
         static let PURPOSE_DETAILS = """
-            Stronę otworzysz też w telefonie. Obie listy połączą się w jedną, a zmiany będą przechodzić same w obie strony. \
+            Wystarczy raz. Lista na Macu, na stronie i w telefonie będzie wspólna, a zmiany będą przechodzić same w obie strony. \
             Najpierw zapisze się kopia Twoich słów.
             """
-        static let ACCOUNT_HINT = "Zaloguj się tak samo jak na stronie. Konto założysz i nowe hasło ustawisz też na stronie."
+        static let EMAIL_PROMPT = "ten sam co na stronie"
+        static let PASSWORD_PROMPT = "to samo co na stronie"
+        static let ACCOUNT_HINT = "Konto i nowe hasło ustawisz na stronie, jednorazowym kodem."
         static let WAITING = "Nic nie przepadnie: zmiany zostają na tym Macu i wyślą się po udanym połączeniu."
         static let DISCONNECTING = "Słowa zostaną na tym Macu i na serwerze, ale zmiany przestaną przechodzić."
     }

@@ -5,7 +5,7 @@ import WordStore
 
 @Observable
 final class SyncModel {
-    var address = USUAL_ADDRESS
+    var address = SYNC_API.USUAL_ADDRESS
     var email = ""
     private(set) var connection: SyncConnection?
     private(set) var lastSync: Date?
@@ -75,6 +75,7 @@ final class SyncModel {
         guard let old = connection else { return }
         stopSyncing()
         connection = nil
+        address = SYNC_API.USUAL_ADDRESS
         lastSync = nil
         problem = nil
         try? FileManager.default.removeItem(at: file)

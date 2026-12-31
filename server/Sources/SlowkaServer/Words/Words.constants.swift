@@ -16,7 +16,6 @@ enum WORD_LIMITS {
 }
 
 extension WordLookup {
-    static let LANGUAGES = [LANGUAGE_CODES.JAPANESE, LANGUAGE_CODES.ENGLISH]
     static let MAX_OTHER_ENTRIES = 6
 }
 

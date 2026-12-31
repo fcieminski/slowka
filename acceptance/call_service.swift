@@ -2,7 +2,7 @@ import AppKit
 import SQLite3
 
 enum SERVICE {
-    static let NAME = "Dodaj do Słówek"
+    static let NAME = "Dodaj do Kotobako"
     static let PASTEBOARD = NSPasteboard.Name("slowka-acceptance")
     static let SELECT_WORD = "SELECT 1 FROM word WHERE surface = ?"
     static let MAX_WAIT_SECONDS = 10.0

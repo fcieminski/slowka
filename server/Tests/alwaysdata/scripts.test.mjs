@@ -8,10 +8,11 @@ import { test } from 'node:test';
 
 const SERVER = join(import.meta.dirname, '../..');
 const PROGRAM_SOURCES = [
-  'Package.swift', 'Sources/Lexicon/Lexicon.swift', 'tools/get_dictionary.sh', 'server/Dockerfile', 'server/Package.swift',
-  'server/Package.resolved', 'server/Sources/SlowkaServer/main.swift', 'server/japanese/hiragana_words.py', 'server/alwaysdata/start',
+  'Package.swift', 'Sources/Lexicon/Lexicon.swift', 'tools/get_dictionaries.sh', 'tools/get_sources.sh', 'server/Dockerfile',
+  'server/Package.swift', 'server/Package.resolved', 'server/Sources/SlowkaServer/main.swift', 'server/japanese/hiragana_words.py',
+  'server/alwaysdata/start',
 ];
-const DICTIONARY = 'Resources/dictionaries.sqlite';
+const DICTIONARY = 'Resources/dictionaries/ja.sqlite';
 const ACCOUNT = 'ala';
 const WEBSITE = 'https://ala.alwaysdata.net';
 const OPERATOR = "Żaneta O'Nowak-$HOME `id`";

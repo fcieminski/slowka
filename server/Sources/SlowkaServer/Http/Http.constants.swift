@@ -23,6 +23,7 @@ enum MESSAGES {
     static let NO_WORD = "Nie ma już tego słowa na liście."
     static let NO_PLACE = "Nie ma takiego miejsca w tekście."
     static let EMPTY_WORD = "Wpisz słowo."
+    static let LAST_DICTIONARY = "Zostaw co najmniej jeden słownik."
     static let UNKNOWN_LANGUAGE = "Nieznany język."
     static let TOO_LONG = "Tekst jest za długi. Skróć go i spróbuj jeszcze raz."
     static let FULL_LIST = "Na liście nie ma już miejsca. Usuń słowa, których nie potrzebujesz."

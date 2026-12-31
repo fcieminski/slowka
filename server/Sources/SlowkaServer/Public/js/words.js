@@ -1,4 +1,4 @@
-import { LEARNED_TAB, LOCALE } from './constants.js';
+import { LANGUAGE_NAMES_UNKNOWN_TO_CHROME, LEARNED_TAB, LOCALE } from './constants.js';
 
 const HIRAGANA_OFFSET = 0x60;
 const CLOSING_MARKS = /^[\p{Pe}\p{Pf}\p{Po}]+/u;
@@ -16,7 +16,7 @@ const normalized = (text) =>
     .normalize('NFC');
 
 export function languageName(code) {
-  const name = LANGUAGE_NAMES.of(code);
+  const name = LANGUAGE_NAMES_UNKNOWN_TO_CHROME[code] ?? LANGUAGE_NAMES.of(code);
   return name[0].toUpperCase() + name.slice(1);
 }
 

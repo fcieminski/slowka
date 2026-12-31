@@ -21,8 +21,8 @@ public struct LexiconFileError: LocalizedError, Equatable {
 
     public var errorDescription: String? {
         """
-        Plik słownika jest uszkodzony albo pochodzi z innej wersji aplikacji. \
-        Usuń plik \(path) i uruchom ./build.sh, żeby zbudować słownik od nowa.
+        Słownik jest uszkodzony albo pochodzi z innej wersji aplikacji. \
+        Usuń \(path) i uruchom ./build.sh, żeby zbudować słowniki od nowa.
         """
     }
 }
@@ -31,6 +31,8 @@ struct LexiconMatch {
     let entry: LexiconEntry
     let isInflected: Bool
     let rank: Int64
+
+    var isImported: Bool { rank >= Self.FIRST_IMPORTED_RANK }
 }
 
 extension SystemTagger {

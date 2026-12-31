@@ -6,12 +6,11 @@ import WordModel
 
 @testable import Capture
 
-@Suite(.enabled(if: TestDictionary.IS_BUILT, "\(TestDictionary.HOW_TO_BUILD)"))
+@Suite(.enabled(if: TestDictionaries.IS_BUILT, "\(TestDictionaries.HOW_TO_BUILD)"))
 struct WordBuilderTests {
-    private static let LEXICON = Result { try Lexicon(path: TestDictionary.PATH) }
     private let builder: WordBuilder
 
-    init() throws { builder = WordBuilder(lexicon: try Self.LEXICON.get(), userLanguages: ["ja", "en", "pl"]) }
+    init() throws { builder = WordBuilder(lexicon: try TestDictionaries.LEXICON.get(), userLanguages: ["ja", "en", "pl"]) }
 
     private func word(_ text: String, in context: String = "", offset: Int = 0) throws -> Word {
         try word(of: Selection(text: text, context: context, offset: offset))
@@ -199,7 +198,30 @@ struct WordBuilderTests {
         #expect(builder.changing(own, toLanguage: "pl").meaning == "mój opis")
     }
 
+    @Test func onlyChosenDictionariesAreSearched() throws {
+        let builder = WordBuilder(lexicon: try TestDictionaries.LEXICON.get(), userLanguages: ["en", "pl"])
+        for (text, language) in [("ねこ", "ja"), ("학교", "ko")] {
+            guard case .word(let word) = try builder.build(Selection(text: text)) else { return }
+            #expect(word.language == language)
+            #expect(word.meaning.isEmpty)
+        }
+    }
+
+    @Test func savedWordKeepsItsFuriganaWithoutJapaneseDictionary() throws {
+        let saved = Word(language: "ja", headword: "話す", reading: "はなす", sentence: "お母さんと日本語で話す。")
+        let others = WordBuilder(lexicon: try TestDictionaries.LEXICON.get(), userLanguages: ["en", "pl"])
+        #expect(others.sentencePieces(of: saved) == builder.sentencePieces(of: saved))
+        #expect(others.entries(for: saved).isEmpty)
+    }
+
+    @Test func changingLanguageOfWordFromRemovedDictionaryUsesItsForm() throws {
+        let english = Word(language: "en", headword: "come", surface: "comes")
+        let others = WordBuilder(lexicon: try TestDictionaries.LEXICON.get(), userLanguages: ["ja", "pl"])
+        #expect(others.changing(english, toLanguage: "es").headword == "comes")
+    }
+
     @Test func changingLanguageKeepsCorrectedSpelling() throws {
+        let builder = WordBuilder(lexicon: try TestDictionaries.LEXICON.get(), userLanguages: ["ja", "en", "pl", "de"])
         var misread = try word("Zusammenhnag")
         misread.headword = "Zusammenhang"
         let german = builder.changing(misread, toLanguage: "de")

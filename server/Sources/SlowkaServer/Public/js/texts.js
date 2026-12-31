@@ -1,7 +1,7 @@
 import { LIMITS } from './constants.js';
 
 export const TEXTS = {
-  APP: 'Słówka',
+  APP: 'Kotobako',
   SIGN_IN: 'Zaloguj',
   EMAIL: 'E-mail',
   PASSWORD: 'Hasło',
@@ -27,6 +27,12 @@ export const TEXTS = {
   SIGN_OUT: 'Wyloguj',
   SIGNED_OUT: 'To urządzenie zostało wylogowane. Zaloguj się jeszcze raz.',
   ACCOUNT: 'Konto',
+  DICTIONARIES: 'Słowniki',
+  CHOSEN_DICTIONARIES: 'Twoje słowniki',
+  DICTIONARIES_HINT: 'Kotobako szuka słów tylko w tych słownikach. Usunięcie słownika nie usuwa zapisanych słów.',
+  ADD_DICTIONARY: 'Dodaj słownik',
+  ADD: 'Dodaj',
+  REMOVE_DICTIONARY: 'Usuń',
   DEVICES: 'Zalogowane urządzenia',
   THIS_DEVICE: 'to urządzenie',
   LAST_USED: (day) => `ostatnio ${day.toLowerCase()}`,
@@ -42,7 +48,7 @@ export const TEXTS = {
   DELETE_ACCOUNT_HINT:
     'Z serwera znikną Twoje słowa i ich kopie. Tego nie da się cofnąć. Słowa w aplikacji na Macu zostaną na Macu.',
   CONFIRM_ACCOUNT: 'Usunąć konto i wszystkie słowa z serwera?',
-  SOURCES: 'Słowniki',
+  SOURCES: 'Źródła i licencje',
   BACK: 'Wróć',
   TEXT: 'Słowo albo zdanie',
   TEXT_PLACEHOLDER: 'Wklej zdanie albo wpisz słowo',
@@ -78,7 +84,8 @@ export const TEXTS = {
   READING: 'Czytanie',
   SEARCH: 'Szukaj po słowie, czytaniu i znaczeniu',
   SEARCH_PLACEHOLDER: 'Szukaj',
-  EMPTY_LIST: 'Lista jest pusta. Wklej zdanie i kliknij w nim słowo.',
+  EMPTY_LIST:
+    'Lista jest pusta. Wklej zdanie i kliknij w nim słowo. Masz już słowa w Kotobako na Macu? Kliknij tam „Synchronizuj” i zaloguj się tym samym kontem.',
   NOTHING_FOUND: 'Nic nie znaleziono.',
   TODAY: 'Dzisiaj',
   YESTERDAY: 'Wczoraj',

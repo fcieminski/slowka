@@ -1,13 +1,13 @@
-import SlowkaApp
+import WordModel
 
 enum DEFAULTS {
     static let DATA_FOLDER = "test-data"
-    static let DICTIONARY = "Resources/dictionaries.sqlite"
+    static let DICTIONARIES = "Resources/dictionaries"
 }
 
 enum OPTIONS {
     static let DATA = "--data"
-    static let DICTIONARY = "--dictionary"
+    static let DICTIONARIES = "--dictionaries"
     static let LANGUAGES = "--languages"
     static let SENTENCE = "--sentence"
     static let POINTS = "--points"
@@ -35,8 +35,8 @@ enum TEXTS {
 
         Options of every command:
           --data <folder>            folder with the saved words, by default "\(DEFAULTS.DATA_FOLDER)" in the current folder
-          --dictionary <file>        built dictionary, by default "\(DEFAULTS.DICTIONARY)"
-          --languages <codes>        languages of the user, by default \(APP_DEFAULTS.USER_LANGUAGES.joined(separator: ","))
+          --dictionaries <folder>    built dictionaries, by default "\(DEFAULTS.DICTIONARIES)"
+          --languages <codes>        languages of the user, by default \(Languages.USUAL.joined(separator: ","))
 
         Options of word and add:
           --sentence <text>          sentence around the word

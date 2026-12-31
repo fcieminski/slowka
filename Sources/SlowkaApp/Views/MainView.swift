@@ -16,8 +16,11 @@ struct MainView: View {
             detail
         }
         .searchable(text: $model.searchText, placement: .sidebar, prompt: "Szukaj po słowie, czytaniu i znaczeniu")
-        .navigationTitle("Słówka")
-        .toolbar { ToolbarItemGroup { buttons } }
+        .navigationTitle(APP.NAME)
+        .toolbar {
+            ToolbarItem { SyncButton(sync: model.sync) }
+            ToolbarItemGroup { buttons }
+        }
         .sheet(item: $export) { ExportView(model: model, words: $0.words) }
         .opensDroppedFiles(actions.openFiles)
         .tint(COLORS.ACCENT)

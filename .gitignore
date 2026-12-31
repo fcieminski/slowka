@@ -15,4 +15,5 @@ __pycache__/
 /source-data/
 /test-data/
 /tools/.anki-test/
-/Resources/dictionaries.sqlite*
+/Resources/dictionaries*
+/Resources/dictionary-catalog.sqlite

@@ -2,14 +2,10 @@ import { api } from '../api.js';
 import { succeeds } from '../attempt.js';
 import { API, PRIVACY_PAGE, ROUTES } from '../constants.js';
 import { dayText } from '../dates.js';
-import { button, element, labelled, link } from '../dom.js';
+import { button, element, hint, labelled, link, section } from '../dom.js';
 import { emailField, labelledNewPassword, newPasswordField, passwordField } from '../fields.js';
 import { showNotice } from '../notice.js';
 import { TEXTS } from '../texts.js';
-
-const section = (title, ...nodes) => element('section', {}, element('h2', {}, title), ...nodes);
-
-const hint = (text) => element('p', { className: 'hint' }, text);
 
 function deviceRow(device) {
   async function signOut() {
@@ -86,7 +82,7 @@ export const accountView = (account, reopen) => [
   element('div', { className: 'toolbar' }, link(TEXTS.BACK, ROUTES.HOME)),
   element('h1', { tabIndex: -1 }, TEXTS.ACCOUNT),
   element('p', {}, account.email),
-  section(TEXTS.DEVICES, element('ul', { className: 'devices' }, ...account.devices.map(deviceRow))),
+  section(TEXTS.DEVICES, element('ul', { className: 'items' }, ...account.devices.map(deviceRow))),
   section(
     TEXTS.MY_WORDS,
     element('p', {}, element('a', { href: API.WORDS_FILE, download: '' }, TEXTS.DOWNLOAD)),

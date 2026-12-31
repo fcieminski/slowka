@@ -2,8 +2,7 @@ import Foundation
 import WordModel
 
 public nonisolated enum APP_DEFAULTS {
-    public static let USER_LANGUAGES = [LANGUAGE_CODES.JAPANESE, LANGUAGE_CODES.ENGLISH, LANGUAGE_CODES.POLISH]
-    public static let LEXICON_FILE = "dictionaries.sqlite"
+    public static let DICTIONARY_FOLDER = "dictionaries"
     public static let RECORDINGS_FOLDER = "recordings"
 }
 
@@ -16,6 +15,8 @@ extension AppModel {
     enum TEXTS {
         static let DAMAGED_SETTINGS =
             "Plik z ustawieniami był uszkodzony, więc wróciły ustawienia początkowe. Twoje słowa są na miejscu."
+        static let MISSING_DICTIONARIES = "Brakuje słowników: "
+        static let WHERE_TO_ADD = ". Zajrzyj do ustawień, do zakładki „Języki i głosy”."
         static let BACKUP_FAILED = "Słowa są zapisane, ale nie udało się zrobić ich kopii zapasowej. "
     }
 }

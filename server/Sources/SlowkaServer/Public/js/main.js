@@ -8,8 +8,8 @@ import { TEXTS } from './texts.js';
 import { listView } from './views/list.js';
 import { lookupView } from './views/lookup.js';
 import { accountView } from './views/account.js';
+import { dictionariesView, loadDictionaries } from './views/dictionaries.js';
 import { signInView } from './views/signIn.js';
-import { sourcesView } from './views/sources.js';
 import { wordView } from './views/word.js';
 
 const list = document.getElementById('list');
@@ -17,7 +17,12 @@ const content = document.getElementById('content');
 const lookup = lookupView();
 const doNothing = async () => {};
 const PAGES = {
-  [ROUTES.SOURCES]: { view: VIEWS.SOURCES, title: TEXTS.SOURCES, load: api.sources, nodes: sourcesView },
+  [ROUTES.DICTIONARIES]: {
+    view: VIEWS.DICTIONARIES,
+    title: TEXTS.DICTIONARIES,
+    load: loadDictionaries,
+    nodes: dictionariesView,
+  },
   [ROUTES.ACCOUNT]: { view: VIEWS.ACCOUNT, title: TEXTS.ACCOUNT, load: api.account, nodes: accountView },
 };
 let isSignedIn = false;

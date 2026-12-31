@@ -18,4 +18,4 @@ stop_when_replaced() {
 stop_when_replaced 2> /dev/null &
 
 exec lib/loader --library-path lib ./slowka-server \
-    --data ../data --dictionary dictionaries.sqlite serve --host "$IP" --port "$PORT"
+    --data ../data --dictionaries dictionaries serve --host "$IP" --port "$PORT"

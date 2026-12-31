@@ -14,7 +14,7 @@ from constants import (
     APP_START_SECONDS,
     BUILD_SCRIPT,
     MAX_SERVICE_SECONDS,
-    NETWORK_MODULE,
+    NETWORK_FILES,
     NETWORK_NAMES,
     ROOT,
     SERVICE_CALLER,
@@ -29,7 +29,7 @@ def signing():
 
 
 def service():
-    assert not running_apps(), "quit Słówka first"
+    assert not running_apps(), "quit Kotobako first"
     build_app_if_outdated()
     with tempfile.TemporaryDirectory() as folder:
         run("open", "-g", "-n", "--env", f"SLOWKA_DATA={folder}", APP)
@@ -47,10 +47,12 @@ def service():
 
 
 def offline():
-    files = [path for path in (ROOT / "Sources").rglob("*.swift") if re.search(NETWORK_NAMES, path.read_text())]
-    modules = {path.relative_to(ROOT / "Sources").parts[0] for path in files}
-    assert modules == {NETWORK_MODULE}, sorted(map(str, files))
-    return f"only the {NETWORK_MODULE} module uses the network"
+    sources = ROOT / "Sources"
+    files = {
+        str(path.relative_to(sources)) for path in sources.rglob("*.swift") if re.search(NETWORK_NAMES, path.read_text())
+    }
+    assert files == NETWORK_FILES, sorted(files)
+    return "only synchronization and adding a dictionary use the network"
 
 
 def signing_requirement_of_new_build():

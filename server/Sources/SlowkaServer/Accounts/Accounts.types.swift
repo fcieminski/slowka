@@ -45,6 +45,8 @@ struct Device: Encodable, Equatable, Sendable {
 struct AccountCard: ResponseEncodable {
     let email: String
     let devices: [Device]
+    let languages: [String]
+    let dictionaries: [String]
 }
 
 struct Visitor: Sendable {

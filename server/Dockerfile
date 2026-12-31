@@ -1,14 +1,29 @@
-FROM swift:6.4-noble AS build
+FROM swift:6.4-noble AS system
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         libmecab-dev libsqlite3-dev mecab mecab-ipadic-utf8 mecab-utils python3 \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /slowka
+
+FROM system AS dictionary-build
+COPY Package.swift .
+COPY Sources Sources
+COPY Tests Tests
+RUN swift build -c release --product build-dictionaries
+COPY --from=sources wiktionary source-data/wiktionary
+COPY --from=sources unimorph source-data/unimorph
+COPY --from=sources wikdict source-data/wikdict
+RUN .build/release/build-dictionaries
+
+FROM scratch AS dictionaries
+COPY --from=dictionary-build /slowka/Resources /
+
+FROM system AS build
 COPY . .
 RUN mkdir -p /opt/slowka \
     && python3 -I server/japanese/hiragana_words.py \
-        Resources/dictionaries.sqlite /var/lib/mecab/dic/ipadic-utf8 /opt/slowka \
-    && cp Resources/dictionaries.sqlite /opt/slowka/
+        Resources/dictionaries/ja.sqlite /var/lib/mecab/dic/ipadic-utf8 /opt/slowka \
+    && cp -r Resources/dictionaries /opt/slowka/
 ENV MECABRC=/opt/slowka/mecabrc
 
 FROM build AS test
@@ -26,7 +41,7 @@ FROM program AS package
 COPY server/alwaysdata/start /package/program/
 ARG SLOWKA_VERSION=local
 RUN cd /package/program \
-    && mv /opt/slowka/slowka-server /opt/slowka/dictionaries.sqlite /opt/slowka/hiragana.dic . \
+    && mv /opt/slowka/slowka-server /opt/slowka/dictionaries /opt/slowka/hiragana.dic . \
     && cp -rL /var/lib/mecab/dic/ipadic-utf8 ipadic \
     && printf 'dicdir = ipadic\nuserdic = hiragana.dic\n' > mecabrc \
     && mkdir lib \
@@ -55,5 +70,5 @@ ENV MECABRC=/opt/slowka/mecabrc TZ=Europe/Warsaw
 USER slowka
 VOLUME /data
 EXPOSE 4280
-ENTRYPOINT ["/opt/slowka/slowka-server", "--data", "/data", "--dictionary", "/opt/slowka/dictionaries.sqlite"]
+ENTRYPOINT ["/opt/slowka/slowka-server", "--data", "/data", "--dictionaries", "/opt/slowka/dictionaries"]
 CMD ["serve", "--host", "0.0.0.0"]

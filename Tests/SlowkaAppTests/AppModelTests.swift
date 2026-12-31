@@ -7,7 +7,7 @@ import WordModel
 
 @testable import SlowkaApp
 
-@Suite(.enabled(if: TestDictionary.IS_BUILT, "\(TestDictionary.HOW_TO_BUILD)"))
+@Suite(.enabled(if: TestDictionaries.IS_BUILT, "\(TestDictionaries.HOW_TO_BUILD)"))
 struct AppModelTests {
     private let folder = TemporaryFolder()
 
@@ -27,7 +27,8 @@ struct AppModelTests {
         model.settings.userLanguages = ["ja"]
         let names = model.otherLanguages.map(Languages.name)
         #expect(names.count == Languages.ALL.count - 1)
-        #expect(names == names.sorted())
+        #expect(names == names.sorted { $0.compare($1, locale: LOCALES.POLISH) == .orderedAscending })
+        #expect(try #require(names.firstIndex(of: "łaciński")) < #require(names.firstIndex(of: "macedoński")))
         #expect(!names.contains("japoński"))
     }
 

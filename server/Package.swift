@@ -24,7 +24,8 @@ let package = Package(
                 .product(name: "NIOCore", package: "swift-nio"),
             ],
             resources: [.copy("Public")]),
-        .executableTarget(name: "slowka-server", dependencies: ["SlowkaServer"]),
+        .executableTarget(
+            name: "slowka-server", dependencies: ["SlowkaServer", .product(name: "SlowkaCore", package: "Slowka")]),
         .testTarget(
             name: "SlowkaServerTests",
             dependencies: ["SlowkaServer", "slowka-server", .product(name: "HummingbirdTesting", package: "hummingbird")]),

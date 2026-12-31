@@ -12,7 +12,8 @@ check_format() {
 }
 
 [ -d libraries/lame ] || tools/get_lame.sh
-python3 -I tools/dictionary
+rm -f Resources/dictionary-catalog.sqlite
+xcrun swift run -c release build-dictionaries
 
 if [ $# -eq 0 ]; then
     check_format

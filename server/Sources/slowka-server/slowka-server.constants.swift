@@ -1,5 +1,6 @@
 import Foundation
 import SlowkaServer
+import WordModel
 
 let RIGHTS_CLOSED_TO_OTHERS: mode_t = 0o077
 
@@ -14,8 +15,8 @@ enum OPTIONS {
     static let HOST = "--host"
     static let PORT = "--port"
     static let DATA = "--data"
-    static let DICTIONARY = "--dictionary"
-    static let ALL: Set<String> = [HOST, PORT, DATA, DICTIONARY]
+    static let DICTIONARIES = "--dictionaries"
+    static let ALL: Set<String> = [HOST, PORT, DATA, DICTIONARIES]
 }
 
 enum HOSTS {
@@ -30,7 +31,7 @@ enum TEXTS {
           code <e-mail>       tworzy jednorazowy kod do założenia konta albo ustawienia nowego hasła
           sign-out <e-mail>   wylogowuje tę osobę ze wszystkich urządzeń
           backup > <plik>     zapisuje konta i słowa wszystkich osób do jednego pliku .tar.gz
-        Opcje: --host <adres> --port <numer> --data <folder> --dictionary <plik>
+        Opcje: --host <adres> --port <numer> --data <folder> --dictionaries <folder>
         """
-    static let STARTED = "Słówka działają pod adresem"
+    static let STARTED = "\(APP.NAME) działa pod adresem"
 }

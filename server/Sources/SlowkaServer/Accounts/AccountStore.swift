@@ -52,6 +52,18 @@ public final class AccountStore: Sendable {
         try database.query(ACCOUNT_QUERIES.ACCOUNT_BY_ID, [.text(id)], Account.init).first
     }
 
+    func languages(of accountID: String) throws -> [String] {
+        let saved = try database.query(ACCOUNT_QUERIES.FIND_LANGUAGES, [.text(accountID)]) { $0.text(0) }.first
+        return saved?.components(separatedBy: Self.LANGUAGE_SEPARATOR) ?? Languages.USUAL
+    }
+
+    func changeLanguages(of accountID: String, _ change: ([String]) throws -> [String]) throws {
+        try database.transaction {
+            let changed = try change(languages(of: accountID)).joined(separator: Self.LANGUAGE_SEPARATOR)
+            try database.run(ACCOUNT_QUERIES.SET_LANGUAGES, [.text(accountID), .text(changed)])
+        }
+    }
+
     func accepts(code: String, for email: Email, now: Date = Date()) throws -> Bool {
         let values: [SQLValue] = [.text(email.text), .text(Secret.codeHash(code)), .date(now)]
         return try !database.query(ACCOUNT_QUERIES.FIND_CODE, values) { $0.text(0) }.isEmpty

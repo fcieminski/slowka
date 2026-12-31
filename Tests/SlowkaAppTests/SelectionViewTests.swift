@@ -6,7 +6,7 @@ import WordModel
 @testable import SlowkaApp
 
 extension TypingTests {
-    @Suite(.enabled(if: TestDictionary.IS_BUILT, "\(TestDictionary.HOW_TO_BUILD)"))
+    @Suite(.enabled(if: TestDictionaries.IS_BUILT, "\(TestDictionaries.HOW_TO_BUILD)"))
     struct SelectionViewTests {
         private let folder = TemporaryFolder()
 

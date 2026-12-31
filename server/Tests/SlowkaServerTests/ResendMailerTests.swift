@@ -8,7 +8,7 @@ import Testing
 @testable import SlowkaServer
 
 @Suite struct ResendMailerTests {
-    let mail = Mail(from: "Słówka <a@example.com>", to: "b@example.com", replyTo: "c@example.com", subject: "Kod", text: "żółw")
+    let mail = Mail(from: "Kotobako <a@example.com>", to: "b@example.com", replyTo: "c@example.com", subject: "Kod", text: "żółw")
 
     private func send(answering status: HTTPResponse.Status) async throws -> (Request, [String: String])? {
         let received = Mutex<(Request, [String: String])?>(nil)

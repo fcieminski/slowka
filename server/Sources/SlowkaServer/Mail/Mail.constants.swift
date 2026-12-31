@@ -1,4 +1,5 @@
 import Foundation
+import WordModel
 
 extension ResendMailer {
     static let ADDRESS = URL(string: "https://api.resend.com/emails")!
@@ -7,8 +8,8 @@ extension ResendMailer {
 }
 
 enum MAIL_TEXTS {
-    static let SENDER_NAME = "Słówka"
-    static let NEW_ACCOUNT = Letter(subject: "Kod do założenia konta w Słówkach") { code, website in
+    static let SENDER_NAME = APP.NAME
+    static let NEW_ACCOUNT = Letter(subject: "Kod do założenia konta w \(APP.NAME)") { code, website in
         """
         Twój kod: \(code)
 
@@ -19,7 +20,7 @@ enum MAIL_TEXTS {
         """
     }
 
-    static let NEW_PASSWORD = Letter(subject: "Kod do nowego hasła w Słówkach") { code, website in
+    static let NEW_PASSWORD = Letter(subject: "Kod do nowego hasła w \(APP.NAME)") { code, website in
         """
         Twój kod: \(code)
 

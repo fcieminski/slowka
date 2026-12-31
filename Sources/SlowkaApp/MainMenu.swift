@@ -1,4 +1,5 @@
 import AppKit
+import WordModel
 
 enum MainMenu {
     static func make(target: AppDelegate) -> NSMenu {
@@ -35,14 +36,14 @@ enum MainMenu {
 
     private static func appMenu(target: AppDelegate) -> NSMenu {
         menu(
-            "Słówka",
+            APP.NAME,
             [
-                item("O programie Słówka", #selector(NSApplication.orderFrontStandardAboutPanel(_:))),
+                item("O programie \(APP.NAME)", #selector(NSApplication.orderFrontStandardAboutPanel(_:))),
                 .separator(),
                 item("Ustawienia…", #selector(AppDelegate.showSettings), key: ",", target: target),
                 .separator(),
-                item("Ukryj Słówka", #selector(NSApplication.hide(_:)), key: "h"),
-                item("Zakończ Słówka", #selector(NSApplication.terminate(_:)), key: "q"),
+                item("Ukryj \(APP.NAME)", #selector(NSApplication.hide(_:)), key: "h"),
+                item("Zakończ \(APP.NAME)", #selector(NSApplication.terminate(_:)), key: "q"),
             ])
     }
 

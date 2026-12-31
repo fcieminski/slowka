@@ -26,8 +26,8 @@ jobs:
           ref: main
           fetch-depth: 0
           persist-credentials: false
-      - name: Download the dictionary
-        run: tools/get_dictionary.sh
+      - name: Build the dictionaries
+        run: tools/get_dictionaries.sh
       - name: Test the website
         run: node --test 'server/Tests/website/*.test.mjs'
       - name: Test the program on Linux

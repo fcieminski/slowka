@@ -5,12 +5,15 @@ import WordModel
 
 @testable import Lexicon
 
-@Suite(.enabled(if: TestDictionary.IS_BUILT, "\(TestDictionary.HOW_TO_BUILD)"))
+@Suite(.enabled(if: TestDictionaries.IS_BUILT, "\(TestDictionaries.HOW_TO_BUILD)"))
 struct LexiconTests {
-    private static let LEXICON = Result { try Lexicon(path: TestDictionary.PATH) }
     private let lexicon: Lexicon
 
-    init() throws { lexicon = try Self.LEXICON.get() }
+    init() throws { lexicon = try TestDictionaries.LEXICON.get() }
+
+    private func languages(containing form: String) -> Set<String> {
+        lexicon.languages(containing: form, among: ["ja", "en", "pl", "de"])
+    }
 
     @Test(arguments: [
         ("秋", "秋", "あき", "jesień"), ("頭", "頭", "あたま", "głowa"), ("辛い", "辛い", "からい", "ostry"),
@@ -45,7 +48,31 @@ struct LexiconTests {
     func inflectedFormLeadsToItsHeadword(language: String, form: String, headword: String) {
         #expect(lexicon.entries(for: form, language: language).contains { $0.headword == headword })
         #expect(lexicon.contains(form, language: language))
-        #expect(lexicon.languages(containing: form).contains(language))
+        #expect(languages(containing: form).contains(language))
+    }
+
+    @Test(arguments: [("sv", "modern", "nowoczesny"), ("it", "uso", "użycie"), ("nl", "open", "otwarty"), ("tr", "dal", "gałąź")])
+    func headwordComesBeforeInflectedFormOfOtherWord(language: String, form: String, meaning: String) throws {
+        let best = try #require(lexicon.entries(for: form, language: language).first)
+        #expect(best.headword == form)
+        #expect(best.senses.joined().contains(meaning))
+    }
+
+    @Test func verbFormsAreNotGivenToNounWithTheSameSpelling() {
+        #expect(!lexicon.entries(for: "schopt", language: "nl").contains { $0.partOfSpeech == "rzeczownik" })
+    }
+
+    @Test(arguments: [("İyi", "iyi"), ("İnsan", "insan"), ("İstanbul", "İstanbul"), ("Isı", "ısı"), ("Işığı", "ışık")])
+    func turkishCapitalWithDotIsRecognized(form: String, headword: String) {
+        #expect(lexicon.entries(for: form, language: "tr").first?.headword == headword)
+    }
+
+    @Test(arguments: [
+        ("hermanas", "hermana"), ("chicos", "chico"), ("hijas", "hija"), ("yeguas", "yegua"), ("graves", "grave"),
+        ("impacientes", "impaciente"), ("puedo", "poder"),
+    ])
+    func spanishFormLeadsToItsHeadword(form: String, headword: String) {
+        #expect(lexicon.entries(for: form, language: "es").first?.headword == headword)
     }
 
     @Test(arguments: [
@@ -83,13 +110,13 @@ struct LexiconTests {
 
     @Test func namesAndAbbreviationsCountOnlyInTheirOwnCase() {
         for word in ["who", "new", "now", "her", "got"] {
-            #expect(!lexicon.languages(containing: word).contains("pl"))
+            #expect(!languages(containing: word).contains("pl"))
         }
         for word in ["nas", "tobie", "herbie", "po"] {
-            #expect(!lexicon.languages(containing: word).contains("en"))
+            #expect(!languages(containing: word).contains("en"))
         }
-        #expect(lexicon.languages(containing: "monday") == ["en"])
-        #expect(lexicon.languages(containing: "WHO").isSuperset(of: ["en", "pl"]))
+        #expect(languages(containing: "monday") == ["en"])
+        #expect(languages(containing: "WHO").isSuperset(of: ["en", "pl"]))
     }
 
     @Test func everydaySentenceUsuallyTellsPartOfSpeech() {
@@ -135,11 +162,12 @@ struct LexiconTests {
     @Test func unknownWordHasNoEntries() {
         #expect(lexicon.entries(for: "xqzwv", language: "en").isEmpty)
         #expect(!lexicon.contains("xqzwv", language: "en"))
-        #expect(lexicon.languages(containing: "xqzwv").isEmpty)
+        #expect(languages(containing: "xqzwv").isEmpty)
     }
 
     @Test func sourcesHaveLicenses() {
-        #expect(lexicon.sources.map(\.name) == ["Słownik japońsko-polski", "Polski Wikisłownik"])
+        let names = Set(lexicon.sources.map(\.name))
+        #expect(names == ["Słownik japońsko-polski", "Polski Wikisłownik", "Odmiana słów UniMorph", "WikDict"])
         #expect(lexicon.sources.allSatisfy { $0.license.contains("CC BY") && $0.url.hasPrefix("https://") })
     }
 }
@@ -147,23 +175,29 @@ struct LexiconTests {
 struct LexiconFileTests {
     private let folder = TemporaryFolder()
 
-    private func file(_ statements: String) throws -> String {
-        let path = folder.url.appending(path: "dictionary.sqlite").path
-        try Database(path: path).execute(statements)
-        return path
+    private func file(_ statements: String) throws -> URL {
+        let file = folder.url.appending(path: "en.sqlite")
+        try Database(path: file.path).execute(statements)
+        return file
     }
 
-    @Test(arguments: ["PRAGMA user_version = 1", "PRAGMA user_version = 2", "CREATE TABLE entry (id INTEGER)"])
+    @Test(arguments: ["PRAGMA user_version = 2", "PRAGMA user_version = 3", "CREATE TABLE entry (id INTEGER)"])
     func dictionaryFromAnotherVersionIsRefused(statements: String) throws {
-        let path = try file(statements)
-        let error = #expect(throws: LexiconFileError.self) { try Lexicon(path: path) }
-        #expect(error?.localizedDescription.contains(path) == true)
+        let file = try file(statements)
+        #expect(!Lexicon.canRead(file))
+        let error = #expect(throws: LexiconFileError.self) { try Lexicon(folder: folder.url) }
+        #expect(error?.localizedDescription.contains(file.lastPathComponent) == true)
         #expect(error?.localizedDescription.contains("./build.sh") == true)
     }
 
     @Test func fileThatIsNotDictionaryIsRefused() throws {
-        let url = folder.url.appending(path: "notes.sqlite")
-        try Data(String(repeating: "To nie jest słownik. ", count: 100).utf8).write(to: url)
-        #expect(throws: LexiconFileError.self) { try Lexicon(path: url.path) }
+        let file = folder.url.appending(path: "en.sqlite")
+        try Data(String(repeating: "To nie jest słownik. ", count: 100).utf8).write(to: file)
+        #expect(!Lexicon.canRead(file))
+        #expect(throws: LexiconFileError.self) { try Lexicon(files: [file]) }
+    }
+
+    @Test func folderWithoutDictionariesIsRefused() {
+        #expect(throws: LexiconFileError.self) { try Lexicon(folder: folder.url) }
     }
 }

@@ -9,6 +9,9 @@ enum ACCOUNT_QUERIES {
             id TEXT PRIMARY KEY, token_hash TEXT NOT NULL UNIQUE,
             account_id TEXT NOT NULL REFERENCES account (id) ON DELETE CASCADE, device TEXT NOT NULL, last_used_at REAL NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS chosen_dictionaries (
+            account_id TEXT PRIMARY KEY REFERENCES account (id) ON DELETE CASCADE, languages TEXT NOT NULL
+        );
         PRAGMA journal_mode = WAL;
         PRAGMA foreign_keys = ON;
         """
@@ -26,6 +29,9 @@ enum ACCOUNT_QUERIES {
     static let DELETE_ACCOUNT = "DELETE FROM account WHERE id = ?"
     static let SIGN_EVERYONE_OUT = "DELETE FROM session; DELETE FROM entry_code; VACUUM;"
     static let EMPTY_JOURNAL = "PRAGMA wal_checkpoint(TRUNCATE)"
+
+    static let FIND_LANGUAGES = "SELECT languages FROM chosen_dictionaries WHERE account_id = ?"
+    static let SET_LANGUAGES = "INSERT OR REPLACE INTO chosen_dictionaries (account_id, languages) VALUES (?, ?)"
 
     static let SET_CODE = "INSERT OR REPLACE INTO entry_code (email, hash, expires_at) VALUES (?, ?, ?)"
     static let FIND_CODE = "SELECT email FROM entry_code WHERE email = ? AND hash = ? AND expires_at > ?"

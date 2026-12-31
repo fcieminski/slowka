@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>pl</string>
 	<key>CFBundleDisplayName</key>
-	<string>Słówka</string>
+	<string>Kotobako</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -31,13 +31,13 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Słówka</string>
+	<string>Kotobako</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
+	<string>1.1</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>2</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>26.0</string>
 	<key>LSUIElement</key>
@@ -48,7 +48,7 @@
 		<true/>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Słówka łączą się z Twoim serwerem Słówek, żeby lista słów była taka sama na wszystkich urządzeniach.</string>
+	<string>Kotobako łączy się z Twoim serwerem, żeby lista słów była taka sama na wszystkich urządzeniach.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Słownik japońsko-polski: Fryderyk Mazurek, CC BY-NC-SA 4.0. Polski Wikisłownik, CC BY-SA 4.0. MP3: LAME, LGPL.</string>
 	<key>NSServices</key>
@@ -62,7 +62,7 @@
 			<key>NSMenuItem</key>
 			<dict>
 				<key>default</key>
-				<string>Dodaj do Słówek</string>
+				<string>Dodaj do Kotobako</string>
 			</dict>
 			<key>NSMessage</key>
 			<string>addSelection</string>
@@ -80,7 +80,7 @@
 			<key>NSMenuItem</key>
 			<dict>
 				<key>default</key>
-				<string>Czytaj obraz w Słówkach</string>
+				<string>Czytaj obraz w Kotobako</string>
 			</dict>
 			<key>NSMessage</key>
 			<string>readImages</string>

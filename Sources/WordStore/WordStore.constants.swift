@@ -1,4 +1,5 @@
 import Foundation
+import WordModel
 
 enum CHANGE_TIME {
     static let STEP_IN_SECONDS = 0.001
@@ -21,7 +22,7 @@ extension WordStoreError {
             a aplikacja zacznie z pustym słownikiem.
             """
         static let UNAVAILABLE = """
-            Sprawdź, czy na dysku jest wolne miejsce i czy pliku nie używa inny program. Potem uruchom Słówka jeszcze raz.
+            Sprawdź, czy na dysku jest wolne miejsce i czy pliku nie używa inny program. Potem uruchom \(APP.NAME) jeszcze raz.
             """
     }
 }

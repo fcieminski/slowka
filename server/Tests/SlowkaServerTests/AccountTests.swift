@@ -16,6 +16,8 @@ import WordModel
         }
         let email: String
         let devices: [Device]
+        let languages: [String]
+        let dictionaries: [String]
     }
 
     let folder = TestFolder()
@@ -166,6 +168,66 @@ import WordModel
             browser = browser.with(try await signIn(browser))
             #expect(try await browser.send(.get, "/api/account").json(Card.self).devices.map(\.name) == [name])
         }
+    }
+
+    @Test func everyAccountChoosesItsDictionaries() async throws {
+        struct Reply: Decodable {
+            struct Card: Decodable { let word: Word }
+            let card: Card
+        }
+        let (mine, other) = (try await server.token(), try await server.token(of: TEST_ACCOUNT.OTHER_EMAIL))
+        try await test { browser in
+            func language(_ token: String) async throws -> String {
+                let reply = try await browser.with(token: token).send(.post, "/api/lookup", ["text": "madrugada"])
+                return try reply.json(Reply.self).card.word.language
+            }
+            let account = try await browser.with(token: mine).send(.get, "/api/account").json(Card.self)
+            #expect(account.languages == ["ja", "en", "pl"])
+            #expect(account.dictionaries.contains("es"))
+            for (method, language) in [(HTTPRequest.Method.put, "es"), (.put, "es"), (.delete, "pl"), (.delete, "pl")] {
+                let reply = try await browser.with(token: mine).send(method, "/api/account/languages/\(language)")
+                #expect(reply.status == .noContent)
+            }
+            let changed = try await browser.with(token: mine).send(.get, "/api/account").json(Card.self)
+            #expect(changed.languages == ["ja", "en", "es"])
+            #expect(try await language(mine) == "es")
+            #expect(try await language(other) != "es")
+        }
+    }
+
+    @Test(arguments: ["xx", "en,es"])
+    func unknownDictionaryIsRejected(_ language: String) async throws {
+        let token = try await server.token()
+        try await test { browser in
+            let browser = browser.with(token: token)
+            let reply = try await browser.send(.put, "/api/account/languages/\(language)")
+            #expect(reply.status == .unprocessableContent)
+            #expect(try await browser.send(.get, "/api/account").json(Card.self).languages == ["ja", "en", "pl"])
+        }
+    }
+
+    @Test func lastDictionaryStays() async throws {
+        let token = try await server.token()
+        try await test { browser in
+            let browser = browser.with(token: token)
+            for (language, status) in [("ja", HTTPResponse.Status.noContent), ("pl", .noContent), ("en", .unprocessableContent)] {
+                let reply = try await browser.send(.delete, "/api/account/languages/\(language)")
+                #expect(reply.status == status)
+            }
+            #expect(try await browser.send(.get, "/api/account").json(Card.self).languages == ["en"])
+        }
+    }
+
+    @Test func dictionaryMissingFromServerDoesNotBlockOthers() async throws {
+        let id = try await server.account().id
+        let all = ChosenDictionaries(store: server.accounts.store, available: ["ja", "en", "pl", "es", "de"])
+        try all.add("es", to: id)
+        let withoutSpanish = ChosenDictionaries(store: server.accounts.store, available: ["ja", "en", "pl", "de"])
+        #expect(try withoutSpanish.languages(of: id) == ["ja", "en", "pl"])
+        for language in ["ja", "en", "pl"] { try all.remove(language, from: id) }
+        #expect(try withoutSpanish.languages(of: id) == ["ja", "en", "pl"])
+        try withoutSpanish.add("de", to: id)
+        #expect(try withoutSpanish.languages(of: id) == ["ja", "en", "pl", "de"])
     }
 
     @Test func deletedAccountDisappearsWithWords() async throws {

@@ -83,8 +83,8 @@ export function listView({ signOut }) {
     element(
       'footer',
       {},
+      link(TEXTS.DICTIONARIES, ROUTES.DICTIONARIES),
       link(TEXTS.ACCOUNT, ROUTES.ACCOUNT),
-      link(TEXTS.SOURCES, ROUTES.SOURCES),
       button(TEXTS.SIGN_OUT, signOut, 'plain'),
     ),
   ];

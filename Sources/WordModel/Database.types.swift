@@ -17,6 +17,7 @@ public enum SQLValue: Sendable {
     case text(String)
     case integer(Int64)
     case real(Double)
+    case null
 }
 
 extension Database {

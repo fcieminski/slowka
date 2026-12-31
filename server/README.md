@@ -1,12 +1,12 @@
-# Słówka: serwer i strona
+# Kotobako: serwer i strona
 
-Strona do dodawania i przeglądania słów w przeglądarce, także w telefonie. Wklejasz zdanie, klikasz w nim słowo i je zapisujesz. Serwer używa tego samego słownika i tych samych reguł co aplikacja na Maca. Zna japoński i angielski.
+Strona do dodawania i przeglądania słów w przeglądarce, także w telefonie. Wklejasz zdanie, klikasz w nim słowo i je zapisujesz. Serwer używa tych samych słowników i reguł co aplikacja na Maca. Każda osoba wybiera w zakładce „Słowniki”, w których szukać słów. Na początku są to japoński, angielski i polski.
 
 Listę możesz połączyć z aplikacją na Maca. Do Anki eksportuje tylko aplikacja.
 
 ## Uruchamianie
 
-Potrzebny jest Mac przygotowany tak jak do budowania aplikacji, z gotowym plikiem `Resources/dictionaries.sqlite`. Przy pierwszym uruchomieniu pobierają się z GitHuba biblioteki serwera (około 200 MB).
+Potrzebny jest Mac przygotowany tak jak do budowania aplikacji, z gotowymi słownikami w folderze `Resources/dictionaries`. Przy pierwszym uruchomieniu pobierają się z GitHuba biblioteki serwera (około 200 MB).
 
     ./server/run.sh
 
@@ -22,11 +22,9 @@ Na Linuksie serwer działa w Dockerze. Na Ubuntu 24.04 zainstalujesz go tak:
 
 Ostatnie polecenie pozwala Ci używać Dockera bez `sudo`, a więc daje temu kontu pełną władzę nad komputerem. Zadziała po ponownym zalogowaniu. Potem sklonuj repozytorium do folderu `slowka` i uruchamiaj w nim wszystkie następne polecenia.
 
-Najpierw pobierz bazę słowników (165 MB). Skrypt wyjmuje ją z gotowej aplikacji na Maca:
+Najpierw przygotuj słowniki. Skrypt pobiera dane Wikisłownika, UniMorph i WikDict (około 300 MB), składa z nich słowniki w Dockerze i dokłada japoński, angielski i polski z gotowej aplikacji. Potrzebuje około 4 GB pamięci:
 
-    ./tools/get_dictionary.sh
-
-Możesz też złożyć ją z najnowszych plików słowników według [głównej instrukcji](../README.md), poleceniem `python3 -I tools/dictionary`. Potrzebuje ono Pythona 3 i około 4 GB pamięci.
+    tools/get_dictionaries.sh
 
 Potem zbuduj i uruchom serwer. Działa to na procesorach ARM oraz Intel i AMD. Za pierwszym razem pobierają się obrazy Swifta i Ubuntu (około 1,4 GB) oraz biblioteki serwera, a samo budowanie potrzebuje około 2,5 GB pamięci.
 
@@ -95,8 +93,9 @@ Po każdej zmianie pliku uruchom `docker compose -f server/compose.yaml up --det
 
 Port 4280 zostaw dostępny tylko na tym samym komputerze, tak jak jest w `compose.yaml`. Kto łączy się z nim bezpośrednio, może podać się za dowolny adres i obejść ograniczenia prób.
 
-Raz w miesiącu, a także po każdej zmianie w plikach programu, zaktualizuj serwer. Konta i słowa zostają, a strona nie działa przez kilka sekund:
+Raz w miesiącu, a także po każdej zmianie w plikach programu, zaktualizuj serwer. Pierwsze polecenie przygotowuje aktualne słowniki. Konta i słowa zostają, a strona nie działa przez kilka sekund:
 
+    tools/get_dictionaries.sh
     docker compose -f server/compose.yaml build --pull
     docker compose -f server/compose.yaml pull caddy
     docker compose -f server/compose.yaml up --detach --force-recreate
@@ -121,7 +120,7 @@ Kopię możesz też zrobić w każdej chwili poleceniem na serwerze. Nie trzeba 
 
 ### Powrót do kopii na nowym serwerze
 
-1. Przygotuj Dockera, program i plik `Resources/dictionaries.sqlite` tak, jak opisuje część [Linux](#linux), ale jeszcze nie uruchamiaj serwera. Utwórz plik `server/.env` z ustawieniami z części [Strona w internecie](#strona-w-internecie), bo nie ma go w kopii. Ustaw w domenie adres nowego serwera, otwórz na nim porty 80 i 443 i poczekaj, aż domena zacznie na niego wskazywać.
+1. Przygotuj Dockera, program i słowniki tak, jak opisuje część [Linux](#linux), ale jeszcze nie uruchamiaj serwera. Utwórz plik `server/.env` z ustawieniami z części [Strona w internecie](#strona-w-internecie), bo nie ma go w kopii. Ustaw w domenie adres nowego serwera, otwórz na nim porty 80 i 443 i poczekaj, aż domena zacznie na niego wskazywać.
 2. Na Macu wyślij najnowszą kopię na serwer. Wstaw datę z nazwy pliku:
 
         scp ~/Library/Application\ Support/Slowka\ Server/backups/slowka-2026-12-29.tar.gz ubuntu@slowka.example.pl:slowka/slowka.tar.gz
@@ -184,7 +183,7 @@ Serwer wypisze adres, który wpisujesz w telefonie, na przykład `http://192.168
 
 ## Aplikacja na Maca
 
-W aplikacji otwórz Ustawienia › Synchronizacja, wpisz ten sam e-mail i hasło co na stronie i kliknij „Połącz”. Adres `http://localhost:4280` jest już wpisany i pasuje, gdy serwer działa na tym samym Macu. Od tej chwili zmiany przechodzą w obie strony: z Maca po sekundzie, na Maca najpóźniej po minucie. Gdy serwer nie działa, aplikacja zbiera zmiany i wysyła je później.
+W aplikacji otwórz Ustawienia › Synchronizacja, wpisz ten sam e-mail i hasło co na stronie i kliknij „Połącz”. W polu z adresem zastąp podpowiedź adresem swojego serwera, a gdy działa on na tym samym Macu, wpisz `http://localhost:4280`. Od tej chwili zmiany przechodzą w obie strony: z Maca po sekundzie, na Maca najpóźniej po minucie. Gdy serwer nie działa, aplikacja zbiera zmiany i wysyła je później.
 
 ## Dane
 

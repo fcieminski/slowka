@@ -26,6 +26,12 @@ struct NoticeView: View {
         .modifier(FloatingCard(width: LAYOUT.WIDTH))
     }
 
+    private func missingMeaning(of word: Word) -> String {
+        model.hasDictionary(word.language) || !model.dictionaries.canAdd(word.language)
+            ? "Nie ma w słowniku. Wpisz znaczenie w oknie \(APP.NAME)."
+            : "Nie masz słownika: \(Languages.name(word.language)). Dodasz go w oknie \(APP.NAME)."
+    }
+
     private func current(_ announced: Word) -> Word { model.word(announced.id) ?? announced }
 
     private func header(@ViewBuilder _ content: () -> some View) -> some View {
@@ -47,7 +53,7 @@ struct NoticeView: View {
                     .foregroundStyle(.secondary)
             }
             RubyText(word: word, size: LAYOUT.HEADWORD_FONT_SIZE)
-            Text(word.meaning.isEmpty ? "Nie ma w słowniku. Wpisz znaczenie w oknie Słówek." : word.meaning)
+            Text(word.meaning.isEmpty ? missingMeaning(of: word) : word.meaning)
                 .lineLimit(LAYOUT.MAX_MEANING_LINES)
                 .foregroundStyle(word.meaning.isEmpty ? .secondary : .primary)
             HStack {

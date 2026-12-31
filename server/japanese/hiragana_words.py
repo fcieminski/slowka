@@ -13,7 +13,7 @@ HIRAGANA_WORD = re.compile(r"[ぁ-んー]{2,}")
 FROM_HIRAGANA_TO_KATAKANA = {code: code + 0x60 for code in range(ord("ぁ"), ord("ゖ") + 1)}
 COMMON_WORDS = """
     SELECT headword, reading FROM entry
-    WHERE language = 'ja' AND priority <= ?
+    WHERE priority <= ?
     ORDER BY priority, id
 """
 KNOWN_WORD = r"%phl\t%phr\t%c\t%H"
@@ -67,12 +67,11 @@ def write_word_list(entries, mecab_words, word_list):
 
 def main(dictionary, mecab_words, folder):
     entries = hiragana_entries(dictionary, mecab_words)
-    settings = [f"dicdir = {mecab_words}"]
-    if entries:
-        word_list = Path(folder, WORD_LIST)
-        write_word_list(entries, mecab_words, word_list)
-        settings.append(f"userdic = {word_list}")
-    Path(folder, SETTINGS).write_text("".join(f"{line}\n" for line in settings), encoding="utf-8")
+    if not entries:
+        sys.exit("The Japanese dictionary is too small. Prepare the dictionaries with tools/get_dictionaries.sh.")
+    word_list = Path(folder, WORD_LIST)
+    write_word_list(entries, mecab_words, word_list)
+    Path(folder, SETTINGS).write_text(f"dicdir = {mecab_words}\nuserdic = {word_list}\n", encoding="utf-8")
     print(f"{len(entries)} hiragana words")
 
 

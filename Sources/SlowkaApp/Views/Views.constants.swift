@@ -1,5 +1,6 @@
 import SwiftUI
 import UniformTypeIdentifiers
+import WordModel
 
 enum COLORS {
     static let ACCENT_ON_LIGHT = NSColor(red: 0.18, green: 0.27, blue: 0.62, alpha: 1)
@@ -29,7 +30,7 @@ enum SENTENCE_FONT_SIZE {
 extension MainView {
     enum LAYOUT {
         static let INITIAL_SIZE = CGSize(width: 960, height: 640)
-        static let MIN_SIZE = CGSize(width: 760, height: 480)
+        static let MIN_SIZE = CGSize(width: 800, height: 480)
         static let MIN_LIST_WIDTH: CGFloat = 260
         static let IDEAL_LIST_WIDTH: CGFloat = 320
         static let MAX_LIST_WIDTH: CGFloat = 440
@@ -39,6 +40,48 @@ extension MainView {
 extension SettingsView {
     enum LAYOUT {
         static let SIZE = CGSize(width: 700, height: 460)
+    }
+}
+
+extension LanguageSettings {
+    enum TEXTS {
+        static let ONLY_THESE = """
+            \(APP.NAME) szuka słów tylko w tych słownikach. Usunięcie słownika nie usuwa zapisanych słów.
+            """
+        static let NOT_INSTALLED = "słownik niepobrany"
+        static let NOT_AVAILABLE = "nie ma takiego słownika"
+    }
+}
+
+extension DictionaryPicker {
+    enum LAYOUT {
+        static let SIZE = CGSize(width: 420, height: 460)
+        static let BUTTON_WIDTH: CGFloat = 60
+    }
+
+    enum TEXTS {
+        static let EXPLANATION = """
+            Słownik powstanie z najnowszych danych Wikisłownika. Pobierze się raz i będzie działał bez internetu.
+            """
+        static let INSTALLED = "na tym Macu"
+    }
+}
+
+extension SyncButton {
+    enum ICONS {
+        static let USUAL = "arrow.triangle.2.circlepath"
+        static let PROBLEM = "exclamationmark.arrow.triangle.2.circlepath"
+    }
+
+    enum TEXTS {
+        static let CONNECTED = "Wyślij zmiany na stronę i pobierz z niej nowe"
+        static let NOT_CONNECTED = "Połącz ze stroną, żeby mieć te same słowa w telefonie"
+    }
+}
+
+extension SyncDetails {
+    enum LAYOUT {
+        static let WIDTH: CGFloat = 480
     }
 }
 
@@ -98,7 +141,7 @@ extension ExportView {
     }
 
     enum PACKAGE {
-        static let FILE_NAME = "Słówka.apkg"
+        static let FILE_NAME = "\(APP.NAME).apkg"
         static let FILE_TYPE = UTType(filenameExtension: "apkg", conformingTo: .data)!
     }
 }

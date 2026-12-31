@@ -27,6 +27,6 @@
 		response_buffers 128KiB
 	}
 	handle_errors 502 {
-		respond "Słówka na chwilę się zatrzymały. Odśwież stronę za minutę."
+		respond "Kotobako na chwilę się zatrzymało. Odśwież stronę za minutę."
 	}
 }

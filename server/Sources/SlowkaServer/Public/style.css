@@ -76,6 +76,7 @@ rt {
 
 button,
 input,
+select,
 textarea {
   font: inherit;
   color: inherit;
@@ -121,11 +122,22 @@ button {
   cursor: pointer;
 }
 
+select {
+  justify-self: start;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--corner);
+  background: var(--field);
+}
+
 button:hover {
   background: var(--hover);
 }
 
 button:focus-visible,
+select:focus-visible,
 a:focus-visible,
 summary:focus-visible {
   outline: 2px solid var(--accent);
@@ -198,13 +210,13 @@ button.plain {
   width: auto;
 }
 
-.devices {
+.items {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.devices li {
+.items li {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -213,7 +225,7 @@ button.plain {
   border-bottom: 1px solid var(--line);
 }
 
-.devices button {
+.items button {
   margin-left: auto;
 }
 
@@ -364,6 +376,10 @@ summary {
 
 details form {
   margin-top: 12px;
+}
+
+details section {
+  margin-top: 16px;
 }
 
 form > button {
@@ -524,7 +540,7 @@ aside footer {
   }
 
   body[data-view='word'] aside,
-  body[data-view='sources'] aside,
+  body[data-view='dictionaries'] aside,
   body[data-view='account'] aside {
     display: none;
   }

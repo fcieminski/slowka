@@ -33,7 +33,7 @@ import Testing
         try await test(website: TEST_WEBSITE.website()) { [mailer] _, browser in
             #expect(try await askForCode(browser, " ALA@example.com ").status == .noContent)
             let mail = try #require(mailer.mails.first)
-            #expect(mail.from == "Słówka <\(TEST_WEBSITE.SENDER)>" && mail.to == TEST_ACCOUNT.EMAIL)
+            #expect(mail.from == "Kotobako <\(TEST_WEBSITE.SENDER)>" && mail.to == TEST_ACCOUNT.EMAIL)
             #expect(mail.replyTo == TEST_WEBSITE.CONTACT && mail.subject == MAIL_TEXTS.NEW_ACCOUNT.subject)
             #expect(mail.text.contains(TEST_WEBSITE.ADDRESS))
             let body = ["email": TEST_ACCOUNT.EMAIL, "code": try #require(mail.code), "password": TEST_ACCOUNT.PASSWORD]

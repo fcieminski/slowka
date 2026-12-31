@@ -5,8 +5,8 @@ struct SourceSettings: View {
 
     var body: some View {
         Form {
-            Section("Słowniki wbudowane w aplikację") {
-                ForEach(model.lexicon.sources, id: \.self) { source in
+            Section("Słowniki") {
+                ForEach(model.dictionaries.lexicon.sources, id: \.self) { source in
                     VStack(alignment: .leading, spacing: 3) {
                         Text(source.name)
                         Text("\(source.license). Dane przetworzone i skrócone, pobrane \(source.downloadedOn).")

@@ -3,23 +3,19 @@ import SwiftUI
 import WordModel
 
 struct LanguageSettings: View {
-    @Bindable var model: AppModel
+    let model: AppModel
     @State private var voiceListChanges = 0
+    @State private var isAddingDictionary = false
 
     var body: some View {
         Form {
             Section {
                 ForEach(model.settings.userLanguages, id: \.self, content: row)
-                Menu("Dodaj język") {
-                    ForEach(model.otherLanguages, id: \.self) { code in
-                        Button(Languages.title(code)) { model.settings.userLanguages.append(code) }
-                    }
-                }
-                .fixedSize()
+                Button("Dodaj słownik…") { isAddingDictionary = true }
             } header: {
-                Text("Języki, z których zapisujesz słowa")
+                Text("Twoje słowniki")
             } footer: {
-                Text("Gdy słowo pasuje do kilku języków, wygrywa język z tej listy.")
+                Text(TEXTS.ONLY_THESE)
                     .foregroundStyle(.secondary)
             }
             Section {
@@ -34,6 +30,7 @@ struct LanguageSettings: View {
             }
         }
         .formStyle(.grouped)
+        .sheet(isPresented: $isAddingDictionary) { DictionaryPicker(model: model) }
         .onReceive(NotificationCenter.default.publisher(for: AVSpeechSynthesizer.availableVoicesDidChangeNotification)) { _ in
             voiceListChanges += 1
         }
@@ -43,13 +40,19 @@ struct LanguageSettings: View {
         HStack {
             Text(Languages.title(code))
             Spacer()
+            if !model.dictionaries.has(code) {
+                let canAdd = model.dictionaries.canAdd(code)
+                Text(canAdd ? TEXTS.NOT_INSTALLED : TEXTS.NOT_AVAILABLE)
+                    .foregroundStyle(COLORS.REVIEW)
+                if canAdd { DictionaryButton(model: model, language: code) }
+            }
             VoicePicker(model: model, language: code)
                 .id(voiceListChanges)
-            Button("Usuń", systemImage: "minus.circle") { model.settings.userLanguages.removeAll { $0 == code } }
+            Button("Usuń", systemImage: "minus.circle") { model.removeDictionary(code) }
                 .labelStyle(.iconOnly)
                 .buttonStyle(.plain)
                 .foregroundStyle(.secondary)
-                .disabled(model.settings.userLanguages.count == 1)
+                .disabled(model.settings.userLanguages.count == 1 || model.dictionaries.downloading.contains(code))
         }
     }
 }

@@ -6,7 +6,7 @@ public enum SERVER_DEFAULTS {
     public static let EVERY_ADDRESS = "0.0.0.0"
     public static let PORT = 4280
     public static let DATA_FOLDER = "data"
-    public static let DICTIONARY = "../Resources/dictionaries.sqlite"
+    public static let DICTIONARIES = "../Resources/dictionaries"
 }
 
 enum CONNECTION_LIMITS {

@@ -6,14 +6,18 @@ import WordModel
 public struct WordBuilder: Sendable {
     public let lexicon: Lexicon
     let finder: WordFinder
+    private let userLanguages: [String]
     private let detector: LanguageDetector
     private let japanese: JapaneseEntries
 
     public init(lexicon: Lexicon, userLanguages: [String]) {
         self.lexicon = lexicon
+        self.userLanguages = userLanguages
         let japanese = JapaneseEntries(lexicon: lexicon)
         self.japanese = japanese
-        detector = LanguageDetector(userLanguages: userLanguages) { lexicon.languages(containing: $0) }
+        detector = LanguageDetector(userLanguages: userLanguages) {
+            lexicon.languages(containing: $0, among: userLanguages)
+        }
         finder = WordFinder {
             lexicon.contains($0, language: LANGUAGE_CODES.JAPANESE) || !japanese.inflection.baseForms(of: $0).isEmpty
         }
@@ -50,6 +54,11 @@ public struct WordBuilder: Sendable {
     }
 
     public func entries(for word: Word, wordStart: String.Index? = nil, furigana: String? = nil) -> [LexiconEntry] {
+        guard userLanguages.contains(word.language) else { return [] }
+        return entriesInAnyDictionary(for: word, wordStart: wordStart, furigana: furigana)
+    }
+
+    func entriesInAnyDictionary(for word: Word, wordStart: String.Index? = nil, furigana: String? = nil) -> [LexiconEntry] {
         let isJapanese = word.language == LANGUAGE_CODES.JAPANESE
         let found =
             isJapanese ? japanese.entries(for: word, wordStart: wordStart) : foreignEntries(for: word, wordStart: wordStart)
@@ -72,7 +81,8 @@ public struct WordBuilder: Sendable {
     public func changing(_ word: Word, toLanguage language: String) -> Word {
         var unedited = word
         unedited.headword = word.surface
-        let isCorrected = word.headword != word.surface && !entries(for: unedited).contains { $0.headword == word.headword }
+        let known = entriesInAnyDictionary(for: unedited)
+        let isCorrected = word.headword != word.surface && !known.contains { $0.headword == word.headword }
         var changed = withBestEntry(
             Word(
                 id: word.id, language: language, headword: isCorrected ? word.headword : word.surface, surface: word.surface,

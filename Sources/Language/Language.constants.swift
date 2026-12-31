@@ -1,4 +1,5 @@
 import Foundation
+import WordModel
 
 enum MARKS {
     static let FULL_WIDTH_TERMINATORS: Set<Character> = ["。", "！", "？", "｡"]
@@ -15,6 +16,7 @@ enum MARKS {
     static let JAPANESE_COMMA: Character = "、"
     static let JAPANESE_COMMAS: Set<Character> = [JAPANESE_COMMA, "，"]
     static let COMMAS = JAPANESE_COMMAS.union([","])
+    static let APOSTROPHES: Set<Character> = ["'", "’"]
     static let HYPHENS: Set<Character> = ["-", "‐", "\u{AD}"]
     static let ELLIPSIS: Character = "…"
 }
@@ -56,9 +58,11 @@ extension LanguageDetector {
     }
     enum MIN_SCORES {
         static let SENTENCE = 0.7
-        static let FOREIGN_WORD = 0.7
+        static let CLEAR_SENTENCE = 0.5
+        static let KNOWN_WORDS = 0.7
         static let CHINESE = 0.98
     }
+    static let UNSPACED_LANGUAGES = [LANGUAGE_CODES.JAPANESE, LANGUAGE_CODES.CHINESE]
 }
 
 extension WordFinder {

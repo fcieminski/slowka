@@ -2,10 +2,31 @@ import Foundation
 import WordModel
 
 public final class Lexicon: Sendable {
-    private let database: LexiconDatabase
-    public var sources: [DictionarySource] { database.sources }
+    private let dictionaries: [String: LexiconDatabase]
 
-    public init(path: String) throws { database = try LexiconDatabase(path: path) }
+    public init(files: [URL]) throws {
+        let opened = try files.map { try LexiconDatabase(file: $0) }
+        dictionaries = Dictionary(uniqueKeysWithValues: opened.map { ($0.language, $0) })
+    }
+
+    public convenience init(folder: URL) throws {
+        let files = Self.files(in: folder)
+        guard !files.isEmpty else { throw LexiconFileError(path: folder.path) }
+        try self.init(files: files)
+    }
+
+    public static func files(in folder: URL) -> [URL] {
+        let files = try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
+        return (files ?? []).filter { $0.pathExtension == FILE_TYPE }
+    }
+
+    public static func canRead(_ file: URL) -> Bool { (try? LexiconDatabase(file: file))?.isWhole == true }
+
+    public var languages: Set<String> { Set(dictionaries.keys) }
+
+    public var sources: [DictionarySource] {
+        dictionaries.values.flatMap(\.sources).unique { $0 }.sorted { ($0.name, $0.downloadedOn) < ($1.name, $1.downloadedOn) }
+    }
 
     public func entries(for form: String, language: String, sentence: String = "", wordStart: String.Index? = nil)
         -> [LexiconEntry]
@@ -21,34 +42,51 @@ public final class Lexicon: Sendable {
     }
 
     public func contains(_ form: String, language: String) -> Bool {
-        if !database.matches(form, language: language).isEmpty { return true }
+        if !stored(form, language: language).isEmpty { return true }
         let lemmas = SystemTagger.tags(of: form, at: nil, in: "", language: language).lemmas
         return !matches(for: form, language: language, lemmas: lemmas).isEmpty
     }
 
-    public func languages(containing form: String) -> Set<String> {
-        let headwords = database.headwords(containing: form)
-        let all = Set(headwords.map(\.language))
+    public func languages(containing form: String, among candidates: [String]) -> Set<String> {
+        let headwords = candidates.reduce(into: [String: [String]]()) { found, language in
+            let headwords = spellings(of: form, language: language).flatMap {
+                dictionaries[language]?.headwords(containing: $0) ?? []
+            }
+            if !headwords.isEmpty { found[language] = headwords }
+        }
+        let all = Set(headwords.keys)
         guard !Script.isUnspaced(form) else { return all }
-        let sameCase = Set(headwords.filter { hasNoMoreCapitals($0.headword, than: form) }.map(\.language))
-        let byRules = Self.LANGUAGES_WITH_RULES.subtracting(all).filter { contains(form, language: $0) }
+        let sameCase = all.filter { headwords[$0]!.contains { hasNoMoreCapitals($0, than: form) } }
+        let byRules = Self.LANGUAGES_WITH_RULES.intersection(candidates).subtracting(all)
+            .filter { contains(form, language: $0) }
         return (sameCase.isEmpty ? all : sameCase).union(byRules)
     }
 
-    public func japaneseHeadwords(of form: String) -> [LexiconHeadword] { database.japaneseHeadwords(of: form) }
+    public func japaneseHeadwords(of form: String) -> [LexiconHeadword] {
+        dictionaries[LANGUAGE_CODES.JAPANESE]?.japaneseHeadwords(of: form) ?? []
+    }
 
     public func isUsualReading(_ reading: String, of headword: String) -> Bool {
         guard Script.hasKanji(headword),
-            let usual = database.matches(headword, language: LANGUAGE_CODES.JAPANESE).first
+            let usual = stored(headword, language: LANGUAGE_CODES.JAPANESE).first
         else { return true }
         return usual.entry.reading == Script.hiragana(reading)
     }
 
+    private func stored(_ form: String, language: String) -> [LexiconMatch] {
+        spellings(of: form, language: language).flatMap { dictionaries[language]?.matches($0) ?? [] }
+    }
+
+    private func spellings(of form: String, language: String) -> [String] {
+        guard Self.LANGUAGES_WITH_DOTLESS_I.contains(language), form.contains("I") else { return [form] }
+        return [form.replacing("I", with: Self.DOTLESS_I), form]
+    }
+
     private func matches(for form: String, language: String, lemmas: [String]) -> [LexiconMatch] {
         let words = form.split(whereSeparator: \.isWhitespace).map(String.init)
-        var found = database.matches(form, language: language)
+        var found = stored(form, language: language)
         if found.isEmpty, language == LANGUAGE_CODES.ENGLISH,
-            LexiconDatabase.fold(form).hasSuffix(Self.ENGLISH_POSSESSIVE)
+            form.folded.hasSuffix(Self.ENGLISH_POSSESSIVE)
         {
             return matches(for: String(form.dropLast(Self.ENGLISH_POSSESSIVE.count)), language: language, lemmas: lemmas)
         }
@@ -62,13 +100,15 @@ public final class Lexicon: Sendable {
 
     private func bases(of word: String, stored: [LexiconMatch], language: String, lemmas: [String]) -> [LexiconMatch] {
         let known = stored.filter(\.isInflected) + (language == LANGUAGE_CODES.ENGLISH ? englishBases(of: word) : [])
-        guard known.isEmpty else { return known }
-        return lemmas.filter { LexiconDatabase.fold($0) != LexiconDatabase.fold(word) }
+        guard known.allSatisfy(\.isImported) else { return known }
+        let suggested = lemmas.filter { $0.folded != word.folded }
             .flatMap { headwords($0, language: language) }
+        guard !known.isEmpty else { return suggested }
+        return known + suggested.map { LexiconMatch(entry: $0.entry, isInflected: true, rank: .max) }
     }
 
     private func englishBases(of word: String) -> [LexiconMatch] {
-        EnglishEndings.bases(of: LexiconDatabase.fold(word)).flatMap { base, partsOfSpeech in
+        EnglishEndings.bases(of: word.folded).flatMap { base, partsOfSpeech in
             headwords(base, language: LANGUAGE_CODES.ENGLISH).filter {
                 partsOfSpeech.contains($0.entry.partOfSpeech) && hasNoMoreCapitals($0.entry.headword, than: word)
             }
@@ -76,7 +116,7 @@ public final class Lexicon: Sendable {
     }
 
     private func headwords(_ text: String, language: String) -> [LexiconMatch] {
-        database.matches(text, language: language).filter { !$0.isInflected }.map {
+        stored(text, language: language).filter { !$0.isInflected }.map {
             let rank = $0.rank / RANK_WEIGHTS.HEADWORD * RANK_WEIGHTS.INFLECTED_FORM
             return LexiconMatch(entry: $0.entry, isInflected: true, rank: rank)
         }
@@ -94,10 +134,8 @@ public final class Lexicon: Sendable {
     }
 
     private func baseForms(of word: String, language: String) -> [String] {
-        let stored = database.matches(word, language: language)
-        return bases(of: word, stored: stored, language: language, lemmas: []).reduce(into: [word]) { forms, base in
-            if !forms.contains(base.entry.headword) { forms.append(base.entry.headword) }
-        }
+        let bases = bases(of: word, stored: stored(word, language: language), language: language, lemmas: [])
+        return ([word] + bases.map(\.entry.headword)).unique { $0 }
     }
 
     private func hasNoMoreCapitals(_ headword: String, than form: String) -> Bool {

@@ -18,14 +18,15 @@ public struct ServerApplication: Sendable {
     private let serverRun = UUID()
     private let logger: Logger
 
-    public init(dataFolder: URL, dictionary: String, website: Website?) throws {
-        try self.init(dataFolder: dataFolder, dictionary: dictionary, website: website, hasher: PasswordHasher()) {
+    public init(dataFolder: URL, dictionaries: URL, website: Website?) throws {
+        let lexicon = try Lexicon(folder: dictionaries)
+        try self.init(dataFolder: dataFolder, lexicon: lexicon, website: website, hasher: PasswordHasher()) {
             ResendMailer(key: $0.key)
         }
     }
 
     init(
-        dataFolder: URL, dictionary: String, website: Website?, hasher: PasswordHasher,
+        dataFolder: URL, lexicon: Lexicon, website: Website?, hasher: PasswordHasher,
         mailer: (MailSettings) -> any Mailer
     ) throws {
         try JapaneseTokenizer.check()
@@ -33,7 +34,7 @@ public struct ServerApplication: Sendable {
         accounts = Accounts(store: store, hasher: hasher)
         self.dataFolder = dataFolder
         self.website = website
-        lexicon = try Lexicon(path: dictionary)
+        self.lexicon = lexicon
         var logger = Logger(label: Self.NAME)
         logger.logLevel = .warning
         self.logger = logger
@@ -122,11 +123,12 @@ public struct ServerApplication: Sendable {
         let sources = lexicon.sources
         visitors.get("sources") { _, _ in sources }
 
-        let lookup = WordLookup(lexicon: lexicon)
+        let dictionaries = ChosenDictionaries(store: accounts.store, available: lexicon.languages)
+        let lookups = WordLookups(lexicon: lexicon, dictionaries: dictionaries)
         let members = visitors.group(context: AccountContext.self)
-        AccountController(accounts: accounts, stores: stores).addRoutes(to: members)
-        LookupController(lookup: lookup).addRoutes(to: members)
-        WordController(stores: stores, lookup: lookup).addRoutes(to: members)
+        AccountController(accounts: accounts, stores: stores, dictionaries: dictionaries).addRoutes(to: members)
+        LookupController(lookups: lookups).addRoutes(to: members)
+        WordController(stores: stores, lookups: lookups).addRoutes(to: members)
         SyncController(stores: stores, serverRun: serverRun).addRoutes(to: members.group(context: SyncContext.self))
         return router
     }

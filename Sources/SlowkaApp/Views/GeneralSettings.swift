@@ -1,5 +1,6 @@
 import ServiceManagement
 import SwiftUI
+import WordModel
 
 struct GeneralSettings: View {
     @Bindable var model: AppModel
@@ -22,7 +23,9 @@ struct GeneralSettings: View {
                     request: SelectionReader.requestPermission)
                 permission(
                     "Nagrywanie ekranu",
-                    detail: "Potrzebne tylko do wycinania fragmentu ekranu. Bez zgody zrób zrzut ⌃⇧⌘4 i wklej go w oknie Słówek.",
+                    detail: """
+                        Potrzebne tylko do wycinania fragmentu ekranu. Bez zgody zrób zrzut ⌃⇧⌘4 i wklej go w oknie \(APP.NAME).
+                        """,
                     isGranted: canSnip,
                     request: ScreenSnip.requestPermission)
             }

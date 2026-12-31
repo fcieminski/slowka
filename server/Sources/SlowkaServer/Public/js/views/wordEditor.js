@@ -4,7 +4,7 @@ import { button, element, labelled } from '../dom.js';
 import { rubyText, sentenceText } from '../ruby.js';
 import { speak } from '../speech.js';
 import { TEXTS } from '../texts.js';
-import { shortMeaning } from '../words.js';
+import { languageName, shortMeaning } from '../words.js';
 
 const caption = (word) =>
   [word.partOfSpeech, word.surface === word.headword ? '' : TEXTS.IN_TEXT(word.surface)].filter(Boolean).join(' · ');
@@ -15,7 +15,6 @@ export function wordEditor(firstCard, change) {
   let card = firstCard;
   let lastRequest = Promise.resolve();
   let meaningTimer;
-  const { language } = firstCard.word;
   const openForms = new Set();
   const root = element('article', { className: 'word' });
   const fields = {
@@ -26,12 +25,11 @@ export function wordEditor(firstCard, change) {
     }),
     [FIELDS.SENTENCE]: element('textarea', {
       placeholder: TEXTS.SENTENCE_PLACEHOLDER,
-      lang: language,
       rows: LIMITS.MIN_TEXT_ROWS,
       attributes: { 'aria-label': TEXTS.SENTENCE },
     }),
-    [FIELDS.HEADWORD]: element('input', { lang: language, required: true, attributes: EXACT_TYPING }),
-    [FIELDS.READING]: element('input', { lang: language, attributes: EXACT_TYPING }),
+    [FIELDS.HEADWORD]: element('input', { required: true, attributes: EXACT_TYPING }),
+    [FIELDS.READING]: element('input', { attributes: EXACT_TYPING }),
   };
 
   const isUnsaved = (name) => fields[name].value !== fields[name].defaultValue;
@@ -94,20 +92,23 @@ export function wordEditor(firstCard, change) {
       element(
         'div',
         { className: 'title' },
-        element('h1', { className: 'headword', lang: language, tabIndex: -1 }, ...rubyText(card.ruby)),
+        element('h1', { className: 'headword', lang: word.language, tabIndex: -1 }, ...rubyText(card.ruby)),
         button(TEXTS.LISTEN, () => speak(card.word)),
       ),
       element('p', { className: 'caption' }, caption(word)),
     ];
   }
 
+  const entryNote = ({ language, partOfSpeech }) =>
+    [language === card.word.language ? '' : languageName(language), partOfSpeech].filter(Boolean).join(' · ');
+
   function entryButton(entry) {
     const node = button('', () => useEntry(entry), 'entry');
     node.append(
-      element('span', { className: 'headword', lang: language }, entry.headword),
-      element('span', { className: 'reading', lang: language }, entry.reading),
+      element('span', { className: 'headword', lang: entry.language }, entry.headword),
+      element('span', { className: 'reading', lang: entry.language }, entry.reading),
       element('span', { className: 'entry-meaning' }, shortMeaning(entry)),
-      element('span', { className: 'part-of-speech' }, entry.partOfSpeech),
+      element('span', { className: 'part-of-speech' }, entryNote(entry)),
     );
     return node;
   }
@@ -146,7 +147,7 @@ export function wordEditor(firstCard, change) {
       'section',
       {},
       element('h2', {}, TEXTS.SENTENCE, button(TEXTS.CHANGE, startEditing, 'plain')),
-      element('p', { className: 'sentence', lang: language }, ...sentenceText(card.sentence)),
+      element('p', { className: 'sentence', lang: card.word.language }, ...sentenceText(card.sentence)),
     );
   }
 
@@ -163,13 +164,14 @@ export function wordEditor(firstCard, change) {
         'form',
         { onsubmit: (event) => finish(event, FORMS.SPELLING) },
         labelled(TEXTS.HEADWORD, fields[FIELDS.HEADWORD]),
-        language === LANGUAGES.JAPANESE ? labelled(TEXTS.READING, fields[FIELDS.READING]) : null,
+        card.word.language === LANGUAGES.JAPANESE ? labelled(TEXTS.READING, fields[FIELDS.READING]) : null,
         element('button', {}, TEXTS.DONE),
       ),
     );
   }
 
   function showSavedTexts() {
+    for (const name of [FIELDS.SENTENCE, FIELDS.HEADWORD, FIELDS.READING]) fields[name].lang = card.word.language;
     for (const [name, field] of Object.entries(fields)) {
       if (isUnsaved(name)) continue;
       field.defaultValue = card.word[name];

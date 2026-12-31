@@ -13,7 +13,7 @@ umask 077
 cd "$(dirname "$0")"
 source program-sources.sh
 tar -tf program.tar program/start > /dev/null
-changed="$(find "${PROGRAM_SOURCES[@]}" ../../Resources/dictionaries.sqlite -type f -newer program.tar ! -name .DS_Store ! -path "*/__pycache__/*")"
+changed="$(find "${PROGRAM_SOURCES[@]}" ../../Resources/dictionaries -type f -newer program.tar ! -name .DS_Store)"
 if [ -n "$changed" ]; then
     echo "Te pliki zmieniły się po zbudowaniu paczki:" >&2
     echo "$changed" >&2

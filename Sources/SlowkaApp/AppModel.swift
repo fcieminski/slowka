@@ -18,7 +18,7 @@ final class AppModel {
     var searchText = "" { didSet { if searchText != oldValue, selectedIDs.count > 1 { selectedIDs = [] } } }
     var settings: AppSettings { didSet { settingsChanged(from: oldValue) } }
 
-    let lexicon: Lexicon
+    let dictionaries: DictionaryLibrary
     let speaker: Speaker
     let sync: SyncModel
     @ObservationIgnored let undoManager = UndoManager()
@@ -29,39 +29,45 @@ final class AppModel {
     @ObservationIgnored private let store: WordStore
     @ObservationIgnored private var hasReportedFailedBackup = false
 
-    init(folder: URL = AppModel.defaultFolder, lexicon: Lexicon? = nil) throws {
+    init(folder: URL = AppModel.defaultFolder, resources: URL = Bundle.main.resourceURL!) throws {
         self.folder = folder
         store = try WordStore(folder: folder)
         let saved = AppSettings.load(from: folder)
         let settings = saved ?? AppSettings()
         self.settings = settings
-        startNotice = saved == nil ? .failure(TEXTS.DAMAGED_SETTINGS) : nil
-        let lexicon = try lexicon ?? Lexicon(path: AppModel.lexiconPath)
-        self.lexicon = lexicon
-        builder = WordBuilder(lexicon: lexicon, userLanguages: settings.userLanguages)
+        let dictionaries = try DictionaryLibrary(
+            resources: resources, folder: folder.appending(path: APP_DEFAULTS.DICTIONARY_FOLDER))
+        self.dictionaries = dictionaries
+        let missing = settings.userLanguages.filter { !dictionaries.has($0) && dictionaries.canAdd($0) }
+        startNotice =
+            saved == nil
+            ? .failure(TEXTS.DAMAGED_SETTINGS)
+            : missing.isEmpty ? nil : .failure(TEXTS.MISSING_DICTIONARIES + Languages.names(missing) + TEXTS.WHERE_TO_ADD)
+        builder = WordBuilder(lexicon: dictionaries.lexicon, userLanguages: settings.userLanguages)
         speaker = Speaker(cache: folder.appending(path: APP_DEFAULTS.RECORDINGS_FOLDER))
         sync = SyncModel(store: store, folder: folder)
         words = try store.words()
         openFirstTab()
         if !store.hasBackups { backUp() }
+        dictionaries.lexiconChanged = { [weak self] in self?.renewBuilder() }
         sync.receiveWords = { [weak self] in self?.showReceivedWords() }
         sync.reportSignedOut = { [weak self] in self?.showNotice(.failure($0)) }
     }
 
     static func openOfferingRestore(
         folder: URL = defaultFolder,
-        lexicon: Lexicon? = nil,
+        resources: URL = Bundle.main.resourceURL!,
         confirmRestore: (WordBackup) -> Bool
     ) throws -> AppModel? {
         do {
-            return try AppModel(folder: folder, lexicon: lexicon)
+            return try AppModel(folder: folder, resources: resources)
         } catch let error as WordStoreError {
             guard case .unreadable(_, _, isDamaged: true) = error, let newest = WordStore.backups(in: folder).first else {
                 throw error
             }
             guard confirmRestore(newest) else { return nil }
             try WordStore.replaceDamagedFile(in: folder, with: newest)
-            return try AppModel(folder: folder, lexicon: lexicon)
+            return try AppModel(folder: folder, resources: resources)
         }
     }
 
@@ -70,16 +76,33 @@ final class AppModel {
             ?? URL.applicationSupportDirectory.appending(path: DATA_FOLDER.NAME)
     }
 
-    private static var lexiconPath: String {
-        Bundle.main.resourceURL!.appending(path: APP_DEFAULTS.LEXICON_FILE).path
-    }
-
     private func settingsChanged(from old: AppSettings) {
         guard settings != old else { return }
-        if settings.userLanguages != old.userLanguages {
-            builder = WordBuilder(lexicon: lexicon, userLanguages: settings.userLanguages)
-        }
+        if settings.userLanguages != old.userLanguages { renewBuilder() }
         attempt { try settings.save(to: folder) }
+    }
+
+    private func renewBuilder() {
+        builder = WordBuilder(lexicon: dictionaries.lexicon, userLanguages: settings.userLanguages)
+    }
+
+    func hasDictionary(_ language: String) -> Bool {
+        settings.userLanguages.contains(language) && dictionaries.has(language)
+    }
+
+    func addDictionary(_ language: String) async {
+        guard !dictionaries.downloading.contains(language) else { return }
+        do {
+            try await dictionaries.install(language)
+            if !settings.userLanguages.contains(language) { settings.userLanguages.append(language) }
+        } catch {
+            showNotice(.failure("\(Languages.title(language)): \(error.localizedDescription)"))
+        }
+    }
+
+    func removeDictionary(_ language: String) {
+        settings.userLanguages.removeAll { $0 == language }
+        attempt { try dictionaries.remove(language) }
     }
 
     func changeCards(_ change: (inout AppSettings) -> Void) {
@@ -92,15 +115,11 @@ final class AppModel {
     var languages: [String] {
         let present = Set(words.filter { !$0.isLearned }.map(\.language))
         let first = settings.userLanguages.filter(present.contains)
-        return first + Self.sortedByName(present.subtracting(first))
+        return first + Languages.sortedByName(present.subtracting(first))
     }
 
     var otherLanguages: [String] {
-        Self.sortedByName(Languages.ALL.filter { !settings.userLanguages.contains($0) })
-    }
-
-    private static func sortedByName(_ codes: some Sequence<String>) -> [String] {
-        codes.sorted { Languages.name($0) < Languages.name($1) }
+        Languages.sortedByName(Languages.ALL.filter { !settings.userLanguages.contains($0) })
     }
 
     var tabs: [WordTab] {

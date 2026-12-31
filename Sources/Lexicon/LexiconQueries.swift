@@ -1,5 +1,7 @@
 enum LEXICON_QUERIES {
     static let VERSION = "PRAGMA user_version"
+    static let CHECK = "PRAGMA quick_check(1)"
+    static let CHECK_PASSED = "ok"
 
     static let SOURCES = "SELECT name, license, license_url, url, downloaded FROM source ORDER BY id"
 
@@ -9,12 +11,12 @@ enum LEXICON_QUERIES {
         FROM form
         JOIN entry ON entry.id = form.entry
         JOIN part_of_speech ON part_of_speech.id = entry.part_of_speech
-        WHERE form.text = ? AND form.language = ?
+        WHERE form.text = ?
         ORDER BY form.rank, form.entry
         """
 
-    static let LANGUAGES = """
-        SELECT DISTINCT form.language, coalesce(form.headword, entry.headword)
+    static let HEADWORDS = """
+        SELECT DISTINCT coalesce(form.headword, entry.headword)
         FROM form
         JOIN entry ON entry.id = form.entry
         WHERE form.text = ?
@@ -25,8 +27,8 @@ enum LEXICON_QUERIES {
         FROM form
         JOIN entry ON entry.id = form.entry
         JOIN part_of_speech ON part_of_speech.id = entry.part_of_speech
-        WHERE form.text = ? AND form.language = ?
+        WHERE form.text = ?
         """
 
-    static let NEEDING_TABLES = [SOURCES, ENTRIES, LANGUAGES, JAPANESE_HEADWORDS]
+    static let NEEDING_TABLES = [SOURCES, ENTRIES, HEADWORDS, JAPANESE_HEADWORDS]
 }

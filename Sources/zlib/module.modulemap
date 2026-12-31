@@ -1,0 +1,5 @@
+module zlib [system] {
+    header "zlib-library.h"
+    link "z"
+    export *
+}

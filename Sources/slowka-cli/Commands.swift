@@ -120,7 +120,7 @@ struct Commands {
     private var folder: URL { URL(filePath: arguments.option(OPTIONS.DATA) ?? DEFAULTS.DATA_FOLDER) }
 
     private var languages: [String] {
-        arguments.option(OPTIONS.LANGUAGES)?.split(separator: ",").map(String.init) ?? APP_DEFAULTS.USER_LANGUAGES
+        arguments.option(OPTIONS.LANGUAGES)?.split(separator: ",").map(String.init) ?? Languages.USUAL
     }
 
     private var speaker: Speaker { Speaker(cache: folder.appending(path: APP_DEFAULTS.RECORDINGS_FOLDER)) }
@@ -128,7 +128,7 @@ struct Commands {
     private func store() throws -> WordStore { try WordStore(folder: folder) }
 
     private func builder() throws -> WordBuilder {
-        let lexicon = try Lexicon(path: arguments.option(OPTIONS.DICTIONARY) ?? DEFAULTS.DICTIONARY)
+        let lexicon = try Lexicon(folder: URL(filePath: arguments.option(OPTIONS.DICTIONARIES) ?? DEFAULTS.DICTIONARIES))
         return WordBuilder(lexicon: lexicon, userLanguages: languages)
     }
 
