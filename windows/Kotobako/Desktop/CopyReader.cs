@@ -34,9 +34,8 @@ internal sealed class CopyReader(ClipboardContents clipboard)
 
     private static bool IsFromOtherProgram(RunningProgram program)
     {
-        var owner = NativeMethods.GetClipboardOwner();
-        if (owner == IntPtr.Zero || NativeMethods.GetForegroundWindow() == program.Window) return false;
-        NativeMethods.GetWindowThreadProcessId(owner, out var id);
+        if (NativeMethods.GetForegroundWindow() == program.Window) return false;
+        NativeMethods.GetWindowThreadProcessId(NativeMethods.GetClipboardOwner(), out var id);
         return id != program.ProcessId;
     }
 

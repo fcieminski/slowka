@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.Linq;
 using System.Windows.Automation;
 using Xunit;
@@ -166,9 +167,11 @@ public sealed class CaptureTests : IDisposable
     {
         using var program = new OldProgram(selected: "orchard", inClipboard: "my own text");
         Desktop.Activate(program.Window);
+        var clock = Stopwatch.StartNew();
         program.StopAnswering(LIMITS.BUSY_PROGRAM);
         Desktop.PressShortcut();
-        kotobako.Text("Szukam…");
+        Wait.Until("searching notice", () => kotobako.HasWindows);
+        Assert.InRange(clock.Elapsed, TimeSpan.Zero, LIMITS.BUSY_PROGRAM);
         Assert.Equal("orchard", website.Request("POST", "/api/capture").Text("text"));
         Assert.Equal("my own text", program.TextInClipboard);
     }
@@ -200,10 +203,12 @@ public sealed class CaptureTests : IDisposable
         kotobako.Text("Nie widzę zaznaczonego tekstu. Zaznacz słowo i wciśnij skrót jeszcze raz.");
     }
 
-    [Fact]
-    public void PasswordIsNeverCopied()
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    public void PasswordIsNeverSent(bool hasPasswordField, bool isCopyingSecrets)
     {
-        using var program = new OldProgram(selected: "orchard", inClipboard: "my own text", hasPasswordField: true);
+        using var program = new OldProgram("orchard", "my own text", hasPasswordField, isCopyingSecrets);
         Desktop.Activate(program.Window);
         Desktop.PressShortcut();
         kotobako.Text("Nie widzę zaznaczonego tekstu. Zaznacz słowo i wciśnij skrót jeszcze raz.");

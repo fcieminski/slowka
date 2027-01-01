@@ -43,7 +43,7 @@ internal sealed class KotobakoProgram : IDisposable
     public AutomationElement Choice() =>
         Wait.For("choice", () => Windows().FirstOrDefault(window => window.Current.Name == CHOICE_TITLE));
 
-    public bool HasWindows => Windows().Length > 0;
+    public bool HasWindows => Desktop.HasVisibleWindow(process.Id);
 
     public bool IsRunning => !process.HasExited;
 

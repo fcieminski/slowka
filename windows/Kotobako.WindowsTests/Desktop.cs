@@ -39,6 +39,18 @@ internal static class Desktop
         SendMessage(window, 0, IntPtr.Zero, IntPtr.Zero);
     }
 
+    public static bool HasVisibleWindow(int processId)
+    {
+        var isFound = false;
+        EnumWindows((window, _) =>
+        {
+            GetWindowThreadProcessId(window, out var id);
+            isFound |= id == processId && IsWindowVisible(window);
+            return !isFound;
+        }, IntPtr.Zero);
+        return isFound;
+    }
+
     public static void PressShortcut() => Press(F8, CONTROL);
 
     public static void PressEscape() => Press(ESCAPE);
@@ -126,6 +138,17 @@ internal static class Desktop
         foreach (var modifier in modifiers) keybd_event(modifier, 0, KEY_UP, UIntPtr.Zero);
         Thread.Sleep(LIMITS.PAUSE);
     }
+
+    private delegate bool WindowFound(IntPtr window, IntPtr parameter);
+
+    [DllImport("user32.dll")]
+    private static extern bool EnumWindows(WindowFound found, IntPtr parameter);
+
+    [DllImport("user32.dll")]
+    private static extern uint GetWindowThreadProcessId(IntPtr window, out int processId);
+
+    [DllImport("user32.dll")]
+    private static extern bool IsWindowVisible(IntPtr window);
 
     [DllImport("user32.dll")]
     private static extern IntPtr GetForegroundWindow();
