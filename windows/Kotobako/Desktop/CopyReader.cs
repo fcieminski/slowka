@@ -1,5 +1,4 @@
 using System;
-using System.Diagnostics;
 using System.Threading.Tasks;
 
 namespace Kotobako.Desktop;
@@ -8,7 +7,7 @@ internal sealed class CopyReader(ClipboardContents clipboard)
 {
     public async Task<string> ReadAsync(RunningProgram program)
     {
-        if (!await Keyboard.WaitForReleasedModifiersAsync()) return "";
+        if (!await Keyboard.WaitForReleasedModifiersAsync() || !await IsProgramAnsweringAsync()) return "";
         var saved = await clipboard.ReadAsync();
         if (saved == null) return "";
         var before = ClipboardContents.Version;
@@ -22,12 +21,16 @@ internal sealed class CopyReader(ClipboardContents clipboard)
 
     private static async Task<bool> IsChangedAsync(uint before)
     {
-        var clock = Stopwatch.StartNew();
-        while (ClipboardContents.Version == before)
+        for (var attempt = 0; attempt < CLIPBOARD.COPYING_ATTEMPTS; attempt++)
         {
-            if (clock.Elapsed > CLIPBOARD.WAIT_FOR_COPY) return false;
+            if (ClipboardContents.Version != before) return true;
             await Task.Delay(CLIPBOARD.PAUSE);
+            if (!await IsProgramAnsweringAsync()) return false;
         }
-        return true;
+        return false;
     }
+
+    private static Task<bool> IsProgramAnsweringAsync() => Task.Run(() => NativeMethods.SendMessageTimeout(
+        NativeMethods.GetForegroundWindow(), WINDOW_MESSAGES.EMPTY, IntPtr.Zero, IntPtr.Zero, 0,
+        PROGRAMS.ANSWER_TIMEOUT, out _) != IntPtr.Zero);
 }

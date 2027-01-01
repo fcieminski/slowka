@@ -21,6 +21,10 @@ internal static class NativeMethods
     [DllImport("user32.dll")]
     public static extern IntPtr GetForegroundWindow();
 
+    [DllImport("user32.dll", EntryPoint = "SendMessageTimeoutW")]
+    public static extern IntPtr SendMessageTimeout(
+        IntPtr window, uint message, IntPtr first, IntPtr second, uint flags, uint limit, out IntPtr result);
+
     [DllImport("user32.dll", CharSet = CharSet.Unicode, EntryPoint = "FindWindowExW")]
     public static extern IntPtr FindWindowEx(IntPtr parent, IntPtr after, string className, string? title);
 

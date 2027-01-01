@@ -39,6 +39,7 @@ internal static class HOT_KEYS
 
 internal static class WINDOW_MESSAGES
 {
+    public const uint EMPTY = 0;
     public const int HOT_KEY = 0x0312;
     public static readonly IntPtr MESSAGE_ONLY = new(-3);
 }
@@ -84,10 +85,10 @@ internal static class CLIPBOARD
     public const string FILE_CONTENTS = "FileContents";
     public const uint MOVABLE_MEMORY = 2;
     public const int OPENING_ATTEMPTS = 10;
+    public const int COPYING_ATTEMPTS = 60;
     public const string NOT_FOR_HISTORY = "ExcludeClipboardContentFromMonitorProcessing";
     public static readonly string[] LINKED_TO_PROGRAM = ["DataObject", "Ole Private Data"];
     public static readonly TimeSpan PAUSE = TimeSpan.FromMilliseconds(20);
-    public static readonly TimeSpan WAIT_FOR_COPY = TimeSpan.FromMilliseconds(1500);
     public static readonly TimeSpan SETTLING = TimeSpan.FromMilliseconds(50);
 
     private const uint LAST_STANDARD_FORMAT = 17;
@@ -100,6 +101,7 @@ internal static class CLIPBOARD
 
 internal static class PROGRAMS
 {
+    public const uint ANSWER_TIMEOUT = 5000;
     public const string STORE_WINDOW = "Windows.UI.Core.CoreWindow";
     public static readonly HashSet<string> COPYING_ONLY_WITH_CTRL_C =
         new(StringComparer.OrdinalIgnoreCase) { "Acrobat", "AcroRd32", "FoxitPDFReader", "FoxitPDFEditor", "Kindle" };

@@ -35,5 +35,6 @@ internal static class LIMITS
     public static readonly TimeSpan ANSWER = TimeSpan.FromSeconds(15);
     public static readonly TimeSpan PAUSE = TimeSpan.FromMilliseconds(50);
     public static readonly TimeSpan DRAWING = TimeSpan.FromMilliseconds(400);
+    public static readonly TimeSpan BUSY_PROGRAM = TimeSpan.FromSeconds(5);
     public static readonly TimeSpan OPENING_PDF = TimeSpan.FromSeconds(6);
 }

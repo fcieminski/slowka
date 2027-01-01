@@ -29,6 +29,8 @@ internal sealed class OldProgram : IDisposable
 
     public string TextInClipboard => form.Invoke(Clipboard.GetText);
 
+    public void StopAnswering(TimeSpan time) => form.BeginInvoke(() => Thread.Sleep(time));
+
     public void Dispose()
     {
         form.Invoke(form.Close);

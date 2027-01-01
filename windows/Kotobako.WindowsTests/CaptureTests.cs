@@ -163,6 +163,17 @@ public sealed class CaptureTests : IDisposable
     }
 
     [Fact]
+    public void WordIsCopiedFromBusyProgram()
+    {
+        using var program = new OldProgram(selected: "orchard", inClipboard: "my own text");
+        Desktop.Activate(program.Window);
+        program.StopAnswering(LIMITS.BUSY_PROGRAM);
+        Desktop.PressShortcut();
+        Assert.Equal("orchard", website.Request("POST", "/api/capture").Text("text"));
+        Assert.Equal("my own text", program.TextInClipboard);
+    }
+
+    [Fact]
     public void PasswordIsNeverCopied()
     {
         using var program = new OldProgram(selected: "orchard", inClipboard: "my own text", hasPasswordField: true);
