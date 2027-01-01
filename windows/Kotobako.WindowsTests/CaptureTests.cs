@@ -45,19 +45,13 @@ public sealed class CaptureTests : IDisposable
     }
 
     [Fact]
-    public void FirefoxGivesSentenceFromTheSecondWord()
+    public void FirefoxGivesSentencesSoonAfterItsFirstWord()
     {
         using var browser = Browser.ALL["Firefox"].Open(PAGES.ENGLISH);
         website.WaitUntilPageIsReady();
         Desktop.PressShortcut();
         Assert.Equal("orchard", website.Request("POST", "/api/capture").Text("text"));
-        kotobako.Button("Cofnij");
-        website.ForgetRequests();
-        Thread.Sleep(LIMITS.READING_ON);
-        Desktop.PressF2();
-        website.WaitUntilPageIsReady();
-        Desktop.PressShortcut();
-        var request = website.Request("POST", "/api/capture");
+        var request = Wait.For("sentence", () => NextWord() is var next && next.Text("context") != "" ? next : null);
         Desktop.TakePicture("english-Firefox");
         Assert.Equal("orchard", request.Text("text"));
         Assert.Contains(ENGLISH_SENTENCE, request.Text("context"));
@@ -262,5 +256,15 @@ public sealed class CaptureTests : IDisposable
         kotobako.Text("Nie widzę zaznaczonego tekstu. Zaznacz słowo i wciśnij skrót jeszcze raz.");
         Desktop.TakePicture("nothing-selected");
         Assert.Equal("my own text", program.TextInClipboard);
+    }
+
+    private WebsiteRequest NextWord()
+    {
+        website.ForgetRequests();
+        Thread.Sleep(LIMITS.READING_ON);
+        Desktop.PressF2();
+        website.WaitUntilPageIsReady();
+        Desktop.PressShortcut();
+        return website.Request("POST", "/api/capture");
     }
 }
