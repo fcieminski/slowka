@@ -186,6 +186,20 @@ public sealed class CaptureTests : IDisposable
     }
 
     [Fact]
+    public void SentenceIsNotReadFromWindowOpenedMeanwhile()
+    {
+        using var notepad = OpenProgram.Notepad("A private sentence.");
+        Desktop.Activate(notepad.Window);
+        Desktop.SelectAll();
+        using var busy = new OldProgram(selected: "orchard", inClipboard: "my own text");
+        Desktop.Activate(busy.Window);
+        busy.StopAnswering(LIMITS.BUSY_PROGRAM);
+        Desktop.PressShortcut();
+        Desktop.Activate(notepad.Window);
+        kotobako.Text("Nie widzę zaznaczonego tekstu. Zaznacz słowo i wciśnij skrót jeszcze raz.");
+    }
+
+    [Fact]
     public void PasswordIsNeverCopied()
     {
         using var program = new OldProgram(selected: "orchard", inClipboard: "my own text", hasPasswordField: true);
