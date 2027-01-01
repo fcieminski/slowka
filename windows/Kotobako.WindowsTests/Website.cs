@@ -32,6 +32,8 @@ internal sealed class Website : IDisposable
         $"{method} {path}".Replace('/', '-'),
         () => requests.FirstOrDefault(request => request.Method == method && request.Path.StartsWith(path)));
 
+    public string LastCapture() => requests.LastOrDefault(request => request.Path == "/api/capture")?.Body ?? "";
+
     public void ForgetRequests() => requests.Clear();
 
     public void WaitUntilPageIsReady() => WaitUntilOpened("ready");

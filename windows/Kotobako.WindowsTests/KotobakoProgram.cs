@@ -45,6 +45,8 @@ internal sealed class KotobakoProgram : IDisposable
 
     public bool HasWindows => Windows().Length > 0;
 
+    public int ID => process.Id;
+
     public bool IsRunning => !process.HasExited;
 
     public static void Click(AutomationElement button) =>
