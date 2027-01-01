@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using System.Threading;
 using System.Windows.Automation;
 using Xunit;
 
@@ -117,7 +116,7 @@ public sealed class CaptureTests : IDisposable
     {
         using var browser = Browser.ALL[name].Open(PAGES.PDF);
         website.WaitUntilOpened(PAGES.PDF);
-        Thread.Sleep(LIMITS.OPENING_PDF);
+        Desktop.WaitUntilTextIsDrawn(browser.Window, PAGES.WORD_IN_PDF);
         Desktop.DoubleClick(browser.Window, PAGES.WORD_IN_PDF);
         Desktop.TakePicture("pdf-before-" + name);
         Desktop.PressShortcut();

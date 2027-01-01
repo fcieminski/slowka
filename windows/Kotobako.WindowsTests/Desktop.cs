@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
@@ -64,10 +65,23 @@ internal static class Desktop
         });
     }
 
+    public static void WaitUntilTextIsDrawn(IntPtr window, double partOfHeight)
+    {
+        Wait.Until("text", () =>
+        {
+            GetWindowRect(window, out var area);
+            using var line = new Bitmap(area.Right - area.Left, 1);
+            using (var graphics = Graphics.FromImage(line))
+                graphics.CopyFromScreen(area.Left, Row(area, partOfHeight), 0, 0, line.Size);
+            return Enumerable.Range(0, line.Width).Any(x => line.GetPixel(x, 0).ToArgb() == Color.Black.ToArgb());
+        });
+        Thread.Sleep(LIMITS.AFTER_DRAWING_PDF);
+    }
+
     public static void DoubleClick(IntPtr window, double partOfHeight)
     {
         GetWindowRect(window, out var area);
-        SetCursorPos((area.Left + area.Right) / 2, area.Top + (int)((area.Bottom - area.Top) * partOfHeight));
+        SetCursorPos((area.Left + area.Right) / 2, Row(area, partOfHeight));
         for (var click = 0; click < 2; click++)
         {
             mouse_event(MOUSE_DOWN, 0, 0, 0, UIntPtr.Zero);
@@ -99,6 +113,9 @@ internal static class Desktop
         {
         }
     }
+
+    private static int Row(WindowArea area, double partOfHeight) =>
+        area.Top + (int)((area.Bottom - area.Top) * partOfHeight);
 
     private static void Press(byte key, params byte[] modifiers)
     {
