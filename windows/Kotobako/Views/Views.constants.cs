@@ -58,6 +58,7 @@ internal static class TIMES
     public static readonly TimeSpan NOTICE = TimeSpan.FromSeconds(3);
     public static readonly TimeSpan PROBLEM = TimeSpan.FromSeconds(5);
     public static readonly TimeSpan EXTRA_WHILE_POINTED_AT = TimeSpan.FromSeconds(1);
+    public static readonly TimeSpan READING_WITHOUT_NOTICE = TimeSpan.FromMilliseconds(500);
     public static readonly TimeSpan BETWEEN_SENDING = TimeSpan.FromMinutes(1);
 }
 

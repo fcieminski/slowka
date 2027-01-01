@@ -19,7 +19,9 @@ internal sealed class WordCapture(AppModel model, SelectionReader reader, Notice
         Selection? selection;
         try
         {
-            selection = await reader.ReadAsync();
+            var reading = reader.ReadAsync();
+            if (await Task.WhenAny(reading, Task.Delay(TIMES.READING_WITHOUT_NOTICE)) != reading) notice.Display(new SearchingNotice());
+            selection = await reading;
         }
         finally
         {
@@ -43,8 +45,10 @@ internal sealed class WordCapture(AppModel model, SelectionReader reader, Notice
 
     public async Task SendWaitingAsync()
     {
-        var savedCount = await model.SendWaitingAsync();
-        if (savedCount > 0) notice.Display(new MessageNotice(NOTICE_TEXTS.WAITING_WORDS_SAVED + savedCount, IsProblem: false));
+        var sent = await model.SendWaitingAsync();
+        if (sent.Stopped > 0) notice.Display(new MessageNotice(NOTICE_TEXTS.WAITING_STOPPED, IsProblem: true));
+        else if (sent.Saved > 0)
+            notice.Display(new MessageNotice(NOTICE_TEXTS.WAITING_WORDS_SAVED + sent.Saved, IsProblem: false));
     }
 
     private static string? Problem(Selection? selection)

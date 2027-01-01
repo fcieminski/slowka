@@ -59,6 +59,9 @@ internal static class NativeMethods
     public static extern uint GetClipboardSequenceNumber();
 
     [DllImport("user32.dll")]
+    public static extern IntPtr GetClipboardOwner();
+
+    [DllImport("user32.dll")]
     public static extern bool OpenClipboard(IntPtr window);
 
     [DllImport("user32.dll")]

@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.Threading.Tasks;
 
 namespace Kotobako.Desktop;
@@ -7,12 +8,12 @@ internal sealed class CopyReader(ClipboardContents clipboard)
 {
     public async Task<string> ReadAsync(RunningProgram program)
     {
-        if (!await Keyboard.WaitForReleasedModifiersAsync() || !await IsAnsweringAsync(program)) return "";
+        if (!await IsAnsweringAsync(program) || !await Keyboard.WaitForReleasedModifiersAsync()) return "";
         var saved = await clipboard.ReadAsync();
         if (saved == null || NativeMethods.GetForegroundWindow() != program.Window) return "";
         var before = ClipboardContents.Version;
         Keyboard.PressWithControl(program.NeedsPlainCopy ? KEYS.C : KEYS.INSERT);
-        if (!await IsChangedAsync(before, program)) return "";
+        if (!await IsChangedAsync(before, program) || IsFromOtherProgram(program)) return "";
         await Task.Delay(CLIPBOARD.SETTLING);
         var text = await clipboard.TextAsync();
         await clipboard.RestoreAsync(saved);
@@ -21,13 +22,22 @@ internal sealed class CopyReader(ClipboardContents clipboard)
 
     private static async Task<bool> IsChangedAsync(uint before, RunningProgram program)
     {
-        for (var attempt = 0; attempt < CLIPBOARD.COPYING_ATTEMPTS; attempt++)
+        var clock = Stopwatch.StartNew();
+        for (var attempt = 0; attempt < CLIPBOARD.COPYING_ATTEMPTS && clock.Elapsed < CLIPBOARD.LIMIT; attempt++)
         {
             if (ClipboardContents.Version != before) return true;
             await Task.Delay(CLIPBOARD.PAUSE);
-            if (!await IsAnsweringAsync(program)) return false;
+            await IsAnsweringAsync(program);
         }
-        return false;
+        return ClipboardContents.Version != before;
+    }
+
+    private static bool IsFromOtherProgram(RunningProgram program)
+    {
+        var owner = NativeMethods.GetClipboardOwner();
+        if (owner == IntPtr.Zero || NativeMethods.GetForegroundWindow() == program.Window) return false;
+        NativeMethods.GetWindowThreadProcessId(owner, out var id);
+        return id != program.ProcessId;
     }
 
     private static Task<bool> IsAnsweringAsync(RunningProgram program) => Task.Run(() => NativeMethods.SendMessageTimeout(

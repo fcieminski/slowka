@@ -168,6 +168,7 @@ public sealed class CaptureTests : IDisposable
         Desktop.Activate(program.Window);
         program.StopAnswering(LIMITS.BUSY_PROGRAM);
         Desktop.PressShortcut();
+        kotobako.Text("Szukam…");
         Assert.Equal("orchard", website.Request("POST", "/api/capture").Text("text"));
         Assert.Equal("my own text", program.TextInClipboard);
     }

@@ -18,3 +18,5 @@ internal sealed record ChoiceNeeded(TextChoice Choice, string Origin) : CaptureO
 internal sealed record SelectionWaits(ServerFailure Failure) : CaptureOutcome;
 
 internal sealed record CaptureRefused(string Message) : CaptureOutcome;
+
+internal sealed record SentSelections(int Saved, int Stopped);

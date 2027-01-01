@@ -9,13 +9,13 @@ namespace Kotobako.Desktop;
 
 internal static class AutomationReader
 {
-    public static async Task<TextAround?> ReadAsync()
+    public static async Task<TextAround?> ReadAsync(IntPtr window)
     {
-        var reading = Task.Run(Read);
+        var reading = Task.Run(() => Read(window));
         return await Task.WhenAny(reading, Task.Delay(AUTOMATION.LIMIT)) == reading ? await reading : null;
     }
 
-    private static TextAround? Read()
+    private static TextAround? Read(IntPtr window)
     {
         IUIAutomation2 automation = new CUIAutomation8();
         automation.AutoSetFocus = 0;
@@ -24,15 +24,16 @@ internal static class AutomationReader
         return AUTOMATION.PAUSES_BEFORE_ATTEMPTS.Select(pause =>
         {
             Thread.Sleep(pause);
-            return FromFocusedElement(automation);
+            return FromFocusedElement(automation, window);
         }).FirstOrDefault(found => found != null);
     }
 
-    private static TextAround? FromFocusedElement(IUIAutomation2 automation)
+    private static TextAround? FromFocusedElement(IUIAutomation2 automation, IntPtr window)
     {
         try
         {
             var element = automation.GetFocusedElement();
+            if (NativeMethods.GetForegroundWindow() != window) return null;
             for (var level = 0; element != null && level < AUTOMATION.MAX_PARENTS; level++)
             {
                 if (element.CurrentIsPassword != 0) return AUTOMATION.PASSWORD_FIELD;

@@ -6,6 +6,7 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using Kotobako.Model;
 using Kotobako.Server;
+using Kotobako.Settings;
 using Kotobako.Words;
 using Xunit;
 
@@ -172,11 +173,11 @@ public sealed class AppModelTests : IDisposable
     {
         var model = Open();
         Assert.Equal(new SelectionWaits(ServerFailure.SignedOut), await model.CaptureAsync(SELECTION));
-        Assert.Equal(0, await model.SendWaitingAsync());
+        Assert.Equal(new SentSelections(0, 0), await model.SendWaitingAsync());
         Assert.Empty(server.Requests);
         server.Reply(HttpStatusCode.NoContent, cookie: COOKIE).ReplyWithFile(TestFiles.SAVED);
         await model.SignInAsync(WEBSITE.USUAL_ADDRESS, EMAIL, "password");
-        Assert.Equal(1, await model.SendWaitingAsync());
+        Assert.Equal(new SentSelections(1, 0), await model.SendWaitingAsync());
         Assert.Empty(Open().Waiting);
     }
 
@@ -190,13 +191,55 @@ public sealed class AppModelTests : IDisposable
         await model.CaptureAsync(SELECTION);
         await SignIn(model, email, address);
         Assert.Empty(model.Waiting);
-        Assert.Equal(0, await model.SendWaitingAsync());
+        Assert.Equal(new SentSelections(0, 0), await model.SendWaitingAsync());
         Assert.Empty(server.Requests);
 
         await SignIn(model, EMAIL.ToUpperInvariant());
         server.ReplyWithFile(TestFiles.SAVED);
-        Assert.Equal(1, await model.SendWaitingAsync());
+        Assert.Equal(new SentSelections(1, 0), await model.SendWaitingAsync());
         Assert.Empty(Open().Waiting);
+    }
+
+    [Fact]
+    public async Task SelectionsMadeAfterSessionExpiresStayWithTheirAccount()
+    {
+        var model = await SignedIn();
+        server.Refuse(HttpStatusCode.Unauthorized, "Zaloguj się jeszcze raz.");
+        await model.CaptureAsync(SELECTION with { Text = "a" });
+        await model.CaptureAsync(SELECTION with { Text = "b" });
+        await SignIn(model, OTHER_EMAIL);
+        Assert.Empty(model.Waiting);
+        await SignIn(model, EMAIL);
+        Assert.Equal(["a", "b"], model.Waiting.Select(item => item.Selection.Text));
+    }
+
+    [Fact]
+    public async Task SelectionMadeAfterSigningOutBelongsToWhoeverSignsInNext()
+    {
+        var model = await SignedIn();
+        server.Reply(HttpStatusCode.NoContent);
+        await model.SignOutAsync();
+        await model.CaptureAsync(SELECTION);
+        await SignIn(model, OTHER_EMAIL);
+        Assert.Equal(SELECTION, Assert.Single(model.Waiting).Selection);
+        server.ReplyWithFile(TestFiles.CHOICE);
+        Assert.Equal(new SentSelections(0, 1), await model.SendWaitingAsync());
+        await SignIn(model, EMAIL);
+        Assert.Empty(model.Waiting);
+    }
+
+    [Fact]
+    public async Task UnsavedSigningInChangesNothing()
+    {
+        var model = await SignedIn();
+        var unfinished = Path.Combine(folder, SETTINGS_FILES.SETTINGS + SETTINGS_FILES.UNFINISHED_SUFFIX);
+        Directory.CreateDirectory(unfinished);
+        server.Reply(HttpStatusCode.NoContent, cookie: COOKIE.Replace(TOKEN, "other-token"));
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => model.SignInAsync(WEBSITE.USUAL_ADDRESS, OTHER_EMAIL, "password"));
+        server.Requests.Clear();
+        server.ReplyWithFile(TestFiles.SAVED);
+        await model.CaptureAsync(SELECTION);
+        Assert.Equal((EMAIL, "slowka_session=" + TOKEN), (model.Email, Assert.Single(server.Requests).Cookie));
     }
 
     [Fact]
@@ -213,7 +256,7 @@ public sealed class AppModelTests : IDisposable
             server.Do(delegate { });
             signingIn = model.SignInAsync(WEBSITE.USUAL_ADDRESS, OTHER_EMAIL, "password");
         });
-        Assert.Equal(1, await model.SendWaitingAsync());
+        Assert.Equal(new SentSelections(1, 0), await model.SendWaitingAsync());
         await signingIn;
         Assert.Equal(["/api/capture", "/api/session"], server.Requests.Select(request => new Uri(request.Path).AbsolutePath));
         Assert.Empty(model.Waiting);
@@ -242,7 +285,7 @@ public sealed class AppModelTests : IDisposable
         server.Requests.Clear();
         server.ReplyWithFile(TestFiles.SAVED).ReplyWithFile(TestFiles.CHOICE).Refuse(HttpStatusCode.UnprocessableEntity, "Nie.")
             .Disconnect();
-        Assert.Equal(1, await model.SendWaitingAsync());
+        Assert.Equal(new SentSelections(1, 2), await model.SendWaitingAsync());
         Assert.Equal(["a", "b", "c", "d"], server.Requests.Select(request => Json.Read<Selection>(request.Body)!.Text));
         Assert.Equal(
             [
@@ -254,7 +297,7 @@ public sealed class AppModelTests : IDisposable
             Open().Waiting.Select(item => (item.Selection.Text, item.Reason, item.Problem)));
 
         server.ReplyWithFile(TestFiles.SAVED).ReplyWithFile(TestFiles.SAVED);
-        Assert.Equal(2, await model.SendWaitingAsync());
+        Assert.Equal(new SentSelections(2, 0), await model.SendWaitingAsync());
         Assert.Equal(["b", "c"], model.Waiting.Select(item => item.Selection.Text));
     }
 
@@ -278,10 +321,14 @@ public sealed class AppModelTests : IDisposable
         var model = await SignedIn();
         server.Disconnect();
         await model.CaptureAsync(SELECTION with { Text = "a" });
-        server.ReplyWithFile(TestFiles.SAVED).Disconnect();
-        var sending = model.SendWaitingAsync();
-        await model.CaptureAsync(SELECTION with { Text = "b" });
-        await sending;
+        var capturing = Task.CompletedTask;
+        server.Disconnect().ReplyWithFile(TestFiles.SAVED).Do(() =>
+        {
+            server.Do(delegate { });
+            capturing = model.CaptureAsync(SELECTION with { Text = "b" });
+        });
+        Assert.Equal(new SentSelections(1, 0), await model.SendWaitingAsync());
+        await capturing;
         Assert.Equal("b", Assert.Single(Open().Waiting).Selection.Text);
     }
 
@@ -295,7 +342,7 @@ public sealed class AppModelTests : IDisposable
         server.Requests.Clear();
         var removed = model.Waiting[1];
         server.Do(() => model.Forget(removed)).ReplyWithFile(TestFiles.SAVED);
-        Assert.Equal(1, await model.SendWaitingAsync());
+        Assert.Equal(new SentSelections(1, 0), await model.SendWaitingAsync());
         Assert.Equal("a", Json.Read<Selection>(Assert.Single(server.Requests).Body)!.Text);
         Assert.Empty(model.Waiting);
     }
@@ -323,7 +370,7 @@ public sealed class AppModelTests : IDisposable
         _ = isConnected ? server.Reply(HttpStatusCode.NoContent) : server.Disconnect();
         await model.SignOutAsync();
         Assert.False(Open().IsSignedIn);
-        Assert.Equal(EMAIL, Open().Email);
+        Assert.Equal("", Open().Email);
     }
 
     [Fact]

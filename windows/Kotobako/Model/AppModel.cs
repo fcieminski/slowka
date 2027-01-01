@@ -48,13 +48,14 @@ internal sealed class AppModel
         var address = ServerAddress.Parse(typedAddress)
             ?? throw new ServerException(ServerFailure.Refused, SERVER_TEXTS.WRONG_ADDRESS);
         var received = await new ServerClient(http, address).SignInAsync(email.Trim(), password);
-        token = received;
-        Save(settings with
+        var changed = settings with
         {
             Address = address.GetLeftPart(UriPartial.Authority),
             Email = email.Trim(),
             ProtectedToken = protection.Protect(received),
-        });
+        };
+        Save(changed, received);
+        waiting.Claim(Account);
     }
 
     public async Task SignOutAsync()
@@ -66,7 +67,8 @@ internal sealed class AppModel
         catch (ServerException)
         {
         }
-        ForgetToken();
+        token = null;
+        Save(settings with { Email = null, ProtectedToken = null });
     }
 
     public void ChooseHotKey(string name) => Save(settings with { HotKey = name });
@@ -82,16 +84,19 @@ internal sealed class AppModel
 
     public Task RelearnAsync(Word word) => AskAsync(client => client.RelearnAsync(word));
 
-    public async Task<int> SendWaitingAsync()
+    public async Task<SentSelections> SendWaitingAsync()
     {
         var items = Waiting.Where(item => item.Reason == WaitingReason.Connection).ToArray();
-        if (isSending || !IsSignedIn || items.Length == 0) return 0;
+        if (isSending || !IsSignedIn || items.Length == 0) return new SentSelections(0, 0);
         isSending = true;
-        var savedCount = 0;
+        var sent = new SentSelections(0, 0);
         try
         {
             foreach (var item in items)
-                if (Waiting.Contains(item) && await SendAsync(item)) savedCount++;
+            {
+                if (!Waiting.Contains(item)) continue;
+                sent = await SendAsync(item) ? sent with { Saved = sent.Saved + 1 } : sent with { Stopped = sent.Stopped + 1 };
+            }
         }
         catch (ServerException)
         {
@@ -101,7 +106,7 @@ internal sealed class AppModel
             isSending = false;
             Changed();
         }
-        return savedCount;
+        return sent;
     }
 
     public async Task<CaptureOutcome> RetryAsync(WaitingSelection item)
@@ -119,7 +124,7 @@ internal sealed class AppModel
 
     private async Task<CaptureOutcome> CaptureOrWaitAsync(Selection selection, Func<ServerClient, Task<CaptureReply>> question)
     {
-        var owner = IsSignedIn ? Account : null;
+        var owner = Email.Length == 0 ? null : Account;
         try
         {
             return Outcome(await AskAsync(question), selection.Origin);
@@ -184,10 +189,13 @@ internal sealed class AppModel
         Save(settings with { ProtectedToken = null });
     }
 
-    private void Save(SavedSettings changed)
+    private void Save(SavedSettings changed) => Save(changed, token);
+
+    private void Save(SavedSettings changed, string? newToken)
     {
         settingsFile.Save(changed);
         settings = changed;
+        token = newToken;
         Changed();
     }
 }

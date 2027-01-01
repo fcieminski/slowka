@@ -12,7 +12,7 @@ internal sealed class SelectionReader(CopyReader copyReader)
     public async Task<Selection?> ReadAsync()
     {
         var program = ActiveProgram();
-        var found = program.NeedsPlainCopy ? null : await AutomationReader.ReadAsync();
+        var found = program.NeedsPlainCopy ? null : await AutomationReader.ReadAsync(program.Window);
         if (found == AUTOMATION.PASSWORD_FIELD) return null;
         if (found != null) return SelectedText.With(found.Selected, found.Before, found.After, program.Title);
         var copied = await copyReader.ReadAsync(program);
@@ -27,11 +27,12 @@ internal sealed class SelectionReader(CopyReader copyReader)
         try
         {
             using var process = Process.GetProcessById(id);
-            return new RunningProgram(window, Title(process), PROGRAMS.COPYING_ONLY_WITH_CTRL_C.Contains(process.ProcessName));
+            return new RunningProgram(
+                window, id, Title(process), PROGRAMS.COPYING_ONLY_WITH_CTRL_C.Contains(process.ProcessName));
         }
         catch (Exception error) when (error is ArgumentException or InvalidOperationException)
         {
-            return new RunningProgram(window, "", false);
+            return new RunningProgram(window, id, "", false);
         }
     }
 

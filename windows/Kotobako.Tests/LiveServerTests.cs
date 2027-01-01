@@ -39,7 +39,7 @@ public sealed class LiveServerTests : IDisposable
         var selection = SelectedText.With("orchard", beginning, ".", "Microsoft Word");
         Assert.Equal(new SelectionWaits(ServerFailure.SignedOut), await model.CaptureAsync(selection));
         await model.SignInAsync(address!, email, Environment.GetEnvironmentVariable(PASSWORD_VARIABLE)!);
-        Assert.Equal(1, await model.SendWaitingAsync());
+        Assert.Equal(new SentSelections(1, 0), await model.SendWaitingAsync());
 
         var known = Assert.IsType<WordSaved>(await model.CaptureAsync(selection)).Saved;
         Assert.Equal(("orchard", "en", false), (known.Card.Word.Headword, known.Card.Word.Language, known.IsNew));

@@ -18,6 +18,8 @@ internal sealed class WaitingSelections(JsonFile<WaitingSelection[]> file)
     public void Mark(WaitingSelection marked, WaitingReason reason, string? problem = null) =>
         Save([.. Items.Select(item => item.Id == marked.Id ? item with { Reason = reason, Problem = problem } : item)]);
 
+    public void Claim(string owner) => Save([.. Items.Select(item => item with { Owner = item.Owner ?? owner })]);
+
     private void Save(WaitingSelection[] items)
     {
         file.Save(items);
