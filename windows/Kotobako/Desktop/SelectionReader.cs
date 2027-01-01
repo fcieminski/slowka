@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Threading.Tasks;
@@ -9,15 +10,20 @@ namespace Kotobako.Desktop;
 
 internal sealed class SelectionReader(CopyReader copyReader)
 {
+    private readonly HashSet<int> alreadyRead = [];
+
     public async Task<Selection?> ReadAsync()
     {
         var program = ActiveProgram();
         Trace.Write($"start window {program.Window} {program.Title}");
-        var found = program.NeedsPlainCopy ? null : await AutomationReader.ReadAsync(program.Window);
+        var isCopiedFirst = program.IsBusyAfterFirstReading && alreadyRead.Add(program.ProcessId);
+        var isOnlyCopied = program.NeedsPlainCopy || isCopiedFirst;
+        var found = isOnlyCopied ? null : await AutomationReader.ReadAsync(program.Window);
         Trace.Write($"automation {found?.Selected ?? "nothing"}, active {NativeMethods.GetForegroundWindow()}");
         if (found == AUTOMATION.PASSWORD_FIELD) return null;
         if (found != null) return SelectedText.With(found.Selected, found.Before, found.After, program.Title);
         var copied = await copyReader.ReadAsync(program);
+        if (isCopiedFirst) _ = AutomationReader.ReadAsync(program.Window);
         return string.IsNullOrWhiteSpace(copied) ? null : SelectedText.Alone(copied, program.Title);
     }
 
@@ -29,12 +35,11 @@ internal sealed class SelectionReader(CopyReader copyReader)
         try
         {
             using var process = Process.GetProcessById(id);
-            return new RunningProgram(
-                window, id, Title(process), PROGRAMS.COPYING_ONLY_WITH_CTRL_C.Contains(process.ProcessName));
+            return new RunningProgram(window, id, process.ProcessName, Title(process));
         }
         catch (Exception error) when (error is ArgumentException or InvalidOperationException)
         {
-            return new RunningProgram(window, id, "", false);
+            return new RunningProgram(window, id, "", "");
         }
     }
 

@@ -105,6 +105,7 @@ internal static class PROGRAMS
 {
     public const uint ANSWER_TIMEOUT = 15_000;
     public const string STORE_WINDOW = "Windows.UI.Core.CoreWindow";
+    public static readonly HashSet<string> BUSY_AFTER_FIRST_READING = new(StringComparer.OrdinalIgnoreCase) { "firefox" };
     public static readonly HashSet<string> COPYING_ONLY_WITH_CTRL_C =
         new(StringComparer.OrdinalIgnoreCase) { "Acrobat", "AcroRd32", "FoxitPDFReader", "FoxitPDFEditor", "Kindle" };
 }

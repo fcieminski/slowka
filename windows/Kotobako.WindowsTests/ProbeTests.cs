@@ -32,6 +32,13 @@ public sealed class ProbeTests
         {
             Desktop.PressShortcut();
             Assert.Equal("orchard", website.Request("POST", "/api/capture").Text("text"));
+            website.ForgetRequests();
+            Desktop.PressF2();
+            website.WaitUntilPageIsReady();
+            Desktop.PressShortcut();
+            var second = website.Request("POST", "/api/capture");
+            File.AppendAllText(Path.Combine(PATHS.PICTURES, "trace.txt"), $"SECOND {second.Text("text")} | {second.Text("context")}\n");
+            Assert.Equal("orchard", second.Text("text"));
         }
         finally
         {

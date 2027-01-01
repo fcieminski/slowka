@@ -7,7 +7,12 @@ internal sealed record HotKeyChoice(string Name, uint Modifiers, uint Key);
 
 internal sealed record TextAround(string Selected, string Before, string After);
 
-internal sealed record RunningProgram(IntPtr Window, int ProcessId, string Title, bool NeedsPlainCopy);
+internal sealed record RunningProgram(IntPtr Window, int ProcessId, string Name, string Title)
+{
+    public bool NeedsPlainCopy => PROGRAMS.COPYING_ONLY_WITH_CTRL_C.Contains(Name);
+
+    public bool IsBusyAfterFirstReading => PROGRAMS.BUSY_AFTER_FIRST_READING.Contains(Name);
+}
 
 internal sealed record ClipboardItem(uint Format, byte[] Data);
 
