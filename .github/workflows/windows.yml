@@ -37,6 +37,7 @@ jobs:
       - name: Test the program on the desktop
         run: |
           Set-DisplayResolution -Width 1920 -Height 1080 -Force
+          dotnet run --project Kotobako.WindowsTests -c Release --no-build -- -class Kotobako.WindowsTests.ProbeTests
           dotnet run --project Kotobako.WindowsTests -c Release --no-build
       - uses: actions/upload-artifact@v7
         if: always()

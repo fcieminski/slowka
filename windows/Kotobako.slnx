@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="Kotobako/Kotobako.csproj" />
+  <Project Path="Kotobako.Probe/Kotobako.Probe.csproj" />
   <Project Path="Kotobako.Tests/Kotobako.Tests.csproj" />
   <Project Path="Kotobako.WindowsTests/Kotobako.WindowsTests.csproj" />
 </Solution>

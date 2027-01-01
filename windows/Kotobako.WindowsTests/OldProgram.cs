@@ -40,6 +40,7 @@ internal sealed class OldProgram : IDisposable
         protected override void OnKeyDown(KeyEventArgs e)
         {
             base.OnKeyDown(e);
+            Console.WriteLine($"Old program: {e.KeyData}");
             if (e is { Control: true, KeyCode: Keys.Insert or Keys.C }) Clipboard.SetText(selected);
         }
     }

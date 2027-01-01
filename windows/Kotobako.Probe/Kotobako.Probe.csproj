@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Kotobako.Probe</RootNamespace>
+    <ApplicationManifest>../Kotobako/app.manifest</ApplicationManifest>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Interop.UIAutomationClient" Version="10.19041.0" ExcludeAssets="build;runtime" PrivateAssets="all" />
+    <Compile Include="../Kotobako/Kotobako.constants.cs;../Kotobako/IsExternalInit.cs;../Kotobako/Words/*.constants.cs" LinkBase="Kotobako" />
+    <Compile Include="../Kotobako/Desktop/AutomationReader.cs;../Kotobako/Desktop/ClipboardContents.cs;../Kotobako/Desktop/CopyReader.cs;../Kotobako/Desktop/Keyboard.cs;../Kotobako/Desktop/NativeMethods.cs;../Kotobako/Desktop/HotKey.cs;../Kotobako/Desktop/Desktop.*.cs" LinkBase="Kotobako" />
+  </ItemGroup>
+  <Target Name="EmbedAutomationTypes" AfterTargets="ResolveReferences" BeforeTargets="FindReferenceAssembliesForReferences">
+    <ItemGroup>
+      <ReferencePath Condition="'%(FileName)' == 'Interop.UIAutomationClient'">
+        <EmbedInteropTypes>true</EmbedInteropTypes>
+      </ReferencePath>
+    </ItemGroup>
+  </Target>
+</Project>
