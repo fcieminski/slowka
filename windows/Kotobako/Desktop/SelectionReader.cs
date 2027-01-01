@@ -23,7 +23,7 @@ internal sealed class SelectionReader(CopyReader copyReader)
         if (found == AUTOMATION.PASSWORD_FIELD) return null;
         if (found != null) return SelectedText.With(found.Selected, found.Before, found.After, program.Title);
         var copied = await copyReader.ReadAsync(program);
-        if (isCopiedFirst) _ = AutomationReader.ReadAsync(program.Window);
+        if (isCopiedFirst) _ = AutomationReader.WakeAsync(program.Window);
         return string.IsNullOrWhiteSpace(copied) ? null : SelectedText.Alone(copied, program.Title);
     }
 

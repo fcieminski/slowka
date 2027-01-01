@@ -15,12 +15,41 @@ internal static class AutomationReader
         return await Task.WhenAny(reading, Task.Delay(AUTOMATION.LIMIT)) == reading ? await reading : null;
     }
 
+    public static Task WakeAsync(IntPtr window) => Task.Run(() =>
+    {
+        var automation = Connect();
+        return AUTOMATION.PAUSES_WHEN_WAKING.Any(pause =>
+        {
+            Thread.Sleep(pause);
+            return IsTextFocused(automation, window);
+        });
+    });
+
+    private static IUIAutomation2 Connect() => new CUIAutomation8
+    {
+        AutoSetFocus = 0,
+        ConnectionTimeout = AUTOMATION.CONNECTION_TIMEOUT,
+        TransactionTimeout = AUTOMATION.ANSWER_TIMEOUT,
+    };
+
+    private static bool IsTextFocused(IUIAutomation2 automation, IntPtr window)
+    {
+        try
+        {
+            var element = automation.GetFocusedElement();
+            Trace.Write($"waking {element?.CurrentClassName} {Selection(element)?.Length}");
+            return NativeMethods.GetForegroundWindow() == window && Selection(element)?.Length >= 0;
+        }
+        catch (Exception error)
+        {
+            Trace.Write("waking " + error.Message);
+            return false;
+        }
+    }
+
     private static TextAround? Read(IntPtr window)
     {
-        IUIAutomation2 automation = new CUIAutomation8();
-        automation.AutoSetFocus = 0;
-        automation.ConnectionTimeout = AUTOMATION.CONNECTION_TIMEOUT;
-        automation.TransactionTimeout = AUTOMATION.ANSWER_TIMEOUT;
+        var automation = Connect();
         return AUTOMATION.PAUSES_BEFORE_ATTEMPTS.Select(pause =>
         {
             Thread.Sleep(pause);
@@ -52,7 +81,7 @@ internal static class AutomationReader
 
     private static TextAround? FromElement(IUIAutomationElement element)
     {
-        var selected = (element.GetCurrentPattern(AUTOMATION.TEXT_PATTERN) as IUIAutomationTextPattern)?.GetSelection();
+        var selected = Selection(element);
         if (selected == null || selected.Length == 0) return null;
         var range = selected.GetElement(0);
         var text = range.GetText(2 * TEXT_LIMITS.SELECTION + 1);
@@ -69,6 +98,9 @@ internal static class AutomationReader
             TextPatternRangeEndpoint.TextPatternRangeEndpoint_End);
         return new TextAround(text, WholeText(before), WholeText(after));
     }
+
+    private static IUIAutomationTextRangeArray? Selection(IUIAutomationElement? element) =>
+        (element?.GetCurrentPattern(AUTOMATION.TEXT_PATTERN) as IUIAutomationTextPattern)?.GetSelection();
 
     private static string WholeText(IUIAutomationTextRange range)
     {

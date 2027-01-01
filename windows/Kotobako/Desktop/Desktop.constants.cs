@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Kotobako.Desktop;
 
@@ -75,6 +76,7 @@ internal static class AUTOMATION
     public const uint ANSWER_TIMEOUT = 1000;
     public static readonly TextAround PASSWORD_FIELD = new("", "", "");
     public static readonly int[] PAUSES_BEFORE_ATTEMPTS = [0, 100, 200, 300, 500];
+    public static readonly int[] PAUSES_WHEN_WAKING = [0, .. Enumerable.Repeat(1000, 10)];
     public static readonly TimeSpan LIMIT = TimeSpan.FromSeconds(2.5);
 }
 

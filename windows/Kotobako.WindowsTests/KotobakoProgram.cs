@@ -45,7 +45,7 @@ internal sealed class KotobakoProgram : IDisposable
     public AutomationElement Choice() =>
         Wait.For("choice", () => Windows().FirstOrDefault(window => window.Current.Name == CHOICE_TITLE));
 
-    public bool HasWindows => Desktop.HasVisibleWindow(process.Id);
+    public bool HasWindows => Desktop.VisibleWindows(process.Id).Count > 0;
 
     public bool IsRunning => !process.HasExited;
 
@@ -76,9 +76,5 @@ internal sealed class KotobakoProgram : IDisposable
         .Select(window => window.FindFirst(TreeScope.Descendants, condition))
         .FirstOrDefault(found => found != null));
 
-    private AutomationElement[] Windows()
-    {
-        var isMine = new PropertyCondition(AutomationElement.ProcessIdProperty, process.Id);
-        return [.. AutomationElement.RootElement.FindAll(TreeScope.Children, isMine).Cast<AutomationElement>()];
-    }
+    private AutomationElement[] Windows() => [.. Desktop.VisibleWindows(process.Id).Select(AutomationElement.FromHandle)];
 }

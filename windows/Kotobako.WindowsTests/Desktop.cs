@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
@@ -39,16 +40,16 @@ internal static class Desktop
         SendMessage(window, 0, IntPtr.Zero, IntPtr.Zero);
     }
 
-    public static bool HasVisibleWindow(int processId)
+    public static List<IntPtr> VisibleWindows(int processId)
     {
-        var isFound = false;
+        var found = new List<IntPtr>();
         EnumWindows((window, _) =>
         {
             GetWindowThreadProcessId(window, out var id);
-            isFound |= id == processId && IsWindowVisible(window);
-            return !isFound;
+            if (id == processId && IsWindowVisible(window)) found.Add(window);
+            return true;
         }, IntPtr.Zero);
-        return isFound;
+        return found;
     }
 
     public static void PressShortcut() => Press(F8, CONTROL);
