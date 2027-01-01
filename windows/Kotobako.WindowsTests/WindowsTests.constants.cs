@@ -32,7 +32,7 @@ internal static class PATHS
 internal static class LIMITS
 {
     public static readonly TimeSpan PROGRAM_START = TimeSpan.FromSeconds(60);
-    public static readonly TimeSpan ANSWER = TimeSpan.FromSeconds(15);
+    public static readonly TimeSpan ANSWER = TimeSpan.FromSeconds(30);
     public static readonly TimeSpan PAUSE = TimeSpan.FromMilliseconds(50);
     public static readonly TimeSpan DRAWING = TimeSpan.FromMilliseconds(400);
     public static readonly TimeSpan BUSY_PROGRAM = TimeSpan.FromSeconds(5);

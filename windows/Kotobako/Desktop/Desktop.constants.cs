@@ -90,7 +90,7 @@ internal static class CLIPBOARD
     public static readonly string[] SECRET_MARKS = [NOT_FOR_HISTORY, "Clipboard Viewer Ignore"];
     public static readonly string[] LINKED_TO_PROGRAM = ["DataObject", "Ole Private Data"];
     public static readonly TimeSpan PAUSE = TimeSpan.FromMilliseconds(20);
-    public static readonly TimeSpan LIMIT = TimeSpan.FromSeconds(8);
+    public static readonly TimeSpan LIMIT = TimeSpan.FromSeconds(20);
     public static readonly TimeSpan SETTLING = TimeSpan.FromMilliseconds(50);
 
     private const uint LAST_STANDARD_FORMAT = 17;
@@ -103,7 +103,7 @@ internal static class CLIPBOARD
 
 internal static class PROGRAMS
 {
-    public const uint ANSWER_TIMEOUT = 5000;
+    public const uint ANSWER_TIMEOUT = 15_000;
     public const string STORE_WINDOW = "Windows.UI.Core.CoreWindow";
     public static readonly HashSet<string> COPYING_ONLY_WITH_CTRL_C =
         new(StringComparer.OrdinalIgnoreCase) { "Acrobat", "AcroRd32", "FoxitPDFReader", "FoxitPDFEditor", "Kindle" };
