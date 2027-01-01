@@ -36,13 +36,10 @@ internal static class AutomationReader
     {
         try
         {
-            var element = automation.GetFocusedElement();
-            Trace.Write($"waking {element?.CurrentClassName} {Selection(element)?.Length}");
-            return NativeMethods.GetForegroundWindow() == window && Selection(element)?.Length >= 0;
+            return Selection(automation.GetFocusedElement()) != null && NativeMethods.GetForegroundWindow() == window;
         }
-        catch (Exception error)
+        catch (Exception)
         {
-            Trace.Write("waking " + error.Message);
             return false;
         }
     }
@@ -62,7 +59,6 @@ internal static class AutomationReader
         try
         {
             var element = automation.GetFocusedElement();
-            Trace.Write($"focused {element?.CurrentClassName}, active {NativeMethods.GetForegroundWindow()}");
             if (NativeMethods.GetForegroundWindow() != window) return null;
             for (var level = 0; element != null && level < AUTOMATION.MAX_PARENTS; level++)
             {
@@ -72,9 +68,8 @@ internal static class AutomationReader
             }
             return null;
         }
-        catch (Exception error)
+        catch (Exception)
         {
-            Trace.Write("automation " + error.Message);
             return null;
         }
     }

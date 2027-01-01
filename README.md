@@ -69,7 +69,7 @@ Całość to jeden plik, `Kotobako.exe`. Niczego nie instaluje, a po uruchomieni
 Plik powstaje w `Kotobako/bin/Release/net48`. Program nie ma podpisu, więc przy pierwszym uruchomieniu Windows pokaże ostrzeżenie. Kliknij „Więcej informacji”, a potem „Uruchom mimo to”. Na części nowych komputerów z Windowsem 11 działa funkcja Smart App Control, która blokuje niepodpisane programy bez takiego przycisku, i tam Kotobako na razie nie zadziała.
 
 - Z niektórych programów, na przykład z Acrobata, słowo przychodzi bez zdania. Kotobako kopiuje je wtedy przez schowek i zaraz przywraca to, co w nim było.
-- W Firefoksie pierwsze słowo po uruchomieniu przeglądarki też przychodzi bez zdania. Następne mają już zdanie.
+- W Firefoksie pierwsze słowo po uruchomieniu przeglądarki też przychodzi bez zdania. Słowa zapisane co najmniej kilka sekund później mają już zdanie.
 - W oknach uruchomionych jako administrator skrót nie działa.
 - Inny skrót wybierasz w ustawieniach programu.
 

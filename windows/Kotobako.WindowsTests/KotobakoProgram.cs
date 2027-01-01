@@ -30,8 +30,6 @@ internal sealed class KotobakoProgram : IDisposable
     {
         var start = new ProcessStartInfo(PATHS.PROGRAM, arguments) { UseShellExecute = false };
         start.Environment["KOTOBAKO_DATA"] = folder;
-        Directory.CreateDirectory(PATHS.PICTURES);
-        start.Environment["KOTOBAKO_TRACE"] = Path.Combine(PATHS.PICTURES, "trace.txt");
         return Process.Start(start)!;
     }
 
