@@ -204,11 +204,12 @@ public sealed class CaptureTests : IDisposable
     }
 
     [Theory]
-    [InlineData(true, false)]
-    [InlineData(false, true)]
-    public void PasswordIsNeverSent(bool hasPasswordField, bool isCopyingSecrets)
+    [InlineData(true, null)]
+    [InlineData(false, "ExcludeClipboardContentFromMonitorProcessing")]
+    [InlineData(false, "Clipboard Viewer Ignore")]
+    public void PasswordIsNeverSent(bool hasPasswordField, string? secretMark)
     {
-        using var program = new OldProgram("orchard", "my own text", hasPasswordField, isCopyingSecrets);
+        using var program = new OldProgram("orchard", "my own text", hasPasswordField, secretMark);
         Desktop.Activate(program.Window);
         Desktop.PressShortcut();
         kotobako.Text("Nie widzę zaznaczonego tekstu. Zaznacz słowo i wciśnij skrót jeszcze raz.");

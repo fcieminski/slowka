@@ -11,8 +11,6 @@ internal sealed class ClipboardContents(IntPtr window)
 {
     private const int MAX_FORMAT_NAME = 256;
 
-    private static uint NotForHistory => NativeMethods.RegisterClipboardFormat(CLIPBOARD.NOT_FOR_HISTORY);
-
     public static uint Version => NativeMethods.GetClipboardSequenceNumber();
 
     public Task<ClipboardItem[]?> ReadAsync() => OpenedAsync(() =>
@@ -26,13 +24,13 @@ internal sealed class ClipboardContents(IntPtr window)
     });
 
     public Task<string?> TextAsync() => OpenedAsync(() =>
-        !Formats().Contains(NotForHistory) && Item(CLIPBOARD.TEXT) is { } item ? Text(item.Data) : "");
+        !IsSecret() && Item(CLIPBOARD.TEXT) is { } item ? Text(item.Data) : "");
 
     public Task<object?> RestoreAsync(ClipboardItem[] items) => OpenedAsync<object>(() =>
     {
         NativeMethods.EmptyClipboard();
         foreach (var item in items) Put(item);
-        if (items.Length > 0) Put(new ClipboardItem(NotForHistory, [0]));
+        if (items.Length > 0) Put(new ClipboardItem(NativeMethods.RegisterClipboardFormat(CLIPBOARD.NOT_FOR_HISTORY), [0]));
         return items;
     });
 
@@ -55,6 +53,8 @@ internal sealed class ClipboardContents(IntPtr window)
         }
         return null;
     }
+
+    private static bool IsSecret() => Formats().Any(format => CLIPBOARD.SECRET_MARKS.Contains(Name(format)));
 
     private static ClipboardItem[] Items(uint[] formats) => [.. formats
         .Where(format => CLIPBOARD.IsCopyable(format) && !CLIPBOARD.LINKED_TO_PROGRAM.Contains(Name(format)))

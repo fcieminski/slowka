@@ -10,9 +10,9 @@ internal sealed class OldProgram : IDisposable
     private readonly Form form;
     private readonly Thread thread;
 
-    public OldProgram(string selected, string inClipboard, bool hasPasswordField = false, bool isCopyingSecrets = false)
+    public OldProgram(string selected, string inClipboard, bool hasPasswordField = false, string? secretMark = null)
     {
-        form = new CopyingForm(selected, isCopyingSecrets) { Text = "Old program", TopMost = true, KeyPreview = true };
+        form = new CopyingForm(selected, secretMark) { Text = "Old program", TopMost = true, KeyPreview = true };
         if (hasPasswordField) form.Controls.Add(new TextBox { UseSystemPasswordChar = true, Text = selected });
         using var isShown = new ManualResetEventSlim();
         form.Shown += (_, _) =>
@@ -38,14 +38,14 @@ internal sealed class OldProgram : IDisposable
         thread.Join();
     }
 
-    private sealed class CopyingForm(string selected, bool isCopyingSecrets) : Form
+    private sealed class CopyingForm(string selected, string? secretMark) : Form
     {
         protected override void OnKeyDown(KeyEventArgs e)
         {
             base.OnKeyDown(e);
             if (e is not { Control: true, KeyCode: Keys.Insert or Keys.C }) return;
             var copied = new DataObject(DataFormats.UnicodeText, selected);
-            if (isCopyingSecrets) copied.SetData("ExcludeClipboardContentFromMonitorProcessing", new MemoryStream([0]));
+            if (secretMark != null) copied.SetData(secretMark, new MemoryStream([0]));
             Clipboard.SetDataObject(copied, copy: true);
         }
     }

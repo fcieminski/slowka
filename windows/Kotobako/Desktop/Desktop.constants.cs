@@ -87,6 +87,7 @@ internal static class CLIPBOARD
     public const int OPENING_ATTEMPTS = 10;
     public const int COPYING_ATTEMPTS = 60;
     public const string NOT_FOR_HISTORY = "ExcludeClipboardContentFromMonitorProcessing";
+    public static readonly string[] SECRET_MARKS = [NOT_FOR_HISTORY, "Clipboard Viewer Ignore"];
     public static readonly string[] LINKED_TO_PROGRAM = ["DataObject", "Ole Private Data"];
     public static readonly TimeSpan PAUSE = TimeSpan.FromMilliseconds(20);
     public static readonly TimeSpan LIMIT = TimeSpan.FromSeconds(8);
