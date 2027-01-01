@@ -15,6 +15,7 @@ public sealed class AppModelTests : IDisposable
 {
     private const string TOKEN = "abc-123";
     private const string EMAIL = "ala@example.com";
+    private const string OTHER_EMAIL = "ola@example.com";
     private const string COOKIE = $"slowka_session={TOKEN}; Max-Age=34560000; Path=/; Secure; HttpOnly; SameSite=Strict";
     private static readonly Selection SELECTION = new("借りました", "本を二冊借りました。", 5, "Google Chrome");
 
@@ -32,10 +33,15 @@ public sealed class AppModelTests : IDisposable
     private async Task<AppModel> SignedIn()
     {
         var model = Open();
-        server.Reply(HttpStatusCode.NoContent, cookie: COOKIE);
-        await model.SignInAsync(WEBSITE.USUAL_ADDRESS, EMAIL, "password");
-        server.Requests.Clear();
+        await SignIn(model, EMAIL);
         return model;
+    }
+
+    private async Task SignIn(AppModel model, string email, string address = WEBSITE.USUAL_ADDRESS)
+    {
+        server.Reply(HttpStatusCode.NoContent, cookie: COOKIE);
+        await model.SignInAsync(address, email, "password");
+        server.Requests.Clear();
     }
 
     [Fact]
@@ -172,6 +178,47 @@ public sealed class AppModelTests : IDisposable
         await model.SignInAsync(WEBSITE.USUAL_ADDRESS, EMAIL, "password");
         Assert.Equal(1, await model.SendWaitingAsync());
         Assert.Empty(Open().Waiting);
+    }
+
+    [Theory]
+    [InlineData(OTHER_EMAIL, WEBSITE.USUAL_ADDRESS)]
+    [InlineData(EMAIL, "https://example.com")]
+    public async Task WaitingSelectionIsNeverSentToOtherAccount(string email, string address)
+    {
+        var model = await SignedIn();
+        server.Disconnect();
+        await model.CaptureAsync(SELECTION);
+        await SignIn(model, email, address);
+        Assert.Empty(model.Waiting);
+        Assert.Equal(0, await model.SendWaitingAsync());
+        Assert.Empty(server.Requests);
+
+        await SignIn(model, EMAIL.ToUpperInvariant());
+        server.ReplyWithFile(TestFiles.SAVED);
+        Assert.Equal(1, await model.SendWaitingAsync());
+        Assert.Empty(Open().Waiting);
+    }
+
+    [Fact]
+    public async Task ChangingAccountStopsSending()
+    {
+        var model = await SignedIn();
+        server.Disconnect().Disconnect();
+        await model.CaptureAsync(SELECTION with { Text = "a" });
+        await model.CaptureAsync(SELECTION with { Text = "b" });
+        server.Requests.Clear();
+        var signingIn = Task.CompletedTask;
+        server.Reply(HttpStatusCode.NoContent, cookie: COOKIE).ReplyWithFile(TestFiles.SAVED).Do(() =>
+        {
+            server.Do(delegate { });
+            signingIn = model.SignInAsync(WEBSITE.USUAL_ADDRESS, OTHER_EMAIL, "password");
+        });
+        Assert.Equal(1, await model.SendWaitingAsync());
+        await signingIn;
+        Assert.Equal(["/api/capture", "/api/session"], server.Requests.Select(request => new Uri(request.Path).AbsolutePath));
+        Assert.Empty(model.Waiting);
+        await SignIn(model, EMAIL);
+        Assert.Equal("b", Assert.Single(model.Waiting).Selection.Text);
     }
 
     [Fact]

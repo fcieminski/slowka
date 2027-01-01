@@ -39,7 +39,9 @@ internal sealed class AppModel
 
     public bool IsSignedIn => token != null;
 
-    public WaitingSelection[] Waiting => [.. waiting.Items];
+    public WaitingSelection[] Waiting => [.. waiting.Items.Where(item => item.Owner == null || item.Owner == Account)];
+
+    private string Account => $"{Email.ToLowerInvariant()} {Address}";
 
     public async Task SignInAsync(string typedAddress, string email, string password)
     {
@@ -89,7 +91,7 @@ internal sealed class AppModel
         try
         {
             foreach (var item in items)
-                if (waiting.Items.Contains(item) && await SendAsync(item)) savedCount++;
+                if (Waiting.Contains(item) && await SendAsync(item)) savedCount++;
         }
         catch (ServerException)
         {
@@ -117,6 +119,7 @@ internal sealed class AppModel
 
     private async Task<CaptureOutcome> CaptureOrWaitAsync(Selection selection, Func<ServerClient, Task<CaptureReply>> question)
     {
+        var owner = IsSignedIn ? Account : null;
         try
         {
             return Outcome(await AskAsync(question), selection.Origin);
@@ -127,7 +130,7 @@ internal sealed class AppModel
         }
         catch (ServerException error)
         {
-            waiting.Add(selection);
+            waiting.Add(selection, owner);
             Changed();
             return new SelectionWaits(error.Failure);
         }

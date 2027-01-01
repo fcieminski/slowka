@@ -53,7 +53,7 @@ internal static class Desktop
     public static void ClickInside(IntPtr window)
     {
         GetWindowRect(window, out var area);
-        SetCursorPos((area.Left + area.Right) / 2, (area.Top + area.Bottom) * 3 / 4);
+        SetCursorPos((area.Left + area.Right) / 2, (3 * area.Top + 2 * area.Bottom) / 5);
         mouse_event(MOUSE_DOWN, 0, 0, 0, UIntPtr.Zero);
         mouse_event(MOUSE_UP, 0, 0, 0, UIntPtr.Zero);
     }

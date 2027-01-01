@@ -72,6 +72,7 @@ internal static class AUTOMATION
     public const int MAX_PARAGRAPH = 20_000;
     public const uint CONNECTION_TIMEOUT = 300;
     public const uint ANSWER_TIMEOUT = 1000;
+    public static readonly TextAround PASSWORD_FIELD = new("", "", "");
     public static readonly int[] PAUSES_BEFORE_ATTEMPTS = [0, 100, 200, 300, 500];
     public static readonly TimeSpan LIMIT = TimeSpan.FromSeconds(2.5);
 }

@@ -146,6 +146,16 @@ public sealed class CaptureTests : IDisposable
     }
 
     [Fact]
+    public void PasswordIsNeverCopied()
+    {
+        using var program = new OldProgram(selected: "orchard", inClipboard: "my own text", hasPasswordField: true);
+        Desktop.Activate(program.Window);
+        Desktop.PressShortcut();
+        kotobako.Text("Nie widzę zaznaczonego tekstu. Zaznacz słowo i wciśnij skrót jeszcze raz.");
+        Assert.Equal("my own text", program.TextInClipboard);
+    }
+
+    [Fact]
     public void NoticeFitsOnScreenInCorner()
     {
         using var program = new OldProgram(selected: "orchard", inClipboard: "text");

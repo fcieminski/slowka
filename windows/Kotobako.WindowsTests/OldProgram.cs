@@ -9,9 +9,10 @@ internal sealed class OldProgram : IDisposable
     private readonly Form form;
     private readonly Thread thread;
 
-    public OldProgram(string selected, string inClipboard)
+    public OldProgram(string selected, string inClipboard, bool hasPasswordField = false)
     {
         form = new CopyingForm(selected) { Text = "Old program", TopMost = true, KeyPreview = true };
+        if (hasPasswordField) form.Controls.Add(new TextBox { UseSystemPasswordChar = true, Text = selected });
         using var isShown = new ManualResetEventSlim();
         form.Shown += (_, _) =>
         {

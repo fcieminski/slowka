@@ -14,7 +14,7 @@ internal static class Wait
             if (find() is { } found) return found;
             Thread.Sleep(LIMITS.PAUSE);
         }
-        Desktop.TakePicture("missing-" + what);
+        Desktop.TakePicture($"missing-{what}-{Guid.NewGuid().ToString()[..4]}");
         throw new TimeoutException("Did not appear: " + what);
     }
 

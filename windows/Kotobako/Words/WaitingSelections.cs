@@ -10,8 +10,8 @@ internal sealed class WaitingSelections(JsonFile<WaitingSelection[]> file)
 {
     public IReadOnlyList<WaitingSelection> Items { get; private set; } = file.Load() ?? [];
 
-    public void Add(Selection selection) =>
-        Save([.. Items, new WaitingSelection(Guid.NewGuid(), selection, WaitingReason.Connection, null)]);
+    public void Add(Selection selection, string? owner) =>
+        Save([.. Items, new WaitingSelection(Guid.NewGuid(), selection, WaitingReason.Connection, null, owner)]);
 
     public void Remove(WaitingSelection removed) => Save([.. Items.Where(item => item.Id != removed.Id)]);
 

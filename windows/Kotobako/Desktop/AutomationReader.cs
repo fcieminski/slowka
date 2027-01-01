@@ -35,7 +35,7 @@ internal static class AutomationReader
             var element = automation.GetFocusedElement();
             for (var level = 0; element != null && level < AUTOMATION.MAX_PARENTS; level++)
             {
-                if (element.CurrentIsPassword != 0) return null;
+                if (element.CurrentIsPassword != 0) return AUTOMATION.PASSWORD_FIELD;
                 if (FromElement(element) is { } found) return found;
                 element = automation.ControlViewWalker.GetParentElement(element);
             }

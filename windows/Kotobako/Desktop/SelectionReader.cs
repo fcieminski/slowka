@@ -12,8 +12,9 @@ internal sealed class SelectionReader(CopyReader copyReader)
     public async Task<Selection?> ReadAsync()
     {
         var program = ActiveProgram();
-        if (!program.NeedsPlainCopy && await AutomationReader.ReadAsync() is { } found)
-            return SelectedText.With(found.Selected, found.Before, found.After, program.Title);
+        var found = program.NeedsPlainCopy ? null : await AutomationReader.ReadAsync();
+        if (found == AUTOMATION.PASSWORD_FIELD) return null;
+        if (found != null) return SelectedText.With(found.Selected, found.Before, found.After, program.Title);
         var copied = await copyReader.ReadAsync(program);
         return string.IsNullOrWhiteSpace(copied) ? null : SelectedText.Alone(copied, program.Title);
     }
