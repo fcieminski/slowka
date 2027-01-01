@@ -27,11 +27,11 @@ internal sealed class SelectionReader(CopyReader copyReader)
         try
         {
             using var process = Process.GetProcessById(id);
-            return new RunningProgram(Title(process), PROGRAMS.COPYING_ONLY_WITH_CTRL_C.Contains(process.ProcessName));
+            return new RunningProgram(window, Title(process), PROGRAMS.COPYING_ONLY_WITH_CTRL_C.Contains(process.ProcessName));
         }
         catch (Exception error) when (error is ArgumentException or InvalidOperationException)
         {
-            return new RunningProgram("", false);
+            return new RunningProgram(window, "", false);
         }
     }
 

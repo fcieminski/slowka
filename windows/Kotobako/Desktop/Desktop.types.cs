@@ -7,7 +7,7 @@ internal sealed record HotKeyChoice(string Name, uint Modifiers, uint Key);
 
 internal sealed record TextAround(string Selected, string Before, string After);
 
-internal sealed record RunningProgram(string Title, bool NeedsPlainCopy);
+internal sealed record RunningProgram(IntPtr Window, string Title, bool NeedsPlainCopy);
 
 internal sealed record ClipboardItem(uint Format, byte[] Data);
 

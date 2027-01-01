@@ -174,6 +174,19 @@ public sealed class CaptureTests : IDisposable
     }
 
     [Fact]
+    public void WordIsNotCopiedFromWindowOpenedMeanwhile()
+    {
+        using var busy = new OldProgram(selected: "orchard", inClipboard: "my own text");
+        Desktop.Activate(busy.Window);
+        busy.StopAnswering(LIMITS.BUSY_PROGRAM);
+        Desktop.PressShortcut();
+        using var other = new OldProgram(selected: "secret", inClipboard: "my own text");
+        Desktop.Activate(other.Window);
+        kotobako.Text("Nie widzę zaznaczonego tekstu. Zaznacz słowo i wciśnij skrót jeszcze raz.");
+        Assert.Equal("my own text", other.TextInClipboard);
+    }
+
+    [Fact]
     public void PasswordIsNeverCopied()
     {
         using var program = new OldProgram(selected: "orchard", inClipboard: "my own text", hasPasswordField: true);
