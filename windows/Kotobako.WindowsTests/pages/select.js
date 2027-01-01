@@ -1,5 +1,11 @@
 const selectWord = () => {
-  getSelection().selectAllChildren(document.getElementById('word'));
+  const word = document.getElementById('word');
+  if (word instanceof HTMLInputElement) {
+    word.focus();
+    word.select();
+  } else {
+    getSelection().selectAllChildren(word);
+  }
   fetch('ready', { method: 'POST' });
 };
 const waiting = setInterval(() => {

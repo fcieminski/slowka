@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.Linq;
+using System.Threading;
 using System.Windows.Automation;
 using Xunit;
 
@@ -52,6 +53,7 @@ public sealed class CaptureTests : IDisposable
         Assert.Equal("orchard", website.Request("POST", "/api/capture").Text("text"));
         kotobako.Button("Cofnij");
         website.ForgetRequests();
+        Thread.Sleep(LIMITS.READING_ON);
         Desktop.PressF2();
         website.WaitUntilPageIsReady();
         Desktop.PressShortcut();
@@ -214,6 +216,17 @@ public sealed class CaptureTests : IDisposable
         Desktop.PressShortcut();
         kotobako.Text("Nie widzę zaznaczonego tekstu. Zaznacz słowo i wciśnij skrót jeszcze raz.");
         Assert.Equal("my own text", program.TextInClipboard);
+    }
+
+    [Theory]
+    [MemberData(nameof(Browsers))]
+    public void PasswordIsNotSentFromBrowser(string name)
+    {
+        using var browser = Browser.ALL[name].Open(PAGES.PASSWORD);
+        website.WaitUntilPageIsReady();
+        Desktop.PressShortcut();
+        kotobako.Text("Nie widzę zaznaczonego tekstu. Zaznacz słowo i wciśnij skrót jeszcze raz.");
+        Desktop.TakePicture("password-" + name);
     }
 
     [Fact]

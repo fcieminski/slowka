@@ -15,6 +15,7 @@ internal static class PAGES
     public const string ENGLISH = "english.html";
     public const string JAPANESE = "japanese.html";
     public const string SENTENCE = "sentence.html";
+    public const string PASSWORD = "password.html";
     public const string PDF = "word.pdf";
     public const double WORD_IN_PDF = 0.27;
 }
@@ -36,5 +37,6 @@ internal static class LIMITS
     public static readonly TimeSpan PAUSE = TimeSpan.FromMilliseconds(50);
     public static readonly TimeSpan DRAWING = TimeSpan.FromMilliseconds(400);
     public static readonly TimeSpan BUSY_PROGRAM = TimeSpan.FromSeconds(5);
+    public static readonly TimeSpan READING_ON = TimeSpan.FromSeconds(5);
     public static readonly TimeSpan AFTER_DRAWING_PDF = TimeSpan.FromSeconds(2);
 }

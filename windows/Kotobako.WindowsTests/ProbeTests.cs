@@ -33,6 +33,7 @@ public sealed class ProbeTests
             Desktop.PressShortcut();
             Assert.Equal("orchard", website.Request("POST", "/api/capture").Text("text"));
             website.ForgetRequests();
+            Thread.Sleep(LIMITS.READING_ON);
             Desktop.PressF2();
             website.WaitUntilPageIsReady();
             Desktop.PressShortcut();
