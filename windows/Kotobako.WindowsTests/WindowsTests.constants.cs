@@ -16,6 +16,7 @@ internal static class PAGES
     public const string JAPANESE = "japanese.html";
     public const string SENTENCE = "sentence.html";
     public const string PDF = "word.pdf";
+    public const double WORD_IN_PDF = 0.27;
 }
 
 internal static class PATHS

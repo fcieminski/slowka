@@ -18,23 +18,33 @@ internal static class Desktop
     private const byte A = 0x41;
     private const byte ALT = 0x12;
     private const byte ESCAPE = 0x1B;
+    private const byte F2 = 0x71;
     private const byte F4 = 0x73;
     private const byte F8 = 0x77;
     private const uint KEY_UP = 2;
     private const uint EXTENDED_KEY = 1;
+    private const uint MOUSE_MOVE = 1;
     private const uint MOUSE_DOWN = 2;
     private const uint MOUSE_UP = 4;
-    private const uint FOREGROUND_LOCK_TIMEOUT = 0x2001;
+
+    private static readonly IntPtr MESSAGE_ONLY = new(-3);
 
     public static IntPtr ActiveWindow => GetForegroundWindow();
 
-    public static void AllowChangingActiveWindow() => SystemParametersInfo(FOREGROUND_LOCK_TIMEOUT, 0, IntPtr.Zero, 0);
+    public static void WaitUntilStarted(string messageWindow)
+    {
+        var window = IntPtr.Zero;
+        Wait.Until(messageWindow, () => (window = FindWindowEx(MESSAGE_ONLY, IntPtr.Zero, null, messageWindow)) != IntPtr.Zero);
+        SendMessage(window, 0, IntPtr.Zero, IntPtr.Zero);
+    }
 
     public static void PressShortcut() => Press(F8, CONTROL);
 
     public static void PressEscape() => Press(ESCAPE);
 
     public static void PressAltF4() => Press(F4, ALT);
+
+    public static void PressF2() => Press(F2);
 
     public static void SelectAll() => Press(A, CONTROL);
 
@@ -46,16 +56,24 @@ internal static class Desktop
 
     public static void Activate(IntPtr window)
     {
-        SetForegroundWindow(window);
-        Wait.Until("active window", () => ActiveWindow == window);
+        Wait.Until("active window", () =>
+        {
+            mouse_event(MOUSE_MOVE, 0, 0, 0, UIntPtr.Zero);
+            SetForegroundWindow(window);
+            return ActiveWindow == window;
+        });
     }
 
-    public static void ClickInside(IntPtr window)
+    public static void DoubleClick(IntPtr window, double partOfHeight)
     {
         GetWindowRect(window, out var area);
-        SetCursorPos((area.Left + area.Right) / 2, (3 * area.Top + 2 * area.Bottom) / 5);
-        mouse_event(MOUSE_DOWN, 0, 0, 0, UIntPtr.Zero);
-        mouse_event(MOUSE_UP, 0, 0, 0, UIntPtr.Zero);
+        SetCursorPos((area.Left + area.Right) / 2, area.Top + (int)((area.Bottom - area.Top) * partOfHeight));
+        for (var click = 0; click < 2; click++)
+        {
+            mouse_event(MOUSE_DOWN, 0, 0, 0, UIntPtr.Zero);
+            mouse_event(MOUSE_UP, 0, 0, 0, UIntPtr.Zero);
+        }
+        Thread.Sleep(LIMITS.DRAWING);
     }
 
     public static void MoveCursor(Point point) => SetCursorPos(point.X, point.Y);
@@ -110,8 +128,11 @@ internal static class Desktop
     [DllImport("user32.dll")]
     private static extern void keybd_event(byte key, byte scan, uint flags, UIntPtr extra);
 
-    [DllImport("user32.dll", EntryPoint = "SystemParametersInfoW")]
-    private static extern bool SystemParametersInfo(uint action, uint parameter, IntPtr value, uint update);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode, EntryPoint = "FindWindowExW")]
+    private static extern IntPtr FindWindowEx(IntPtr parent, IntPtr after, string? className, string title);
+
+    [DllImport("user32.dll", EntryPoint = "SendMessageW")]
+    private static extern IntPtr SendMessage(IntPtr window, uint message, IntPtr first, IntPtr second);
 
     [StructLayout(LayoutKind.Sequential)]
     private struct WindowArea

@@ -21,7 +21,7 @@ internal sealed class KotobakoProgram : IDisposable
         Directory.CreateDirectory(folder);
         if (isSignedIn) File.WriteAllText(SettingsFile, SignedInSettings());
         process = Start(arguments);
-        if (isSignedIn) process.WaitForInputIdle();
+        Desktop.WaitUntilStarted("Kotobako");
     }
 
     public string SettingsFile => Path.Combine(folder, "settings.json");

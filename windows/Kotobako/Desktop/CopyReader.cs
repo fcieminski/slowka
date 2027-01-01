@@ -12,21 +12,20 @@ internal sealed class CopyReader(ClipboardContents clipboard)
         var saved = await clipboard.ReadAsync();
         if (saved == null) return "";
         var before = ClipboardContents.Version;
-        var limit = program.NeedsPlainCopy ? CLIPBOARD.WAIT_FOR_SLOW_COPY : CLIPBOARD.WAIT_FOR_COPY;
         Keyboard.PressWithControl(program.NeedsPlainCopy ? KEYS.C : KEYS.INSERT);
-        if (!await IsChangedAsync(before, limit)) return "";
+        if (!await IsChangedAsync(before)) return "";
         await Task.Delay(CLIPBOARD.SETTLING);
         var text = await clipboard.TextAsync();
         await clipboard.RestoreAsync(saved);
         return text ?? "";
     }
 
-    private static async Task<bool> IsChangedAsync(uint before, TimeSpan limit)
+    private static async Task<bool> IsChangedAsync(uint before)
     {
         var clock = Stopwatch.StartNew();
         while (ClipboardContents.Version == before)
         {
-            if (clock.Elapsed > limit) return false;
+            if (clock.Elapsed > CLIPBOARD.WAIT_FOR_COPY) return false;
             await Task.Delay(CLIPBOARD.PAUSE);
         }
         return true;

@@ -87,8 +87,7 @@ internal static class CLIPBOARD
     public const string NOT_FOR_HISTORY = "ExcludeClipboardContentFromMonitorProcessing";
     public static readonly string[] LINKED_TO_PROGRAM = ["DataObject", "Ole Private Data"];
     public static readonly TimeSpan PAUSE = TimeSpan.FromMilliseconds(20);
-    public static readonly TimeSpan WAIT_FOR_COPY = TimeSpan.FromMilliseconds(600);
-    public static readonly TimeSpan WAIT_FOR_SLOW_COPY = TimeSpan.FromMilliseconds(1500);
+    public static readonly TimeSpan WAIT_FOR_COPY = TimeSpan.FromMilliseconds(1500);
     public static readonly TimeSpan SETTLING = TimeSpan.FromMilliseconds(50);
 
     private const uint LAST_STANDARD_FORMAT = 17;
