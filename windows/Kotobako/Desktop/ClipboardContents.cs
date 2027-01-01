@@ -54,7 +54,8 @@ internal sealed class ClipboardContents(IntPtr window)
         return null;
     }
 
-    private static bool IsSecret() => Formats().Any(format => CLIPBOARD.SECRET_MARKS.Contains(Name(format)));
+    private static bool IsSecret() =>
+        Formats().Intersect(CLIPBOARD.SECRET_MARKS.Select(NativeMethods.RegisterClipboardFormat)).Any();
 
     private static ClipboardItem[] Items(uint[] formats) => [.. formats
         .Where(format => CLIPBOARD.IsCopyable(format) && !CLIPBOARD.LINKED_TO_PROGRAM.Contains(Name(format)))
