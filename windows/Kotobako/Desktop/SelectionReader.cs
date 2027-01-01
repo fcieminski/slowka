@@ -12,7 +12,9 @@ internal sealed class SelectionReader(CopyReader copyReader)
     public async Task<Selection?> ReadAsync()
     {
         var program = ActiveProgram();
+        Trace.Write($"start window {program.Window} {program.Title}");
         var found = program.NeedsPlainCopy ? null : await AutomationReader.ReadAsync(program.Window);
+        Trace.Write($"automation {found?.Selected ?? "nothing"}, active {NativeMethods.GetForegroundWindow()}");
         if (found == AUTOMATION.PASSWORD_FIELD) return null;
         if (found != null) return SelectedText.With(found.Selected, found.Before, found.After, program.Title);
         var copied = await copyReader.ReadAsync(program);

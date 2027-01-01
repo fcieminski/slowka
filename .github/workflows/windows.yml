@@ -18,8 +18,14 @@ defaults:
 jobs:
   windows:
     runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [1, 2, 3, 4, 5, 6, 7, 8]
+        loaded: [true, false]
     timeout-minutes: 30
     env:
+      LOADED: ${{ matrix.loaded }}
       DOTNET_CLI_TELEMETRY_OPTOUT: 1
       DOTNET_NOLOGO: 1
       KOTOBAKO_PICTURES: ${{ github.workspace }}\pictures
@@ -37,14 +43,14 @@ jobs:
       - name: Test the program on the desktop
         run: |
           Set-DisplayResolution -Width 1920 -Height 1080 -Force
-          dotnet run --project Kotobako.WindowsTests -c Release --no-build
+          dotnet run --project Kotobako.WindowsTests -c Release --no-build -- -class Kotobako.WindowsTests.ProbeTests
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: pictures
+          name: pictures-${{ matrix.machine }}-${{ matrix.loaded }}
           path: pictures
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v7
         with:
-          name: Kotobako
+          name: Kotobako-${{ matrix.machine }}-${{ matrix.loaded }}
           path: windows/Kotobako/bin/Release/net48/Kotobako.exe

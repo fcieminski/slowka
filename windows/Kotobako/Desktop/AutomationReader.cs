@@ -33,6 +33,7 @@ internal static class AutomationReader
         try
         {
             var element = automation.GetFocusedElement();
+            Trace.Write($"focused {element?.CurrentClassName}, active {NativeMethods.GetForegroundWindow()}");
             if (NativeMethods.GetForegroundWindow() != window) return null;
             for (var level = 0; element != null && level < AUTOMATION.MAX_PARENTS; level++)
             {
@@ -42,8 +43,9 @@ internal static class AutomationReader
             }
             return null;
         }
-        catch (Exception)
+        catch (Exception error)
         {
+            Trace.Write("automation " + error.Message);
             return null;
         }
     }

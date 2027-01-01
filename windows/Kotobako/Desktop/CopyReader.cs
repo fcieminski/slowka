@@ -8,14 +8,28 @@ internal sealed class CopyReader(ClipboardContents clipboard)
 {
     public async Task<string> ReadAsync(RunningProgram program)
     {
-        if (!await IsAnsweringAsync(program) || !await Keyboard.WaitForReleasedModifiersAsync()) return "";
+        var isAnswering = await IsAnsweringAsync(program);
+        Trace.Write($"answering {isAnswering}");
+        var isReleased = await Keyboard.WaitForReleasedModifiersAsync();
+        Trace.Write($"released {isReleased}");
+        if (!isAnswering || !isReleased) return "";
         var saved = await clipboard.ReadAsync();
+        Trace.Write($"saved {saved?.Length}, active {NativeMethods.GetForegroundWindow()}");
         if (saved == null || NativeMethods.GetForegroundWindow() != program.Window) return "";
         var before = ClipboardContents.Version;
         Keyboard.PressWithControl(program.NeedsPlainCopy ? KEYS.C : KEYS.INSERT);
-        if (!await IsChangedAsync(before, program) || IsFromOtherProgram(program)) return "";
+        Trace.Write("pressed");
+        var isChanged = await IsChangedAsync(before, program);
+        Trace.Write($"changed {isChanged}, active {NativeMethods.GetForegroundWindow()}, owner {NativeMethods.GetClipboardOwner()}");
+        if (!isChanged)
+        {
+            for (var wait = 0; wait < 500 && ClipboardContents.Version == before; wait++) await Task.Delay(20);
+            Trace.Write($"late change {ClipboardContents.Version != before}");
+        }
+        if (!isChanged || IsFromOtherProgram(program)) return "";
         await Task.Delay(CLIPBOARD.SETTLING);
         var text = await clipboard.TextAsync();
+        Trace.Write($"text {text}");
         await clipboard.RestoreAsync(saved);
         return text ?? "";
     }
@@ -27,7 +41,9 @@ internal sealed class CopyReader(ClipboardContents clipboard)
         {
             if (ClipboardContents.Version != before) return true;
             await Task.Delay(CLIPBOARD.PAUSE);
+            var asked = clock.ElapsedMilliseconds;
             await IsAnsweringAsync(program);
+            if (clock.ElapsedMilliseconds - asked > 100) Trace.Write($"attempt {attempt} waited {clock.ElapsedMilliseconds - asked}");
         }
         return ClipboardContents.Version != before;
     }
