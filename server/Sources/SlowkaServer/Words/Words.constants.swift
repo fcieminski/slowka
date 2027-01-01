@@ -4,15 +4,16 @@ import WordModel
 enum WORD_LIMITS {
     static let SHORT_TEXT = 200
     static let SENTENCE = 600
+    static let CONTEXT = 2000
     static let MEANING = 5000
     static let LIST_IN_BYTES = 20 * 1024 * 1024
     static let CODE_POINTS_PER_CHARACTER = 3
     static let MARKS_ON_LETTER = 30
     static let FIELDS: [(WritableKeyPath<Word, String> & Sendable, Int)] = [
         (\.headword, SHORT_TEXT), (\.reading, SHORT_TEXT), (\.surface, SHORT_TEXT), (\.partOfSpeech, SHORT_TEXT),
-        (\.sentence, SENTENCE), (\.meaning, MEANING),
+        (\.sentence, SENTENCE), (\.meaning, MEANING), (\.origin, SHORT_TEXT),
     ]
-    static let TEXTS = FIELDS.map(\.0) + [\.language, \.origin]
+    static let TEXTS = FIELDS.map(\.0) + [\.language]
 }
 
 extension WordLookup {

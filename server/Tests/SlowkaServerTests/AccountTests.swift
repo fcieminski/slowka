@@ -159,6 +159,8 @@ import WordModel
     @Test(arguments: [
         ("Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) Safari/604.1", "iPhone"),
         ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/140.0", "Przeglądarka na Macu"),
+        ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/140.0", "Przeglądarka na Windowsie"),
+        ("Kotobako for Windows", "Kotobako na Windowsie"),
         ("Mozilla/5.0 (Linux; Android 16) Chrome/140.0 Mobile", "Android"), ("curl/8", "Inne urządzenie"),
     ]) func deviceIsNamed(_ userAgent: String, _ name: String) async throws {
         _ = try await server.account()

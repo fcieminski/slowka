@@ -1,0 +1,38 @@
+using System;
+using System.IO;
+
+namespace Kotobako.WindowsTests;
+
+internal static class WEBSITE
+{
+    public const string ADDRESS = "http://localhost:4398";
+    public const string TOKEN = "test-token";
+    public const string EMAIL = "test@example.com";
+}
+
+internal static class PAGES
+{
+    public const string ENGLISH = "english.html";
+    public const string JAPANESE = "japanese.html";
+    public const string SENTENCE = "sentence.html";
+    public const string PDF = "word.pdf";
+}
+
+internal static class PATHS
+{
+    public static readonly string PROGRAM = Path.GetFullPath(
+        Environment.GetEnvironmentVariable("KOTOBAKO_PROGRAM")
+        ?? Path.Combine(AppContext.BaseDirectory, "../../../../Kotobako/bin/Release/net48/Kotobako.exe"));
+
+    public static readonly string PICTURES = Path.GetFullPath(
+        Environment.GetEnvironmentVariable("KOTOBAKO_PICTURES") ?? Path.Combine(AppContext.BaseDirectory, "pictures"));
+}
+
+internal static class LIMITS
+{
+    public static readonly TimeSpan PROGRAM_START = TimeSpan.FromSeconds(60);
+    public static readonly TimeSpan ANSWER = TimeSpan.FromSeconds(15);
+    public static readonly TimeSpan PAUSE = TimeSpan.FromMilliseconds(50);
+    public static readonly TimeSpan DRAWING = TimeSpan.FromMilliseconds(400);
+    public static readonly TimeSpan OPENING_PDF = TimeSpan.FromSeconds(6);
+}

@@ -2,7 +2,7 @@
 
 Strona do dodawania i przeglądania słów w przeglądarce, także w telefonie. Wklejasz zdanie, klikasz w nim słowo i je zapisujesz. Serwer używa tych samych słowników i reguł co aplikacja na Maca. Każda osoba wybiera w zakładce „Słowniki”, w których szukać słów. Na początku są to japoński, angielski i polski.
 
-Listę możesz połączyć z aplikacją na Maca. Do Anki eksportuje tylko aplikacja.
+Listę możesz połączyć z aplikacją na Maca, a program na Windowsa z folderu `windows` dopisuje do niej zaznaczone słowa. Do Anki eksportuje tylko aplikacja na Maca.
 
 ## Uruchamianie
 

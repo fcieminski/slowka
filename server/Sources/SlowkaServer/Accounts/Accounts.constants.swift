@@ -54,8 +54,10 @@ enum SESSION_COOKIE {
 }
 
 enum DEVICE_NAMES {
+    static let WINDOWS_APP = "\(APP.NAME) for Windows"
     static let BY_USER_AGENT = [
-        (SYNC_API.MAC_APP, "\(APP.NAME) na Macu"), ("iPhone", "iPhone"), ("iPad", "iPad"), ("Android", "Android"),
+        (SYNC_API.MAC_APP, "\(APP.NAME) na Macu"), (WINDOWS_APP, "\(APP.NAME) na Windowsie"), ("iPhone", "iPhone"),
+        ("iPad", "iPad"), ("Android", "Android"),
         ("Macintosh", "Przeglądarka na Macu"), ("Windows", "Przeglądarka na Windowsie"),
         ("Linux", "Przeglądarka na Linuksie"),
     ]

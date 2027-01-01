@@ -1,0 +1,47 @@
+<Window x:Class="Kotobako.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:Kotobako.Views"
+        Title="{x:Static views:WINDOW_TEXTS.TITLE}" Icon="/Resources/Kotobako.ico"
+        Background="{DynamicResource Background}" Width="440" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen" FontSize="14" Foreground="{DynamicResource Text}" UseLayoutRounding="True">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="24,18,24,22">
+      <StackPanel x:Name="SignInForm">
+        <TextBlock Text="{x:Static views:WINDOW_TEXTS.SIGN_IN_HINT}" Style="{StaticResource PlainText}" />
+        <Label Content="{x:Static views:WINDOW_TEXTS.EMAIL}" Target="{Binding ElementName=Email}" />
+        <TextBox x:Name="Email" />
+        <Label Content="{x:Static views:WINDOW_TEXTS.PASSWORD}" Target="{Binding ElementName=Password}" />
+        <PasswordBox x:Name="Password" />
+        <Label Content="{x:Static views:WINDOW_TEXTS.ADDRESS}" Target="{Binding ElementName=Address}" />
+        <TextBox x:Name="Address" />
+        <TextBlock x:Name="SignInProblem" Style="{StaticResource ProblemText}" Margin="0,10,0,0" />
+        <Button x:Name="SignInButton" Style="{StaticResource MainButton}" Content="{x:Static views:WINDOW_TEXTS.SIGN_IN}"
+                HorizontalAlignment="Left" Padding="16,7" Margin="0,10,0,0" IsDefault="True" Click="SignIn" />
+      </StackPanel>
+
+      <StackPanel x:Name="Account">
+        <TextBlock x:Name="Instruction" Style="{StaticResource PlainText}" FontSize="16" />
+        <TextBlock x:Name="SignedInAs" Style="{StaticResource FadedText}" Margin="0,8,0,12" />
+        <StackPanel Orientation="Horizontal">
+          <Button Style="{StaticResource MainButton}" Content="{x:Static views:WINDOW_TEXTS.OPEN_LIST}" Padding="16,7" Margin="0,0,8,0"
+                  Click="OpenList" />
+          <Button x:Name="SignOutButton" Content="{x:Static views:WINDOW_TEXTS.SIGN_OUT}" Padding="16,7" Click="SignOut" />
+        </StackPanel>
+      </StackPanel>
+
+      <StackPanel x:Name="Waiting">
+        <TextBlock Text="{x:Static views:WINDOW_TEXTS.WAITING}" Style="{StaticResource SectionTitle}" />
+        <StackPanel x:Name="WaitingItems" />
+      </StackPanel>
+
+      <TextBlock Text="{x:Static views:WINDOW_TEXTS.SHORTCUT}" Style="{StaticResource SectionTitle}" />
+      <StackPanel x:Name="HotKeys" />
+      <TextBlock x:Name="HotKeyProblem" Style="{StaticResource ProblemText}" Margin="0,4,0,0" />
+
+      <CheckBox x:Name="StartsWithWindows" Content="{x:Static views:WINDOW_TEXTS.START_WITH_WINDOWS}" Margin="0,20,0,0"
+                Click="ChangeStartup" />
+      <TextBlock Text="{x:Static views:WINDOW_TEXTS.STAYS_OPEN}" Style="{StaticResource FadedText}" Margin="0,8,0,0" />
+    </StackPanel>
+  </ScrollViewer>
+</Window>

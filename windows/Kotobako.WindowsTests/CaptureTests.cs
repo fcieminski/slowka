@@ -1,0 +1,182 @@
+using System;
+using System.Linq;
+using System.Threading;
+using System.Windows.Automation;
+using Xunit;
+
+[assembly: Xunit.v3.Parallelization(Mode = Xunit.Sdk.ParallelMode.None)]
+
+namespace Kotobako.WindowsTests;
+
+public sealed class CaptureTests : IDisposable
+{
+    private const string ENGLISH_SENTENCE = "The children were running through the old orchard.";
+
+    private readonly Website website = new();
+    private readonly KotobakoProgram kotobako = new();
+
+    public CaptureTests() => Desktop.AllowChangingActiveWindow();
+
+    public void Dispose()
+    {
+        kotobako.Dispose();
+        website.Dispose();
+    }
+
+    public static TheoryData<string> Browsers => [.. Browser.ALL.Keys];
+
+    [Theory]
+    [MemberData(nameof(Browsers))]
+    public void WordIsSavedFromBrowserWithItsSentence(string name)
+    {
+        using var browser = Browser.ALL[name].Open(PAGES.ENGLISH);
+        website.WaitUntilPageIsReady();
+        var active = Desktop.ActiveWindow;
+        Desktop.PressShortcut();
+        var request = website.Request("POST", "/api/capture");
+        kotobako.Button("Cofnij");
+        Desktop.TakePicture("english-" + name);
+        Assert.Equal(active, Desktop.ActiveWindow);
+        Assert.Equal(("orchard", name), (request.Text("text"), request.Text("origin")));
+        Assert.Contains(ENGLISH_SENTENCE, request.Text("context"));
+        Assert.Equal(request.Text("context").IndexOf("orchard"), request.Json.GetProperty("offset").GetInt32());
+        Assert.Equal("slowka_session=" + WEBSITE.TOKEN, request.Cookie);
+    }
+
+    [Theory]
+    [MemberData(nameof(Browsers))]
+    public void JapaneseWordIsSavedAndUndone(string name)
+    {
+        using var browser = Browser.ALL[name].Open(PAGES.JAPANESE);
+        website.WaitUntilPageIsReady();
+        Desktop.PressShortcut();
+        var request = website.Request("POST", "/api/capture");
+        kotobako.Text("Dodano do listy");
+        kotobako.Text("か");
+        KotobakoProgram.Click(kotobako.Button("Cofnij"));
+        website.Request("DELETE", "/api/words/");
+        Desktop.TakePicture("undone-" + name);
+        Assert.Equal("借りました", request.Text("text"));
+        Assert.Contains("図書館で本を二冊借りました。", request.Text("context"));
+    }
+
+    [Fact]
+    public void WordIsChosenFromSelectedSentence()
+    {
+        using var browser = Browser.ALL["Google Chrome"].Open(PAGES.SENTENCE);
+        website.WaitUntilPageIsReady();
+        Desktop.PressShortcut();
+        kotobako.Choice();
+        Desktop.TakePicture("choice");
+        KotobakoProgram.Click(kotobako.Button("借りました"));
+        var request = website.Request("POST", "/api/capture/word");
+        kotobako.Button("Cofnij");
+        Assert.Equal((8, 5), (request.Json.GetProperty("start").GetInt32(), request.Json.GetProperty("length").GetInt32()));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ChoiceIsClosedFromKeyboardAndProgramKeepsWorking(bool isWithAltF4)
+    {
+        using var browser = Browser.ALL["Google Chrome"].Open(PAGES.SENTENCE);
+        website.WaitUntilPageIsReady();
+        Desktop.PressShortcut();
+        var choice = new IntPtr(kotobako.Choice().Current.NativeWindowHandle);
+        Wait.Until("active choice", () => Desktop.ActiveWindow == choice);
+        if (isWithAltF4) Desktop.PressAltF4();
+        else Desktop.PressEscape();
+        Wait.Until("choice closing", () => !kotobako.HasWindows);
+        Desktop.PressShortcut();
+        kotobako.Choice();
+        Assert.True(kotobako.IsRunning);
+    }
+
+    [Theory]
+    [InlineData("Google Chrome")]
+    [InlineData("Microsoft Edge")]
+    public void WordIsSavedFromPdf(string name)
+    {
+        using var browser = Browser.ALL[name].Open(PAGES.PDF);
+        website.WaitUntilOpened(PAGES.PDF);
+        Thread.Sleep(LIMITS.OPENING_PDF);
+        Desktop.ClickInside(browser.Window);
+        Desktop.SelectAll();
+        Desktop.TakePicture("pdf-before-" + name);
+        Desktop.PressShortcut();
+        var request = website.Request("POST", "/api/capture");
+        kotobako.Button("Cofnij");
+        Desktop.TakePicture("pdf-" + name);
+        Assert.Equal("orchard", request.Text("text").Trim());
+    }
+
+    [Fact]
+    public void WordIsSavedFromNotepad()
+    {
+        using var notepad = OpenProgram.Notepad("orchard trees bloom in May.\r\nAnother line.");
+        Desktop.Activate(notepad.Window);
+        Desktop.SelectFirstWord();
+        Desktop.PressShortcut();
+        var request = website.Request("POST", "/api/capture");
+        kotobako.Button("Cofnij");
+        Desktop.TakePicture("notepad");
+        Assert.Equal("orchard", request.Text("text").Trim());
+        Assert.Contains("orchard trees bloom in May.", request.Text("context"));
+    }
+
+    [Fact]
+    public void TooLongSelectionIsRefusedOnTheSpot()
+    {
+        using var notepad = OpenProgram.Notepad(string.Concat(Enumerable.Repeat("One more short line.\r\n", 100)));
+        Desktop.Activate(notepad.Window);
+        Desktop.SelectAll();
+        Desktop.PressShortcut();
+        kotobako.Text("Zaznaczono za dużo tekstu. Zaznacz jedno słowo albo jedno zdanie.");
+        Desktop.TakePicture("too-much-selected");
+    }
+
+    [Fact]
+    public void WordIsCopiedFromOldProgramAndClipboardIsRestored()
+    {
+        using var program = new OldProgram(selected: "orchard", inClipboard: "my own text");
+        Desktop.Activate(program.Window);
+        Desktop.PressShortcut();
+        Assert.Equal("orchard", website.Request("POST", "/api/capture").Text("text"));
+        Assert.Equal("my own text", program.TextInClipboard);
+    }
+
+    [Fact]
+    public void NoticeFitsOnScreenInCorner()
+    {
+        using var program = new OldProgram(selected: "orchard", inClipboard: "text");
+        Desktop.Activate(program.Window);
+        var screen = System.Windows.Forms.Screen.PrimaryScreen!;
+        Desktop.MoveCursor(new System.Drawing.Point(screen.Bounds.Right - 2, screen.Bounds.Bottom - 2));
+        Desktop.PressShortcut();
+        var window = TreeWalker.ControlViewWalker.GetParent(kotobako.Button("Cofnij")).Current.BoundingRectangle;
+        Desktop.TakePicture("corner");
+        Assert.True(screen.WorkingArea.Contains((int)window.Left, (int)window.Top));
+        Assert.True(screen.WorkingArea.Contains((int)window.Right, (int)window.Bottom));
+    }
+
+    [Fact]
+    public void NoticeDisappears()
+    {
+        using var program = new OldProgram(selected: "orchard", inClipboard: "text");
+        Desktop.Activate(program.Window);
+        Desktop.PressShortcut();
+        kotobako.Button("Cofnij");
+        Wait.Until("notice closing", () => !kotobako.HasWindows);
+    }
+
+    [Fact]
+    public void NothingIsSentWithoutSelection()
+    {
+        using var program = new OldProgram(selected: " ", inClipboard: "my own text");
+        Desktop.Activate(program.Window);
+        Desktop.PressShortcut();
+        kotobako.Text("Nie widzę zaznaczonego tekstu. Zaznacz słowo i wciśnij skrót jeszcze raz.");
+        Desktop.TakePicture("nothing-selected");
+        Assert.Equal("my own text", program.TextInClipboard);
+    }
+}
