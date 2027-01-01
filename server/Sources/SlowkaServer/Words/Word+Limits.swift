@@ -1,3 +1,4 @@
+import Hummingbird
 import Sync
 import WordModel
 import WordStore
@@ -24,6 +25,19 @@ extension Word {
 
     var isTooLongToAnalyze: Bool {
         [headword, reading, surface].contains { $0.isLonger(than: WORD_LIMITS.SHORT_TEXT) }
+    }
+
+    func checked(was old: Word? = nil) throws -> Word {
+        let isShortEnough = WORD_LIMITS.FIELDS.allSatisfy { field, limit in
+            self[keyPath: field] == old?[keyPath: field] || !self[keyPath: field].isLonger(than: limit)
+        }
+        let requirements = [
+            (headword.contains { !$0.isWhitespace }, MESSAGES.EMPTY_WORD),
+            (Languages.ALL.contains(language), MESSAGES.UNKNOWN_LANGUAGE),
+            (isShortEnough, MESSAGES.TOO_LONG),
+        ]
+        for (isMet, message) in requirements where !isMet { throw HTTPError(.unprocessableContent, message: message) }
+        return self
     }
 }
 

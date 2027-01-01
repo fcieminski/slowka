@@ -55,6 +55,24 @@ Wymowę czytają głosy systemowe. Te, które są na Macu od razu, brzmią doś�
 
 Zgody systemu nie są konieczne. Z „Dostępnością” zdanie zapisuje się samo, a „Nagrywanie ekranu” włącza wycinanie fragmentu ekranu pod ⇧⌘F8.
 
+## Windows
+
+W folderze `windows` jest mały program na Windowsa 10 (od wersji 1903) i 11. Zaznaczasz słowo w przeglądarce, PDF-ie albo Wordzie, wciskasz Ctrl+F8 i słowo trafia ze zdaniem na Twoją listę na stronie. Przy kursorze pojawia się znaczenie i przycisk „Cofnij”. Gdy zaznaczysz całe zdanie, klikasz w nim słowo.
+
+Program potrzebuje konta na [stronie](#synchronizacja), bo sam nie ma słowników: zaznaczony tekst z akapitem wysyła na stronę i dostaje z niej odpowiedź. Bez internetu zaznaczenie czeka na dysku i wysyła się później. Listę, zmiany i „Umiem” znajdziesz na stronie, a eksport do Anki robi aplikacja na Maca.
+
+Całość to jeden plik, `Kotobako.exe`. Niczego nie instaluje, a po uruchomieniu siedzi przy zegarze. Budowanie na Windowsie, Macu albo Linuksie wymaga .NET SDK 10:
+
+    cd windows
+    dotnet build Kotobako -c Release
+
+Plik powstaje w `Kotobako/bin/Release/net48`. Program nie ma podpisu, więc przy pierwszym uruchomieniu Windows pokaże ostrzeżenie. Kliknij „Więcej informacji”, a potem „Uruchom mimo to”. Na części nowych komputerów z Windowsem 11 działa funkcja Smart App Control, która blokuje niepodpisane programy bez takiego przycisku, i tam Kotobako na razie nie zadziała.
+
+- Z niektórych programów, na przykład z Acrobata, słowo przychodzi bez zdania. Kotobako kopiuje je wtedy przez schowek i zaraz przywraca to, co w nim było.
+- W Firefoksie pierwsze słowo po uruchomieniu przeglądarki też przychodzi bez zdania. Słowa zapisane co najmniej kilka sekund później mają już zdanie.
+- W oknach uruchomionych jako administrator skrót nie działa.
+- Inny skrót wybierasz w ustawieniach programu.
+
 ## Anki
 
 Eksport tworzy plik `.apkg`. Trafiają do niego wszystkie słowa oprócz tych z „Umiem”, ale w oknie eksportu można wybrać całe języki albo pojedyncze słowa. Można go robić wiele razy: karty się aktualizują, postępy nauki zostają. Trzeba tylko pamiętać, że:
@@ -129,6 +147,15 @@ Testy Anki potrzebują osobnego środowiska z Pythonem 3.10 lub nowszym (w Xcode
 
     python3 -m venv tools/.anki-test
     tools/.anki-test/bin/python -m pip install anki==26.11
+
+Program na Windowsa ma osobne testy. Połączenie ze stroną sprawdzisz na każdym systemie, a zaznaczanie w przeglądarkach, PDF-ie i Notatniku tylko na Windowsie. GitHub uruchamia oba zestawy po zmianach w folderze `windows`:
+
+    cd windows
+    dotnet run --project Kotobako.Tests
+    dotnet build Kotobako -c Release
+    dotnet run --project Kotobako.WindowsTests
+
+Drugi zestaw steruje klawiaturą i otwiera okna, więc nie używaj wtedy komputera.
 
 Testy zakładają słowniki ze wszystkich źródeł. U mnie przechodzą na macOS 27.3 z Wikisłownikiem z 19 grudnia 2026 i słownikiem Mazurka w wersji `21f3d17e`. Na innych wersjach pojedyncze wyniki mogą się różnić, bo część pracy wykonują modele wbudowane w system. Progi zaliczenia są w `acceptance/constants.py`, trochę poniżej obecnych wyników: mają wyłapać pogorszenie, a nie udawać, że wszystko działa bezbłędnie.
 

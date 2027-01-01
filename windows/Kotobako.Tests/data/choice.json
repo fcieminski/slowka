@@ -1,0 +1,49 @@
+{
+  "choice": {
+    "text": "図書館で本を二冊借りました。",
+    "pieces": [
+      {
+        "isWord": true,
+        "length": 3,
+        "start": 0,
+        "text": "図書館"
+      },
+      {
+        "length": 1,
+        "start": 3,
+        "text": "で",
+        "isWord": false
+      },
+      {
+        "length": 1,
+        "start": 4,
+        "text": "本",
+        "isWord": true
+      },
+      {
+        "length": 1,
+        "start": 5,
+        "text": "を",
+        "isWord": false
+      },
+      {
+        "length": 2,
+        "start": 6,
+        "text": "二冊",
+        "isWord": true
+      },
+      {
+        "length": 5,
+        "start": 8,
+        "text": "借りました",
+        "isWord": true
+      },
+      {
+        "length": 1,
+        "start": 13,
+        "text": "。",
+        "isWord": false
+      }
+    ]
+  }
+}

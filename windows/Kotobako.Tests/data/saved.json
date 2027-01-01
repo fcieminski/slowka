@@ -1,0 +1,103 @@
+{
+  "saved": {
+    "card": {
+      "otherEntries": [
+        {
+          "sentence": "図書館で本を二冊借りました。",
+          "meaningSource": "dictionary",
+          "meaning": "pożyczać, mieć pożyczkę, mieć kredyt\nwynająć, wypożyczać",
+          "origin": "Google Chrome",
+          "surface": "借りました",
+          "isLearned": false,
+          "createdAt": "2027-01-01T10:53:26Z",
+          "spokenForm": "written",
+          "partOfSpeech": "czasownik",
+          "headword": "借る",
+          "reading": "かる",
+          "language": "ja",
+          "modifiedAt": "2027-01-01T10:53:26Z",
+          "id": "9E5DA1BF-6F2C-4916-8B1D-73B553222DFD",
+          "needsReview": false
+        }
+      ],
+      "sentence": [
+        {
+          "isWord": false,
+          "segments": [
+            {
+              "ruby": "としょかん",
+              "base": "図書館"
+            },
+            {
+              "ruby": "",
+              "base": "で"
+            },
+            {
+              "ruby": "ほん",
+              "base": "本"
+            },
+            {
+              "ruby": "",
+              "base": "を"
+            },
+            {
+              "ruby": "にさつ",
+              "base": "二冊"
+            }
+          ]
+        },
+        {
+          "isWord": true,
+          "segments": [
+            {
+              "ruby": "か",
+              "base": "借"
+            },
+            {
+              "ruby": "",
+              "base": "りました"
+            }
+          ]
+        },
+        {
+          "isWord": false,
+          "segments": [
+            {
+              "ruby": "",
+              "base": "。"
+            }
+          ]
+        }
+      ],
+      "ruby": [
+        {
+          "ruby": "か",
+          "base": "借"
+        },
+        {
+          "ruby": "",
+          "base": "りる"
+        }
+      ],
+      "word": {
+        "sentence": "図書館で本を二冊借りました。",
+        "meaningSource": "dictionary",
+        "meaning": "pożyczać (od kogoś, osoba ni rzecz)\nwynająć, wynajmować (od kogoś, osoba ni rzecz)\nkorzystać z (czyjejś pomocy, mądrości itp.), otrzymać",
+        "origin": "Google Chrome",
+        "surface": "借りました",
+        "isLearned": false,
+        "createdAt": "2027-01-01T10:53:26Z",
+        "spokenForm": "written",
+        "partOfSpeech": "czasownik",
+        "headword": "借りる",
+        "reading": "かりる",
+        "language": "ja",
+        "modifiedAt": "2027-01-01T10:53:26Z",
+        "id": "9E5DA1BF-6F2C-4916-8B1D-73B553222DFD",
+        "needsReview": false
+      }
+    },
+    "isNew": true,
+    "gainedSentence": false
+  }
+}

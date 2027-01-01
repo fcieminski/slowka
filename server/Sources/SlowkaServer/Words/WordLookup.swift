@@ -18,19 +18,31 @@ struct WordLookup: Sendable {
         guard !text.isLonger(than: WORD_LIMITS.SENTENCE) else { throw CaptureError.tooLong }
         return switch try builder.build(Selection(text: text)) {
         case .word(let word): LookupReply(card: card(of: word))
-        case .sentence(let choice): LookupReply(choice: textChoice(choice))
+        case .sentence(let choice): LookupReply(choice: TextChoice(choice))
         }
     }
 
-    func card(at place: PlaceRequest) throws -> WordCard {
+    func find(_ selected: SelectionRequest) throws -> CaptureResult {
+        guard !selected.text.isLonger(than: WORD_LIMITS.SENTENCE), !selected.context.isLonger(than: WORD_LIMITS.CONTEXT) else {
+            throw CaptureError.tooLong
+        }
+        return try builder.build(
+            Selection(
+                text: selected.text.cleaned, context: selected.context.cleaned, offset: max(selected.offset, 0),
+                origin: selected.origin))
+    }
+
+    func card(at place: PlaceRequest) throws -> WordCard { card(of: try word(at: place)) }
+
+    func word(at place: PlaceRequest) throws -> Word {
         guard !place.text.isLonger(than: WORD_LIMITS.SENTENCE) else { throw CaptureError.tooLong }
         let size = place.text.utf16.count
         guard (0..<size).contains(place.start), (1...size - place.start).contains(place.length),
             let range = Range(NSRange(location: place.start, length: place.length), in: place.text)
         else { throw HTTPError(.unprocessableContent, message: MESSAGES.NO_PLACE) }
-        let word = builder.word(in: place.text, range: range, origin: "")
+        let word = builder.word(in: place.text, range: range, origin: place.origin ?? "")
         guard !word.surface.isEmpty else { throw CaptureError.empty }
-        return card(of: word)
+        return word
     }
 
     func card(of word: Word) -> WordCard {
@@ -61,14 +73,5 @@ struct WordLookup: Sendable {
 
     private func plainSentence(of word: Word) -> [SentencePiece] {
         word.sentence.isEmpty ? [] : [SentencePiece(segments: plain(word.sentence), isWord: false)]
-    }
-
-    private func textChoice(_ choice: SentenceChoice) -> TextChoice {
-        TextChoice(text: choice.text, pieces: choice.pieces.map { textPiece($0, in: choice.text) })
-    }
-
-    private func textPiece(_ piece: SentenceChoice.Piece, in text: String) -> TextPiece {
-        let range = NSRange(piece.range, in: text)
-        return TextPiece(text: piece.text, isWord: piece.isWord, start: range.location, length: range.length)
     }
 }

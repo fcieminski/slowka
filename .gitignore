@@ -17,3 +17,6 @@ __pycache__/
 /tools/.anki-test/
 /Resources/dictionaries*
 /Resources/dictionary-catalog.sqlite
+/windows/**/bin/
+/windows/**/obj/
+/windows/*.zip

@@ -32,14 +32,33 @@ struct AddReply: ResponseEncodable {
     let gainedSentence: Bool
 }
 
+struct SavedWord: Encodable {
+    let card: WordCard
+    let isNew: Bool
+    let gainedSentence: Bool
+}
+
+struct CaptureReply: ResponseEncodable {
+    var saved: SavedWord?
+    var choice: TextChoice?
+}
+
 struct TextRequest: Decodable {
     let text: String
+}
+
+struct SelectionRequest: Decodable {
+    let text: String
+    let context: String
+    let offset: Int
+    let origin: String
 }
 
 struct PlaceRequest: Decodable {
     let text: String
     let start: Int
     let length: Int
+    var origin: String?
 }
 
 struct LearnedRequest: Decodable {

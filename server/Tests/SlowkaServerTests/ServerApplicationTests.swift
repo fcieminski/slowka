@@ -63,7 +63,8 @@ import WordStore
 
     @Test(arguments: [
         (HTTPRequest.Method.get, "/api/words"), (.post, "/api/words"), (.post, "/api/lookup"), (.post, "/api/lookup/word"),
-        (.post, "/api/lookup/card"), (.post, "/api/sync"), (.get, "/api/words/5B7C6C0E-7A4B-4E0C-9C4B-0B6C1D2E3F40"),
+        (.post, "/api/lookup/card"), (.post, "/api/capture"), (.post, "/api/capture/word"), (.post, "/api/sync"),
+        (.get, "/api/words/5B7C6C0E-7A4B-4E0C-9C4B-0B6C1D2E3F40"),
         (.delete, "/api/words/5B7C6C0E-7A4B-4E0C-9C4B-0B6C1D2E3F40"), (.get, "/api/account"),
         (.put, "/api/account/password"), (.post, "/api/account/deletion"), (.get, "/api/account/words.csv"),
         (.delete, "/api/account/devices/5B7C6C0E-7A4B-4E0C-9C4B-0B6C1D2E3F40"),

@@ -18,20 +18,6 @@ extension WordChanges {
         changed.meaningSource = meaningSource ?? word.meaningSource
         changed.sentence = sentence ?? word.sentence
         changed.spokenForm = spokenForm ?? word.spokenForm
-        changed = changed.cleaned
-        try Self.check(changed, was: word)
-        return changed
-    }
-
-    private static func check(_ word: Word, was old: Word) throws {
-        let isShortEnough = WORD_LIMITS.FIELDS.allSatisfy { field, limit in
-            word[keyPath: field] == old[keyPath: field] || !word[keyPath: field].isLonger(than: limit)
-        }
-        let requirements = [
-            (word.headword.contains { !$0.isWhitespace }, MESSAGES.EMPTY_WORD),
-            (Languages.ALL.contains(word.language), MESSAGES.UNKNOWN_LANGUAGE),
-            (isShortEnough, MESSAGES.TOO_LONG),
-        ]
-        for (isMet, message) in requirements where !isMet { throw HTTPError(.unprocessableContent, message: message) }
+        return try changed.cleaned.checked(was: word)
     }
 }

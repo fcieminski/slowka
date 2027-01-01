@@ -129,6 +129,7 @@ public struct ServerApplication: Sendable {
         AccountController(accounts: accounts, stores: stores, dictionaries: dictionaries).addRoutes(to: members)
         LookupController(lookups: lookups).addRoutes(to: members)
         WordController(stores: stores, lookups: lookups).addRoutes(to: members)
+        CaptureController(stores: stores, lookups: lookups).addRoutes(to: members)
         SyncController(stores: stores, serverRun: serverRun).addRoutes(to: members.group(context: SyncContext.self))
         return router
     }
